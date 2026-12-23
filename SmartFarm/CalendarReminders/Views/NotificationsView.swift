@@ -22,6 +22,7 @@ enum NotificationsSegment: Int, CaseIterable, Identifiable {
 /// scoped to this screen only.
 struct NotificationsView: View {
     @ObservedObject var viewModel: CalendarViewModel
+    @EnvironmentObject private var environment: AppEnvironment
 
     @State private var segment: NotificationsSegment = .upcoming
     @State private var editingActivity: FarmActivity?
@@ -94,13 +95,41 @@ struct NotificationsView: View {
 
     // MARK: - Header
 
+    /// Bell + title. `.rounded` only reaches the Latin fallback — Khmer glyphs
+    /// come from the system Khmer face either way — and `.bold` is kept over
+    /// `.heavy` because that face has no heavier cut: rendered side by side
+    /// in the simulator the two are pixel-identical in Khmer, so `.bold` is
+    /// the honest declaration. No `lineLimit` or fixed height here:
+    /// Khmer subscripts and below-baseline vowels need the full line box.
+    /// (No `.kerning`/`.tracking` — both are iOS 16+.)
     private var headerTitleBar: some View {
-        Text(L("notifications.title"))
-            .font(.system(size: 28, weight: .bold, design: .rounded))
-            .foregroundColor(.white)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 20)
-            .padding(.top, 10)
+        HStack(alignment: .center, spacing: 8) {
+            BackButton(action: switchToCalendarTab)
+
+            Image(systemName: "bell.fill")
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundColor(Color.white.opacity(0.92))
+                .shadow(color: Color.black.opacity(0.15), radius: 2, x: 0, y: 1)
+
+            Text(L("notifications.title"))
+                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .foregroundColor(.white)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+                .shadow(color: Color.black.opacity(0.15), radius: 2, x: 0, y: 1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 14)
+        .padding(.top, 10)
+    }
+
+    /// Switches the shared tab selection back to "ប្រតិទិន" (Calendar) — the
+    /// screen Notifications is always reached from (its bell button) — using
+    /// the same mechanism (and animation) as that header's own back button.
+    private func switchToCalendarTab() {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+            environment.selectedTab = .calendar
+        }
     }
 
     // MARK: - Segmented control
@@ -186,9 +215,10 @@ struct NotificationsView: View {
                 .font(.system(size: 30, weight: .medium))
                 .foregroundColor(CalendarTheme.mutedText.opacity(0.6))
             Text(L(emptyMessageKey))
-                .font(Theme.Fonts.body.weight(.medium))
-                .foregroundColor(CalendarTheme.mutedText)
+                .font(Theme.Fonts.body.weight(.semibold))
+                .foregroundColor(CalendarTheme.farmText)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 40)

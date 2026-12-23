@@ -1,18 +1,25 @@
 import SwiftUI
 
-/// Consistent top-left back affordance for manually-presented screens (sheets)
-/// that don't get a system back button automatically — mirrors the chevron
-/// `NavigationView` draws for pushed screens, so every non-root screen in the
-/// app reads the same way.
+/// Consistent top-left back affordance for custom (non-system-nav-bar)
+/// headers over a colored background — a white, semibold `chevron.left` in a
+/// subtle translucent circle, with a 44x44pt tap target. Used by both the
+/// Calendar tab header (`CalendarTabView`) and the Notifications tab header
+/// (`NotificationsView`) so the two read identically.
 struct BackButton: View {
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: "chevron.left")
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundColor(Theme.brand)
+            ZStack {
+                Circle()
+                    .fill(Color.white.opacity(0.2))
+                    .frame(width: 44, height: 44)
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundColor(.white)
+            }
         }
+        .buttonStyle(ScaleButtonStyle())
     }
 }
 
@@ -21,5 +28,6 @@ struct BackButton_Previews: PreviewProvider {
         BackButton(action: {})
             .previewLayout(.sizeThatFits)
             .padding()
+            .background(Color.green)
     }
 }

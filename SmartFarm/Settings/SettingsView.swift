@@ -16,6 +16,9 @@ struct SettingsView: View {
 
     private let headerColor = Color(red: 0x2E / 255, green: 0x7D / 255, blue: 0x32 / 255)
     private let labelGreen  = Color(red: 0x1B / 255, green: 0x5E / 255, blue: 0x20 / 255)
+    /// Slightly darker than `labelGreen` — used only for section-card titles
+    /// so they read with a touch more contrast against the white card.
+    private let sectionTitleGreen = Color(red: 0x12 / 255, green: 0x40 / 255, blue: 0x16 / 255)
     private let mutedGreen  = Color(red: 0x4E / 255, green: 0x6E / 255, blue: 0x50 / 255)
     private let panelBackground = Color(red: 0xF3 / 255, green: 0xF8 / 255, blue: 0xF1 / 255)
     private let dividerColor = Color(red: 0xE4 / 255, green: 0xEA / 255, blue: 0xE2 / 255)
@@ -62,15 +65,43 @@ struct SettingsView: View {
 
     // MARK: - Header
 
+    /// Gear + title, matching `NotificationsView`'s bell + title header so
+    /// both screens' headers read as one family. `.rounded` only reaches the
+    /// Latin fallback — Khmer glyphs come from the system Khmer face either
+    /// way — and `.bold` is kept over `.heavy` because that face has no
+    /// heavier cut: rendered side by side in the simulator the two are
+    /// pixel-identical in Khmer, so `.bold` is the honest declaration. No
+    /// `lineLimit` or fixed height: Khmer subscripts and below-baseline
+    /// vowels need the full line box. (No `.kerning`/`.tracking` — both are
+    /// iOS 16+.)
     private var headerTitleBar: some View {
-        Text(L("tab.settings"))
-            .font(.system(size: 28, weight: .bold, design: .rounded))
-            .foregroundColor(.white)
-            .lineSpacing(6)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 20)
-            .padding(.top, 10)
+        HStack(alignment: .center, spacing: 8) {
+            BackButton(action: switchToNotificationsTab)
+
+            Image(systemName: "gearshape.fill")
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundColor(Color.white.opacity(0.92))
+                .shadow(color: Color.black.opacity(0.15), radius: 2, x: 0, y: 1)
+
+            Text(L("tab.settings"))
+                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .foregroundColor(.white)
+                .lineSpacing(6)
+                .fixedSize(horizontal: false, vertical: true)
+                .shadow(color: Color.black.opacity(0.15), radius: 2, x: 0, y: 1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 14)
+        .padding(.top, 10)
+    }
+
+    /// Switches the shared tab selection back to "ការជូនដំណឹង" (Notifications)
+    /// — same mechanism (and animation) as the Calendar/Notifications
+    /// headers' own back buttons.
+    private func switchToNotificationsTab() {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+            environment.selectedTab = .notifications
+        }
     }
 
     // MARK: - Content
@@ -178,8 +209,8 @@ struct SettingsView: View {
     private func section<Content: View>(title: String, @ViewBuilder rows: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
-                .font(.system(size: 15, weight: .bold, design: .rounded))
-                .foregroundColor(labelGreen)
+                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .foregroundColor(sectionTitleGreen)
                 .lineSpacing(4)
                 .padding(.leading, 4)
 
@@ -209,7 +240,7 @@ struct SettingsView: View {
             }
 
             Text(title)
-                .font(.system(size: 16, weight: .medium, design: .rounded))
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
                 .foregroundColor(Theme.primaryText)
                 .lineSpacing(4)
                 .lineLimit(1)

@@ -128,7 +128,9 @@ struct CalendarTabView: View {
     /// that same list, so the tab bar's highlight always matches what's on
     /// screen.
     private var header: some View {
-        HStack(spacing: Theme.Spacing.m) {
+        HStack(spacing: Theme.Spacing.s) {
+            BackButton(action: switchToHomeTab)
+
             CalendarLogoView(size: 44)
 
             VStack(alignment: .leading, spacing: 3) {
@@ -172,7 +174,7 @@ struct CalendarTabView: View {
             }
             .buttonStyle(ScaleButtonStyle())
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 14)
         .padding(.top, 12)
         .padding(.bottom, 16)
         .background(headerBackground)
@@ -197,6 +199,15 @@ struct CalendarTabView: View {
     private func switchToNotificationsTab() {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
             environment.selectedTab = .notifications
+        }
+    }
+
+    /// Switches the shared tab selection back to "ទំព័រដើម" (Home) — same
+    /// spring animation as the bell button above, for the header's new back
+    /// button.
+    private func switchToHomeTab() {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+            environment.selectedTab = .home
         }
     }
 

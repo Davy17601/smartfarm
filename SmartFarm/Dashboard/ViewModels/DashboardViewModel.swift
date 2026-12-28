@@ -47,32 +47,37 @@ final class DashboardViewModel: ObservableObject {
         transactions = transactionRepository.fetchAll()
     }
 
-    // MARK: - This month
+    // MARK: - Selected month
 
-    private func monthTransactions(in currency: Currency) -> [Transaction] {
+    private func monthTransactions(for month: Date, in currency: Currency) -> [Transaction] {
         let calendar = Calendar.current
         return transactions.filter {
-            calendar.isDate($0.date, equalTo: Date(), toGranularity: .month)
+            calendar.isDate($0.date, equalTo: month, toGranularity: .month)
                 && $0.currency == currency
         }
     }
 
-    func monthIncome(in currency: Currency) -> Double {
-        monthTransactions(in: currency).filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
+    func monthIncome(for month: Date, in currency: Currency) -> Double {
+        monthTransactions(for: month, in: currency).filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
     }
 
-    func monthExpense(in currency: Currency) -> Double {
-        monthTransactions(in: currency).filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
+    func monthExpense(for month: Date, in currency: Currency) -> Double {
+        monthTransactions(for: month, in: currency).filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
     }
 
-    func monthProfit(in currency: Currency) -> Double {
-        monthIncome(in: currency) - monthExpense(in: currency)
+    func monthProfit(for month: Date, in currency: Currency) -> Double {
+        monthIncome(for: month, in: currency) - monthExpense(for: month, in: currency)
     }
 
     // MARK: - Lists
 
-    /// Repository returns newest-first; take the most recent few.
-    var latestTransactions: [Transaction] { Array(transactions.prefix(5)) }
+    /// Repository returns newest-first; take the most recent few within the given month.
+    func latestTransactions(in month: Date) -> [Transaction] {
+        let calendar = Calendar.current
+        return Array(transactions.filter {
+            calendar.isDate($0.date, equalTo: month, toGranularity: .month)
+        }.prefix(5))
+    }
 
     /// All transactions for full history view
     var allTransactions: [Transaction] { transactions }

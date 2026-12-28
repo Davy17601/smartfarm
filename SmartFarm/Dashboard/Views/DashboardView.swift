@@ -5,6 +5,7 @@ struct DashboardView: View {
     @StateObject private var viewModel: DashboardViewModel
     @EnvironmentObject private var coordinator: FinanceCoordinator
     @EnvironmentObject private var settings: AppSettings
+    @EnvironmentObject private var monthSelection: MonthSelection
     @Binding private var selectedTab: Int
 
     private let transactionRepository: TransactionRepositoryProtocol
@@ -79,6 +80,8 @@ struct DashboardView: View {
 
                         // Cards section - clean separation below background image
                         VStack(spacing: Theme.Spacing.s) {
+                            MonthSelectorBar(selectedMonth: $monthSelection.selectedMonth)
+                                .padding(.horizontal, 12)
                             monthSummary
                                 .padding(.horizontal, 12)
                             quickActionsSection
@@ -269,14 +272,15 @@ struct DashboardView: View {
 
     private var monthSummary: some View {
         let currency = settings.displayCurrency
-        let profit = viewModel.monthProfit(in: currency)
+        let month = monthSelection.selectedMonth
+        let profit = viewModel.monthProfit(for: month, in: currency)
         return HStack(spacing: Theme.Spacing.s) {
             // Income card
             modernSummaryCard(
                 iconName: "arrow.up",
                 iconColor: dashboardGreen,
                 title: "ចំណូលសរុប",
-                value: CurrencyFormatter.string(viewModel.monthIncome(in: currency), currency: currency),
+                value: CurrencyFormatter.string(viewModel.monthIncome(for: month, in: currency), currency: currency),
                 valueColor: dashboardGreen,
                 percentage: 12,
                 isPositive: true
@@ -287,7 +291,7 @@ struct DashboardView: View {
                 iconName: "arrow.down",
                 iconColor: darkerRed,
                 title: "ចំណាយសរុប",
-                value: CurrencyFormatter.string(viewModel.monthExpense(in: currency), currency: currency),
+                value: CurrencyFormatter.string(viewModel.monthExpense(for: month, in: currency), currency: currency),
                 valueColor: darkerRed,
                 percentage: 5,
                 isPositive: false
@@ -470,13 +474,14 @@ struct DashboardView: View {
     // MARK: - Latest transactions
 
     private var latestTransactionsSection: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+        let latest = viewModel.latestTransactions(in: monthSelection.selectedMonth)
+        return VStack(alignment: .leading, spacing: Theme.Spacing.s) {
             HStack {
                 Text(L("finance.recent"))
                     .font(Theme.Fonts.heading)
                     .foregroundColor(Color(red: 0.07, green: 0.09, blue: 0.15)) // #111827
                 Spacer()
-                if !viewModel.latestTransactions.isEmpty {
+                if !latest.isEmpty {
                     Button(L("dashboard.undoLast")) {
                         showUndoLastAlert = true
                     }
@@ -486,13 +491,13 @@ struct DashboardView: View {
                 Button(L("common.viewAll")) { selectedTab = 1 }
                     .font(Theme.Fonts.caption).foregroundColor(Theme.brand)
             }
-            if viewModel.latestTransactions.isEmpty {
+            if latest.isEmpty {
                 FarmCard { Text(L("finance.empty")).foregroundColor(Theme.secondaryText) }
             } else {
                 FarmCard {
-                    ForEach(viewModel.latestTransactions) { transaction in
+                    ForEach(latest) { transaction in
                         transactionRow(transaction, isCompact: true)
-                        if transaction.id != viewModel.latestTransactions.last?.id {
+                        if transaction.id != latest.last?.id {
                             Divider()
                         }
                     }

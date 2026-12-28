@@ -42,6 +42,7 @@ struct MainTabView: View {
             .ignoresSafeArea(.keyboard)
         }
         .environmentObject(financeCoordinator)
+        .environmentObject(environment.monthSelection)
     }
 
     private var customTabBar: some View {

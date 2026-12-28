@@ -14,6 +14,9 @@ final class AppEnvironment: ObservableObject {
     let activityRepository: FarmActivityRepositoryProtocol
     let reminderRepository: ReminderRepositoryProtocol
 
+    /// Month shown by both the Dashboard and Finance tabs (single shared state).
+    let monthSelection = MonthSelection()
+
     init(persistence: PersistenceController = .shared) {
         self.persistence = persistence
         let context = persistence.container.viewContext

@@ -12,9 +12,15 @@ struct FinanceTabView: View {
     @State private var showingAdd = false
     @State private var showingMonthPicker = false
     @State private var showingMonthResult = false
-    @State private var selectedMonth = Date() // Track currently selected month
+    @EnvironmentObject private var monthSelection: MonthSelection // Month shared with the Dashboard tab
     @State private var tempSelectedMonth = Date()
     @State private var displayedYear: Int = Calendar.current.component(.year, from: Date())
+
+    /// Currently selected month (shared with the Dashboard tab)
+    private var selectedMonth: Date {
+        get { monthSelection.selectedMonth }
+        nonmutating set { monthSelection.selectedMonth = newValue }
+    }
 
     // MARK: - Custom Finance Colors
     // Page background (same as Settings, Dashboard, Reports)
@@ -77,24 +83,6 @@ struct FinanceTabView: View {
 
     // MARK: - Month Navigation Helpers
 
-    /// Formats the selected month/year for display in Khmer or English
-    private func formattedMonthYear(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = LocalizationManager.shared.language.locale
-        formatter.setLocalizedDateFormatFromTemplate("MMMM yyyy")
-        let dateString = formatter.string(from: date)
-
-        // Convert to Khmer numerals if in Khmer locale
-        if LocalizationManager.shared.language == .khmer {
-            let arabicToKhmer: [Character: Character] = [
-                "0": "០", "1": "១", "2": "២", "3": "៣", "4": "៤",
-                "5": "៥", "6": "៦", "7": "៧", "8": "៨", "9": "៩"
-            ]
-            return String(dateString.map { arabicToKhmer[$0] ?? $0 })
-        }
-        return dateString
-    }
-
     /// Formats date header as "ថ្ងៃ {day} {month name} {year}" in Khmer or appropriate format in English
     private func formattedDateHeader(_ date: Date) -> String {
         let calendar = Calendar.current
@@ -117,22 +105,6 @@ struct FinanceTabView: View {
         } else {
             formatter.setLocalizedDateFormatFromTemplate("d MMMM yyyy")
             return formatter.string(from: date)
-        }
-    }
-
-    private func goToPreviousMonth() {
-        if let newDate = Calendar.current.date(byAdding: .month, value: -1, to: selectedMonth) {
-            withAnimation(.easeInOut(duration: 0.3)) {
-                selectedMonth = newDate
-            }
-        }
-    }
-
-    private func goToNextMonth() {
-        if let newDate = Calendar.current.date(byAdding: .month, value: 1, to: selectedMonth) {
-            withAnimation(.easeInOut(duration: 0.3)) {
-                selectedMonth = newDate
-            }
         }
     }
 
@@ -334,7 +306,7 @@ struct FinanceTabView: View {
                 .padding(.horizontal, Theme.Spacing.m)
 
             // Month selector
-            monthSelector
+            MonthSelectorBar(selectedMonth: $monthSelection.selectedMonth)
                 .padding(.horizontal, Theme.Spacing.m)
 
             // Category chips
@@ -614,44 +586,6 @@ struct FinanceTabView: View {
             }
         }
     }
-
-    // MARK: - Month Selector
-
-    private var monthSelector: some View {
-        HStack {
-            Button(action: { goToPreviousMonth() }) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(darkText)
-            }
-
-            Spacer()
-
-            HStack(spacing: 6) {
-                Image(systemName: "calendar")
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(darkText)
-
-                Text(formattedMonthYear(selectedMonth))
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundColor(darkText)
-            }
-
-            Spacer()
-
-            Button(action: { goToNextMonth() }) {
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(darkText)
-            }
-        }
-        .padding(.horizontal, 12)
-        .frame(height: 36)
-        .background(Color.white)
-        .cornerRadius(Theme.Radius.card)
-        .shadow(color: Color.black.opacity(0.05), radius: 4, x: 0, y: 2)
-    }
-
 
     private var categoryChips: some View {
         let uniqueCategories = Array(Set(viewModel.transactions.map { $0.category }))
@@ -1081,5 +1015,6 @@ struct FinanceTabView_Previews: PreviewProvider {
         return FinanceTabView(repository: env.transactionRepository)
             .environmentObject(FinanceCoordinator())
             .environmentObject(AppSettings.shared)
+            .environmentObject(env.monthSelection)
     }
 }

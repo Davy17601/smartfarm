@@ -24,6 +24,7 @@
 		374E7CFAF5FB116C17DEA4A3 /* ReportsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F772BB194710E2126B32B1EF /* ReportsViewModel.swift */; };
 		3C068878F36FAC79B70DDB59 /* AddEditReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B89A5A3F44E295F8B88D9B4 /* AddEditReminderView.swift */; };
 		3C9C00E224B97D842DDD137E /* DocumentPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8495955502A1826DDCBEA8ED /* DocumentPicker.swift */; };
+		437D446F02506408EFD06AF2 /* MonthSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F1DD578C9884D11F09FF9F3 /* MonthSelection.swift */; };
 		529340F293EC18D84BDE2B9C /* LocalizedDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14CEE319739603BD9D4B8492 /* LocalizedDate.swift */; };
 		540A068D27B921C5D732649C /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D2EEA510B98B27522E3AEB3 /* Localization.swift */; };
 		540AB925D7CA8D339D886E33 /* FinanceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7433561DD054D9E420E7E7CB /* FinanceViewModel.swift */; };
@@ -43,6 +44,7 @@
 		76462DCD158E735B1329A91A /* FarmCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44EFDCA77AAEA8C9A488AA0D /* FarmCard.swift */; };
 		768BE8DA82356AB17D0E799D /* SectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41C7B4C5DA34E9191B8AA6A9 /* SectionHeader.swift */; };
 		84F62A80A40877C7EB95B718 /* TransactionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4C52615BCE25A7DCCB344F /* TransactionRow.swift */; };
+		8D062FF3E4A1372F5678936C /* MonthSelectorBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C51B9AB86019115C1976238 /* MonthSelectorBar.swift */; };
 		92CB8EAE47BD4AE7A50AA14D /* NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C582D921DB454A2EA2E8A992 /* NotificationSettingsView.swift */; };
 		9B94BD435D2EFD43389788D0 /* TransactionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF4CE139EF90E9F8CB9E858A /* TransactionDetailView.swift */; };
 		A172906B0FAFF6AA20B61967 /* ReminderRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE329F5275D84485181EF2F /* ReminderRepository.swift */; };
@@ -80,6 +82,7 @@
 		00A5CCE2B468430FB7C2145A /* ProfitAnalysisView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProfitAnalysisView.swift; sourceTree = "<group>"; };
 		01B6DDF3C569541FC8D3256B /* DetailedReportView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DetailedReportView.swift; sourceTree = "<group>"; };
 		05CAC6643F9342BA8A52EA98 /* AboutAppView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AboutAppView.swift; sourceTree = "<group>"; };
+		0F1DD578C9884D11F09FF9F3 /* MonthSelection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MonthSelection.swift; sourceTree = "<group>"; };
 		14CEE319739603BD9D4B8492 /* LocalizedDate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LocalizedDate.swift; sourceTree = "<group>"; };
 		16F8AD132FC92BAD0095E58B /* FinanceTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinanceTabView.swift; sourceTree = "<group>"; };
 		16F8AD162FC92C490095E58B /* FinanceCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinanceCoordinator.swift; sourceTree = "<group>"; };
@@ -105,6 +108,7 @@
 		5B3BCB192FAD97EC009A2991 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		5B3BCB1B2FAD97EC009A2991 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		5B3BCB1E2FAD97EC009A2991 /* SmartFarm.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = SmartFarm.xcdatamodel; sourceTree = "<group>"; };
+		5C51B9AB86019115C1976238 /* MonthSelectorBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MonthSelectorBar.swift; sourceTree = "<group>"; };
 		6361C6C201E9E1C107E6CED5 /* ReportExporter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReportExporter.swift; sourceTree = "<group>"; };
 		646CCFAB533220776F66B73B /* AppEnvironment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		64E1630B8417A11CB58BAF66 /* BackupView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BackupView.swift; sourceTree = "<group>"; };
@@ -323,6 +327,7 @@
 				41C7B4C5DA34E9191B8AA6A9 /* SectionHeader.swift */,
 				7E00014420D8B98794049E6C /* PrimaryButton.swift */,
 				E47CDEAD9F43D7EDFFEBD042 /* SummaryCardView.swift */,
+				5C51B9AB86019115C1976238 /* MonthSelectorBar.swift */,
 			);
 			name = Components;
 			path = Components;
@@ -489,6 +494,7 @@
 			children = (
 				646CCFAB533220776F66B73B /* AppEnvironment.swift */,
 				775FDFA2A3764BF9A10F9110 /* AppSettings.swift */,
+				0F1DD578C9884D11F09FF9F3 /* MonthSelection.swift */,
 			);
 			name = App;
 			path = App;
@@ -641,6 +647,8 @@
 				6855B307091AD28936E7E1E0 /* AppSettings.swift in Sources */,
 				529340F293EC18D84BDE2B9C /* LocalizedDate.swift in Sources */,
 				218C219AFED546EC8A8964A2 /* OnboardingView.swift in Sources */,
+				437D446F02506408EFD06AF2 /* MonthSelection.swift in Sources */,
+				8D062FF3E4A1372F5678936C /* MonthSelectorBar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

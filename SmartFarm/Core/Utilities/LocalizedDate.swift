@@ -72,6 +72,15 @@ enum LocalizedDate {
         return dateString
     }
 
+    /// Month and year (e.g., "ខែធ្នូ ២០២៦" / "December 2026"); Khmer numerals for Khmer locale.
+    static func monthYearString(_ date: Date) -> String {
+        let text = formatted(date) { $0.setLocalizedDateFormatFromTemplate("MMMM yyyy") }
+        if LocalizationManager.shared.language == .khmer {
+            return toKhmerNumerals(text)
+        }
+        return text
+    }
+
     private static func formatted(_ date: Date, _ configure: (DateFormatter) -> Void) -> String {
         let formatter = DateFormatter()
         formatter.locale = locale

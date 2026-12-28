@@ -81,6 +81,11 @@ enum LocalizedDate {
         return text
     }
 
+    /// Khmer numerals for Khmer locale, unchanged (Latin digits) otherwise.
+    static func localizedDigits(_ text: String) -> String {
+        LocalizationManager.shared.language == .khmer ? toKhmerNumerals(text) : text
+    }
+
     private static func formatted(_ date: Date, _ configure: (DateFormatter) -> Void) -> String {
         let formatter = DateFormatter()
         formatter.locale = locale

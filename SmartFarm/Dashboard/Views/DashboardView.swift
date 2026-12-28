@@ -282,8 +282,8 @@ struct DashboardView: View {
                 title: "ចំណូលសរុប",
                 value: CurrencyFormatter.string(viewModel.monthIncome(for: month, in: currency), currency: currency),
                 valueColor: dashboardGreen,
-                percentage: 12,
-                isPositive: true
+                badge: viewModel.incomeBadge(for: month, in: currency),
+                isExpense: false
             )
 
             // Expense card
@@ -293,8 +293,8 @@ struct DashboardView: View {
                 title: "ចំណាយសរុប",
                 value: CurrencyFormatter.string(viewModel.monthExpense(for: month, in: currency), currency: currency),
                 valueColor: darkerRed,
-                percentage: 5,
-                isPositive: false
+                badge: viewModel.expenseBadge(for: month, in: currency),
+                isExpense: true
             )
 
             // Profit card
@@ -304,13 +304,13 @@ struct DashboardView: View {
                 title: "ព្រាក់ចំណេញ",
                 value: CurrencyFormatter.signedString(profit, currency: currency),
                 valueColor: darkerBlue,
-                percentage: 18,
-                isPositive: true
+                badge: viewModel.profitBadge(for: month, in: currency),
+                isExpense: false
             )
         }
     }
 
-    private func modernSummaryCard(iconName: String, iconColor: Color, title: String, value: String, valueColor: Color, percentage: Int, isPositive: Bool) -> some View {
+    private func modernSummaryCard(iconName: String, iconColor: Color, title: String, value: String, valueColor: Color, badge: DashboardPercentBadge, isExpense: Bool) -> some View {
         VStack(spacing: 12) {
             // Circular icon badge at top
             ZStack {
@@ -336,7 +336,7 @@ struct DashboardView: View {
                 .minimumScaleFactor(0.7)
 
             // Percentage badge at bottom
-            percentageBadge(percentage: percentage, isPositive: isPositive, color: iconColor)
+            percentageBadge(badge: badge, isExpense: isExpense)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
@@ -346,12 +346,19 @@ struct DashboardView: View {
         .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 2)
     }
 
-    private func percentageBadge(percentage: Int, isPositive: Bool, color: Color) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: isPositive ? "arrow.up" : "arrow.down")
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundColor(color)
-            Text("\(percentage)%")
+    /// Expense card is always a red down arrow; income and profit are a green up arrow
+    /// (profit flips to a red down arrow when negative). 0% is gray with no arrow.
+    private func percentageBadge(badge: DashboardPercentBadge, isExpense: Bool) -> some View {
+        let isDown = isExpense || badge.value < 0
+        let color: Color = badge.value == 0 ? Theme.secondaryText : (isDown ? darkerRed : dashboardGreen)
+        let arrow: String? = badge.value == 0 ? nil : (isDown ? "arrow.down" : "arrow.up")
+        return HStack(spacing: 4) {
+            if let arrow = arrow {
+                Image(systemName: arrow)
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundColor(color)
+            }
+            Text(badge.displayText)
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundColor(color)
         }

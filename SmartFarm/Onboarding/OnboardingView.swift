@@ -32,9 +32,11 @@ struct OnboardingView: View {
                     .foregroundColor(Color(red: 0.1, green: 0.6, blue: 0.2))
                  + Text(" របស់អ្នក")
                     .foregroundColor(.black))
-                    .font(.system(size: 44, weight: .bold))
+                    .font(.custom("KhmerOSMuolLight", size: 32))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 32)
+                    .padding(.horizontal, 20)
                     .padding(.bottom, 16)
 
                 // Subtitle in Khmer

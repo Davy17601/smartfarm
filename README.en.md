@@ -212,7 +212,7 @@ graph TD
 
 ```mermaid
 graph LR
-    A[Onboarding] -->|First Launch| B[Dashboard]
+    A[Onboarding] -->|Tap Get started| B[Dashboard]
     B -->|Tab Bar| C[Finance]
     B -->|Tab Bar| D[Reports]
     B -->|Tab Bar| E[Settings]
@@ -242,7 +242,7 @@ graph LR
 ```
 
 **User Flow:**
-1. **First Launch**: Onboarding screen → Dashboard
+1. **Opening the app**: The welcome page appears each time the app is opened; tapping "Get started" opens the Dashboard
 2. **Main Navigation**: 4 tabs (Dashboard, Finance, Reports, Settings)
 3. **Finance**: Browse transactions, pick a month for the summary cards or open the monthly result, add/edit entries
 4. **Reports**: View charts, detailed analytics
@@ -323,7 +323,7 @@ erDiagram
         String note
         Date dueDate
         Bool isCompleted
-        String repeatInterval
+        String repeatType
     }
 ```
 
@@ -364,7 +364,7 @@ gitGraph
 - **Finance** (2025): Transaction list, add/edit forms, month selector for the summary cards
 - **Reports** (2025): Charts, analytics, monthly navigation
 - **Settings** (2025): Preferences, backup/restore, FAQ, About
-- **Onboarding** (2026): Welcome screen for first-time users
+- **Onboarding** (2026): Welcome screen shown on each launch
 - **Finance Enhancements** (2026): Month picker sheet, monthly result view
 
 **Recent Commits:**
@@ -399,7 +399,7 @@ a20e31d Improve DetailedReportView: thinner bar chart
 - A month bar and three summary cards (Total Income, Total Expense, Profit) show the selected month, with the same percentage badges as Home.
 - The All / Income / Expense tabs and the category chips filter the list; the list itself is not limited to the selected month and is grouped by day, newest first.
 - Each row shows the category icon, title, type, time and amount, with income in green with a "+" and expense in red with a "−".
-- The calendar button opens the "Choose month" picker with year arrows and a 12-month grid; after "OK", a full-screen month result shows that month's transactions grouped by day, with All / Income / Expense filters and the month's totals and transaction count.
+- The calendar button opens the "Choose month" picker with year arrows and a 12-month grid; after "OK", a full-screen month result shows that month's transactions grouped by day, with All / Income / Expense filters and the month's totals and transaction count. In the picker, a small green dot under a month name means that month has at least one transaction; the dot turns white on the selected month, and months without transactions have no dot.
 - The transaction form has an Income/Expense switch, a free-text category, an amount (must be greater than 0), a currency (KHR or USD), a date picked from a calendar, and an optional note; "Save" stays disabled until the form is valid.
 - Tapping a row opens a details screen with the amount, type, category, currency, date and note, and its "Edit" button opens the same form to change the transaction.
 
@@ -438,7 +438,7 @@ a20e31d Improve DetailedReportView: thinner bar chart
 ## 🛠️ Tech Stack
 
 ### Core Technologies
-- **SwiftUI**: Declarative UI framework (iOS 14+)
+- **SwiftUI**: Declarative UI framework (iOS 14.0+)
 - **CoreData**: Local persistence layer
 - **Combine**: Reactive programming (@Published, ObservableObject)
 - **Swift 5.0**: Primary programming language
@@ -563,7 +563,7 @@ SmartFarm/
 - **macOS**: Big Sur 11.0 or later
 - **Xcode**: 13.x (ships with iOS 15 SDK)
 - **iOS Deployment Target**: 14.0 (minimum supported iOS version)
-- **iOS Simulator**: iOS 15.2+ recommended, or physical device running iOS 14.0+
+- **iOS Simulator**: Tested on the iPhone 12 Pro Max Simulator with iOS 15.2, or a physical device running iOS 14.0 or later
 
 ### Steps
 
@@ -580,11 +580,11 @@ SmartFarm/
 
 3. **Select target:**
    - Choose `SmartFarm` scheme
-   - Select an iOS 15.2+ simulator or connected device
+   - Select the iPhone 12 Pro Max simulator (iOS 15.2) or a connected device running iOS 14.0 or later
 
 4. **Build and run:**
    - Press `⌘R` or click the Play button
-   - App will launch with onboarding screen (first time only)
+   - The app opens on the welcome page; tap "Get started" to enter the Dashboard (the welcome page appears on every launch)
 
 ### Adding New Swift Files
 
@@ -615,7 +615,7 @@ xcodebuild -project SmartFarm.xcodeproj \
 ## ⚠️ Limitations
 
 ### Current Constraints
-- **iOS 14.0 Minimum**: Must support Xcode 13 with iOS 14 deployment target
+- **iOS 14.0 Minimum**: Must support Xcode 13 with iOS 14.0 deployment target
 - **No Swift Charts**: iOS 16+ framework not available, using custom GeometryReader charts
 - **No `.searchable()`**: iOS 15+ modifier unavailable, using custom TextField search
 - **Local Data Only**: All data stored in CoreData, no cloud sync or remote backup

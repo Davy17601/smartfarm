@@ -153,12 +153,13 @@ struct AppWelcomeView: View {
                 .font(.system(size: 22, weight: .bold, design: .rounded))
                 .foregroundColor(cardSubtitleGreen)
                 .lineSpacing(6)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(0.85)
 
             Text(L("appWelcome.splashTagline"))
-                .font(.system(size: 16, weight: .medium, design: .rounded))
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
                 .foregroundColor(cardTaglineColor)
                 .lineSpacing(6)
+                .minimumScaleFactor(0.85)
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 20)
@@ -197,9 +198,11 @@ struct AppWelcomeView: View {
         Button(action: handleStart) {
             HStack(spacing: 8) {
                 Text(L("appWelcome.start"))
-                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
                 Image(systemName: "arrow.right")
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.system(size: 17, weight: .bold))
             }
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
@@ -216,8 +219,10 @@ struct AppWelcomeView: View {
 
     private var caption: some View {
         Text(L("appWelcome.startCaption"))
-            .font(.system(size: 13, weight: .regular, design: .rounded))
-            .foregroundColor(Color.white.opacity(0.9))
+            .font(.system(size: 14, weight: .semibold, design: .rounded))
+            .foregroundColor(.white)
+            .multilineTextAlignment(.center)
+            .minimumScaleFactor(0.85)
             .shadow(color: textShadow, radius: 4, x: 0, y: 1)
     }
 

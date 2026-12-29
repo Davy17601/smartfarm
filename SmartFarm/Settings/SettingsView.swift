@@ -79,8 +79,8 @@ struct SettingsView: View {
             BackButton(action: switchToNotificationsTab)
 
             Image(systemName: "gearshape.fill")
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundColor(Color.white.opacity(0.92))
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(.white)
                 .shadow(color: Color.black.opacity(0.15), radius: 2, x: 0, y: 1)
 
             Text(L("tab.settings"))
@@ -117,8 +117,14 @@ struct SettingsView: View {
                         Button {
                             localization.language = option
                         } label: {
+                            // `.font()` on a `Menu`'s own `Label` content has no
+                            // effect on iOS 14/15 — the pull-down menu's row
+                            // text is drawn by the system, not this view — but
+                            // it's harmless to state intent, and the checkmark
+                            // already makes the selected option unambiguous.
                             Label(option.displayName,
                                   systemImage: localization.language == option ? "checkmark.circle.fill" : "circle")
+                                .font(.system(size: 16, weight: .semibold))
                         }
                     }
                 }
@@ -133,6 +139,7 @@ struct SettingsView: View {
                         } label: {
                             Label(option.displayName,
                                   systemImage: settings.weekStartDay == option ? "checkmark.circle.fill" : "circle")
+                                .font(.system(size: 16, weight: .semibold))
                         }
                     }
                 }
@@ -176,18 +183,19 @@ struct SettingsView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(L("appWelcome.splashTitle"))
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .font(.system(size: 20, weight: .heavy, design: .rounded))
                     .foregroundColor(labelGreen)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.85)
 
                 Text(L("appWelcome.splashSubtitle"))
-                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .foregroundColor(mutedGreen)
                     .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("\(L("common.version")) 1.0")
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
                     .foregroundColor(labelGreen)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
@@ -209,9 +217,11 @@ struct SettingsView: View {
     private func section<Content: View>(title: String, @ViewBuilder rows: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .font(.system(size: 15, weight: .bold, design: .rounded))
                 .foregroundColor(sectionTitleGreen)
                 .lineSpacing(4)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
                 .padding(.leading, 4)
 
             VStack(spacing: 0) { rows() }
@@ -240,7 +250,7 @@ struct SettingsView: View {
             }
 
             Text(title)
-                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .font(.system(size: 17, weight: .bold, design: .rounded))
                 .foregroundColor(Theme.primaryText)
                 .lineSpacing(4)
                 .lineLimit(1)
@@ -250,14 +260,15 @@ struct SettingsView: View {
 
             if let value = value {
                 Text(value)
-                    .font(.system(size: 15, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .foregroundColor(Theme.secondaryText)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.85)
             }
 
             Image(systemName: "chevron.right")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(Theme.secondaryText.opacity(0.6))
+                .foregroundColor(Theme.secondaryText.opacity(0.75))
         }
         .padding(.horizontal, 14)
         .frame(height: 56)

@@ -12,7 +12,9 @@ struct MonthlyActivityBarChartView: View {
 
     var body: some View {
         if counts.isEmpty {
-            Text(L("reports.noData")).foregroundColor(Theme.secondaryText)
+            Text(L("reports.noData"))
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundColor(Theme.secondaryText)
         } else {
             VStack(spacing: Theme.Spacing.s) {
                 GeometryReader { geo in
@@ -45,8 +47,10 @@ struct MonthlyActivityBarChartView: View {
         HStack(spacing: Theme.Spacing.s) {
             ForEach(counts) { item in
                 Text(item.label)
-                    .font(Theme.Fonts.caption)
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(Theme.secondaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
                     .frame(maxWidth: .infinity)
             }
         }

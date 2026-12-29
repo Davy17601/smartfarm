@@ -23,12 +23,15 @@ struct AgendaRow: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.title)
-                        .font(Theme.Fonts.body.weight(.bold))
+                        .font(.system(size: 17, weight: .bold))
                         .foregroundColor(Theme.primaryText)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.9)
                     Text(item.subtitle)
-                        .font(Theme.Fonts.caption.weight(.medium))
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(CalendarTheme.mutedText)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.9)
                 }
 
                 Spacer()
@@ -53,7 +56,7 @@ struct AgendaRow: View {
     private var statusPill: some View {
         let isToday = Calendar.current.isDateInToday(item.date)
         return Text(isToday ? L("calendar.pill.today") : L("calendar.pill.later"))
-            .font(.system(size: 11, weight: .bold))
+            .font(.system(size: 12, weight: .bold))
             .foregroundColor(.white)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)

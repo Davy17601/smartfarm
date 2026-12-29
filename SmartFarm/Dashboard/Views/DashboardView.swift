@@ -41,7 +41,10 @@ struct DashboardView: View {
     private let viewAllGreen        = Color(red: Double(0x2E) / 255.0, green: Double(0x7D) / 255.0, blue: Double(0x32) / 255.0)
     private let pillGreen           = Color(red: Double(0x2E) / 255.0, green: Double(0x7D) / 255.0, blue: Double(0x32) / 255.0)
     private let gridLabelColor      = Color(red: Double(0x1F) / 255.0, green: Double(0x3D) / 255.0, blue: Double(0x24) / 255.0)
-    private let scheduleSubtextGray = Color(red: Double(0x7A) / 255.0, green: Double(0x8E) / 255.0, blue: Double(0x82) / 255.0)
+    // Darkened from the original #7A8E82 — that shade read as roughly 3.5:1
+    // against white, under the ~4.5:1 target for body text; #55665C keeps the
+    // same muted green-gray hue but reads around 6:1.
+    private let scheduleSubtextGray = Color(red: Double(0x55) / 255.0, green: Double(0x66) / 255.0, blue: Double(0x5C) / 255.0)
     private let headerCardBackground = Color.white.opacity(0.94)
 
     init(environment: AppEnvironment, selectedTab: Binding<AppTab>, addingActivity: Binding<Bool>) {
@@ -156,7 +159,7 @@ struct DashboardView: View {
                     .font(.system(size: 22, weight: .bold, design: .rounded))
                     .foregroundColor(headerTitleGreen)
                 Text(L("home.greetingSubtitle"))
-                    .font(.system(size: 15, weight: .regular, design: .rounded))
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .foregroundColor(headerSubtitleGreen)
             }
 
@@ -219,7 +222,7 @@ struct DashboardView: View {
                             Image(systemName: "calendar")
                                 .font(.system(size: 14, weight: .semibold))
                             Text(L("home.todayCard.title"))
-                                .font(.system(size: 15, weight: .medium, design: .rounded))
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
                         }
                         .foregroundColor(.white.opacity(0.92))
 
@@ -266,12 +269,13 @@ struct DashboardView: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("home.quickAdd.title"))
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
                         .foregroundColor(headerTitleGreen)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.9)
                     Text(L("home.quickAdd.subtitle"))
-                        .font(.system(size: 13, weight: .medium, design: .rounded))
-                        .foregroundColor(headerSubtitleGreen)
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .foregroundColor(scheduleSubtextGray)
                         .lineLimit(1)
                         .minimumScaleFactor(0.9)
                 }
@@ -327,9 +331,10 @@ struct DashboardView: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(chip.id.color)
                 Text(chip.label)
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
                     .foregroundColor(gridLabelColor)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.9)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
@@ -366,8 +371,9 @@ struct DashboardView: View {
                         .foregroundColor(tile.iconColor)
                 }
                 Text(L(tile.labelKey))
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundColor(gridLabelColor)
+                    .shadow(color: Color.black.opacity(0.12), radius: 1, x: 0, y: 1)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .lineSpacing(3)
@@ -443,7 +449,7 @@ struct DashboardView: View {
                 .font(.system(size: 30, weight: .medium))
                 .foregroundColor(headerSubtitleGreen.opacity(0.6))
             Text(L("home.upcoming.empty"))
-                .font(.system(size: 14, weight: .medium, design: .rounded))
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
                 .foregroundColor(scheduleSubtextGray)
             Button(action: { startQuickAdd(category: .watering) }) {
                 Text(L("calendar.addActivity"))
@@ -483,7 +489,7 @@ struct DashboardView: View {
                         Image(systemName: "calendar")
                             .font(.system(size: 11))
                         Text("\(LocalizedDate.dayMonthString(entry.date)) · \(LocalizedDate.timeString(entry.date))")
-                            .font(.system(size: 13, weight: .medium, design: .rounded))
+                            .font(.system(size: 13, weight: .semibold, design: .rounded))
                             .lineLimit(1)
                     }
                     .foregroundColor(scheduleSubtextGray)

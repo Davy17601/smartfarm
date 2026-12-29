@@ -18,21 +18,25 @@ struct BackupView: View {
             VStack(spacing: Theme.Spacing.m) {
                 FarmCard {
                     Text(L("backup.description"))
-                        .font(Theme.Fonts.body)
+                        .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(Theme.secondaryText)
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.85)
                 }
 
-                PrimaryButton(title: L("backup.export"), systemImage: "square.and.arrow.up") {
+                boldActionButton(title: L("backup.export"), systemImage: "square.and.arrow.up") {
                     exportBackup()
                 }
-                PrimaryButton(title: L("backup.restore"), systemImage: "square.and.arrow.down") {
+                boldActionButton(title: L("backup.restore"), systemImage: "square.and.arrow.down") {
                     showingPicker = true
                 }
 
                 if let message = message {
                     Text(message)
-                        .font(Theme.Fonts.caption)
+                        .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(Theme.secondaryText)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.85)
                 }
             }
             .padding(Theme.Spacing.m)
@@ -46,6 +50,30 @@ struct BackupView: View {
                 message = ok ? L("backup.restoreSuccess") : L("backup.restoreFailed")
             }
         }
+    }
+
+    /// Same visual recipe as the shared `PrimaryButton` (full-width,
+    /// `Theme.brand` fill, `ScaleButtonStyle`) but with an explicit bolder/
+    /// larger label — kept local to this screen rather than changing
+    /// `PrimaryButton` itself, since that component is also used outside the
+    /// Settings/Backup/Reports screens this font pass is scoped to.
+    private func boldActionButton(title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: Theme.Spacing.s) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 17, weight: .bold))
+                Text(title)
+                    .font(.system(size: 17, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Theme.Spacing.m)
+            .background(Theme.brand)
+            .foregroundColor(.white)
+            .cornerRadius(Theme.Radius.button)
+        }
+        .buttonStyle(ScaleButtonStyle())
     }
 
     private func exportBackup() {

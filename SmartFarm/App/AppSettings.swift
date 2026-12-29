@@ -2,17 +2,29 @@ import Foundation
 import Combine
 
 /// Which weekday the Calendar grid starts on. Raw values match
-/// `Calendar.firstWeekday` (1 = Sunday, 2 = Monday, ...).
+/// `Calendar.firstWeekday` (1 = Sunday, 2 = Monday, ...). Declaration order
+/// (Monday...Sunday) drives the Settings picker's display order via
+/// `CaseIterable.allCases`.
 enum WeekStartDay: Int, CaseIterable, Identifiable {
-    case sunday = 1
     case monday = 2
+    case tuesday = 3
+    case wednesday = 4
+    case thursday = 5
+    case friday = 6
+    case saturday = 7
+    case sunday = 1
 
     var id: Int { rawValue }
 
     var displayName: String {
         switch self {
-        case .sunday: return L("settings.weekStart.sunday")
         case .monday: return L("settings.weekStart.monday")
+        case .tuesday: return L("settings.weekStart.tuesday")
+        case .wednesday: return L("settings.weekStart.wednesday")
+        case .thursday: return L("settings.weekStart.thursday")
+        case .friday: return L("settings.weekStart.friday")
+        case .saturday: return L("settings.weekStart.saturday")
+        case .sunday: return L("settings.weekStart.sunday")
         }
     }
 }

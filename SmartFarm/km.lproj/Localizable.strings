@@ -208,6 +208,11 @@
 "settings.weekStartDay" = "ថ្ងៃចាប់ផ្តើមសប្តាហ៍";
 "settings.weekStart.sunday" = "ថ្ងៃអាទិត្យ";
 "settings.weekStart.monday" = "ថ្ងៃចន្ទ";
+"settings.weekStart.tuesday" = "ថ្ងៃអង្គារ";
+"settings.weekStart.wednesday" = "ថ្ងៃពុធ";
+"settings.weekStart.thursday" = "ថ្ងៃព្រហស្បតិ៍";
+"settings.weekStart.friday" = "ថ្ងៃសុក្រ";
+"settings.weekStart.saturday" = "ថ្ងៃសៅរ៍";
 "settings.data" = "ទិន្នន័យ";
 "settings.reports" = "របាយការណ៍ & គំនូសតាង";
 "settings.backup" = "បម្រុងទុក & ស្ដារ";

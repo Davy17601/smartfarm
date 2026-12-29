@@ -208,6 +208,11 @@
 "settings.weekStartDay" = "Week starts on";
 "settings.weekStart.sunday" = "Sunday";
 "settings.weekStart.monday" = "Monday";
+"settings.weekStart.tuesday" = "Tuesday";
+"settings.weekStart.wednesday" = "Wednesday";
+"settings.weekStart.thursday" = "Thursday";
+"settings.weekStart.friday" = "Friday";
+"settings.weekStart.saturday" = "Saturday";
 "settings.data" = "Data";
 "settings.reports" = "Reports & Charts";
 "settings.backup" = "Backup & Restore";

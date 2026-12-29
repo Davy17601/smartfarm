@@ -10,7 +10,7 @@
 
 ---
 
-## 📖 អំពី​កម្មវិធី (About)
+## 📖 About
 
 **SmartFarm** គឺជាកម្មវិធីគ្រប់គ្រងហិរញ្ញវត្ថុកសិដ្ឋាន ដែលរចនាឡើងជាពិសេសសម្រាប់កសិករខ្នាតតូច នៅកម្ពុជា។ កម្មវិធីនេះជួយអ្នកតាមដានចំណូល ចំណាយ និងវិភាគប្រាក់ចំណេញកសិដ្ឋានរបស់អ្នកបានយ៉ាងងាយស្រួល។
 
@@ -24,253 +24,153 @@
 
 ---
 
-## 🖼️ ទស្សនាកម្មវិធី (Screenshots)
+## 📱 Screenshots
 
-<table>
+<table width="100%">
 <tr>
-<td width="33%">
-
-### 🌾 Onboarding
-Welcome screen introducing SmartFarm's core features: track income, manage expenses, and analyze farm profitability.
-
-<img src="docs/screenshots/01-onboarding.png" alt="Onboarding" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/01-onboarding.png" alt="Onboarding" width="240"><br>
+<b>Onboarding · Welcome</b><br>
+Welcome screen: track income, manage expenses, analyze farm profit.
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/02-dashboard.png" alt="Dashboard" width="240"><br>
+<b>Home · Summary</b><br>
+November 2026: income 4,570,000៛, expense 2,600,000៛, profit +1,970,000៛.
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/21-dashboard-expense-by-category.png" alt="Expense by Category" width="240"><br>
+<b>Home · Expense by Category</b><br>
+Scroll down: pie chart and category list with percentage and amount.
 </td>
 </tr>
-</table>
-
-### 🏠 Dashboard
-
-<table>
 <tr>
-<td width="33%">
-
-#### 📱 Home
-Home screen for November 2026 (វិច្ឆិកា ២០២៦) with a month selector. The summary cards show income 4,570,000៛ (↑ 100%), expense 2,600,000៛ (↓ 57%) and profit +1,970,000៛ (↑ 43%); each badge is that figure's share of the month's income. Below are the quick-action buttons (add income, add expense, reports, settings) and the latest transactions with a "View all" link.
-
-<img src="docs/screenshots/02-dashboard.png" alt="Dashboard" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/03-finance-list.png" alt="Finance List" width="240"><br>
+<b>Finance · List</b><br>
+All / Income / Expense tabs, search and summary cards. List grouped by date.
 </td>
-<td width="33%">
-
-#### 📊 Expense by Category
-Further down the Dashboard (scroll down): a pie chart of expenses by category, followed by a list of every category with its percentage share of total expenses and its amount (for example 23% for 2,000,000៛).
-
-<img src="docs/screenshots/21-dashboard-expense-by-category.png" alt="Expense by Category" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/22-finance-income-filter.png" alt="Finance income filter" width="240"><br>
+<b>Finance · Income Filter</b><br>
+Income tab: only income entries, in green with a + sign.
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/23-finance-expense-filter.png" alt="Finance expense filter" width="240"><br>
+<b>Finance · Expense Filter</b><br>
+Expense tab: only expense entries, in red with a − sign.
 </td>
 </tr>
-</table>
-
-### 💰 Finance
-
-<table>
 <tr>
-<td width="33%">
-
-#### 💰 Finance List
-Finance tab with the All / Income / Expense tabs, a search bar, category chips and a month selector (November 2026). The three summary cards follow the selected month: income 4,570,000៛, expense 2,600,000៛, profit 1,970,000៛ with 100% / 57% / 43% badges. The list below is grouped by date and is not limited to that month; it also shows entries from December. The calendar button next to the tabs opens the month picker.
-
-<img src="docs/screenshots/03-finance-list.png" alt="Finance List" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/04-finance-month-picker.png" alt="Month Picker" width="240"><br>
+<b>Finance · Month Picker</b><br>
+Year 2026 with twelve months (November selected). Dots mark months with transactions.
 </td>
-<td width="33%">
-
-#### 🟢 Income Filter
-The Income tab selected: only income entries are listed, shown in green with a + sign (for example +150,000៛, +600,000៛ and +2,000,000៛). The summary cards stay the same.
-
-<img src="docs/screenshots/22-finance-income-filter.png" alt="Finance income filter" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/05-finance-month-result.png" alt="Monthly Result" width="240"><br>
+<b>Finance · Month Result</b><br>
+November 2026: income 4,570,000៛, expense 2,600,000៛, profit 1,970,000៛.
 </td>
-<td width="33%">
-
-#### 🔴 Expense Filter
-The Expense tab selected: only expense entries are listed, shown in red with a − sign (for example −50,000៛, −500,000៛, −70,000៛ and −700,000៛).
-
-<img src="docs/screenshots/23-finance-expense-filter.png" alt="Finance expense filter" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/06-add-transaction.png" alt="Add Transaction" width="240"><br>
+<b>Finance · Add Transaction</b><br>
+Income / Expense toggle, category, amount 700000 (៛), date, repeat, note and Save.
 </td>
 </tr>
-
 <tr>
-<td width="33%">
-
-#### 📅 Month Picker
-Month selection sheet showing the year 2026 with back/forward arrows and twelve month buttons (November selected). A dot under a month marks months that have transactions, as explained by the note at the bottom. It also has a "This month" button, a confirm button and a Cancel link.
-
-<img src="docs/screenshots/04-finance-month-picker.png" alt="Month Picker" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/07-reports.png" alt="Reports overview" width="240"><br>
+<b>Reports · Overview</b><br>
+Net profit 1,970,000៛ (43%), weekly chart with profit line, "Detailed report" button.
 </td>
-<td width="33%">
-
-#### 📊 Month Result
-Result screen for November 2026 (ខែ វិច្ឆិកា ២០២៦) with Total / Income / Expense tabs. It shows income 4,570,000៛, expense 2,600,000៛ and profit 1,970,000៛, followed by that month's transactions grouped by date (for example 28 November: +2,000,000៛ and −500,000៛).
-
-<img src="docs/screenshots/05-finance-month-result.png" alt="Monthly Result" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/25-reports-income-expense.png" alt="Reports income and expense" width="240"><br>
+<b>Reports · Income / Expense</b><br>
+Income 4,570,000៛ and expense 2,600,000៛ cards with the weekly bar chart.
 </td>
-<td width="33%">
-
-#### ➕ Add Transaction
-Entry form with the Income / Expense toggle (Income selected), a category typed in as text (លក់គោ), the amount 700000 with a currency dropdown (៛), the date 29 December 2026, a Repeat dropdown showing "Once", an optional note field and the Save button.
-
-<img src="docs/screenshots/06-add-transaction.png" alt="Add Transaction" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/26-reports-categories.png" alt="Reports categories" width="240"><br>
+<b>Reports · Categories</b><br>
+Expense donut chart and category list with percentage and amount.
 </td>
 </tr>
-</table>
-
-### 📈 Reports
-
-<table>
 <tr>
-<td width="33%">
-
-#### 📈 Overview
-Reports tab for November 2026 with month arrows and three sub-tabs (Overview / Income-Expense / Categories); Overview is selected. It shows the net profit card, 1,970,000៛ with a 43% badge, a bar chart of income (green) and expense (red) per week with a profit line (orange), and the "Detailed report" button. The expense proportion chart starts below.
-
-<img src="docs/screenshots/07-reports.png" alt="Reports overview" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/08-detailed-report.png" alt="Detailed Report" width="240"><br>
+<b>Reports · Detailed Report</b><br>
+Last 30 days: income 2,600,000៛, expense 550,000៛, profit 2,050,000៛.
 </td>
-<td width="33%">
-
-#### 💱 Income / Expense Tab
-The Income / Expense sub-tab for November 2026: an income card (4,570,000៛) and an expense card (2,600,000៛), then the weekly bar chart of income and expense for weeks 1–7, 8–14, 15–21, 22–28 and 29–30.
-
-<img src="docs/screenshots/25-reports-income-expense.png" alt="Reports income and expense" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/10-settings.png" alt="Settings" width="240"><br>
+<b>Settings · Main</b><br>
+Farm profile card and three groups: General, Data and Help.
 </td>
-<td width="33%">
-
-#### 🍩 Categories Tab
-The Categories sub-tab: the expense proportion donut chart and a list of categories, each with its percentage share of total expenses and its amount (26% – 700,000៛, 19% – 500,000៛, 11% – 300,000៛, 9% – 250,000៛, 7%, 7% and 17% for "Other").
-
-<img src="docs/screenshots/26-reports-categories.png" alt="Reports categories" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/11-language.png" alt="Language" width="240"><br>
+<b>Settings · Language</b><br>
+Khmer (ខ្មែរ) selected with a checkmark, and English.
 </td>
 </tr>
-
 <tr>
-<td width="33%">
-
-#### 📊 Detailed Report (last 30 days)
-Detailed report with the period selector 7 days / 30 days / 3 months / 1 year; "30 days" is selected, covering 29 Nov – 29 Dec 2026 (a rolling period, not a calendar month). Cards show income 2,600,000៛ (100%), expense 550,000៛ (↓ 21%) and profit 2,050,000៛ (↑ 79%), each as a share of the period's income. Below are the summary-by-category donut chart (550,000៛ in the centre; 90% and 9% for its two categories) and the income / expense / profit chart with its tabs.
-
-<img src="docs/screenshots/08-detailed-report.png" alt="Detailed Report" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/12-currency.png" alt="Currency" width="240"><br>
+<b>Settings · Currency</b><br>
+Riel (KHR) selected, Dollar (USD) below. Exchange rate 4100 with a Save button.
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/27-notifications.png" alt="Notifications" width="240"><br>
+<b>Settings · Notifications</b><br>
+Three switches, all on: daily notifications, weekly reports, transaction reminders.
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/13-backup.png" alt="Backup" width="240"><br>
+<b>Settings · Backup &amp; Restore</b><br>
+Backs up to a JSON file: "Back up now", "Last backup" and "Restore data".
 </td>
 </tr>
-</table>
-
-### ⚙️ Settings
-
-<table>
 <tr>
-<td width="33%">
-
-#### ⚙️ Settings
-Settings screen with the farm profile card and three groups: General (Language, Currency, Notifications), Data (Backup and the "Reports & Charts" menu item, which has no screenshot of its own) and Help (Help & FAQ, About SmartFarm).
-
-<img src="docs/screenshots/10-settings.png" alt="Settings" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/14-faq.png" alt="FAQ" width="240"><br>
+<b>Settings · Help &amp; FAQ</b><br>
+Five frequently asked questions. Tap one to open its answer.
 </td>
-<td width="33%">
-
-#### 🌐 Language Selection
-Two languages are listed: Khmer (ខ្មែរ), shown with a checkmark as the selected language, and English.
-
-<img src="docs/screenshots/11-language.png" alt="Language" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/16-faq-answer-1.png" alt="FAQ Answer 1" width="240"><br>
+<b>Settings · FAQ Answer 1</b><br>
+"How to add a new transaction?" Blue + icon, 4 numbered steps.
 </td>
-<td width="33%">
-
-#### 💵 Currency Selection
-Riel (KHR) is selected, with Dollar (USD) listed below. The exchange-rate card (riel per 1 dollar) shows 4100 with a Save button; the hint says it is used to convert amounts when the display currency changes.
-
-<img src="docs/screenshots/12-currency.png" alt="Currency" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/17-faq-answer-2.png" alt="FAQ Answer 2" width="240"><br>
+<b>Settings · FAQ Answer 2</b><br>
+"How to view reports?" Orange chart icon, 3 numbered steps.
 </td>
 </tr>
-
 <tr>
-<td width="33%">
-
-#### 🔔 Notifications
-Three switches, all turned on: Daily notifications, Weekly reports and Transaction reminders.
-
-<img src="docs/screenshots/27-notifications.png" alt="Notifications" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/18-faq-answer-3.png" alt="FAQ Answer 3" width="240"><br>
+<b>Settings · FAQ Answer 3</b><br>
+"How to change the language?" Purple globe icon, a single sentence.
 </td>
-<td width="33%">
-
-#### 💾 Backup & Restore
-Explains that your financial data is backed up to a JSON file. It has a "Back up now" button, a "Last backup" card and a "Restore data" button, with a hint to choose a previously saved JSON file.
-
-<img src="docs/screenshots/13-backup.png" alt="Backup" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/19-faq-answer-4.png" alt="FAQ Answer 4" width="240"><br>
+<b>Settings · FAQ Answer 4</b><br>
+"How to back up data?" Green document icon, a single paragraph.
 </td>
-<td width="33%">
-
-#### ❓ Help & FAQ
-Five frequently asked questions: how to add a new transaction, how to view reports, how to change the language, how to back up data, and which expense categories exist. Tap a question to open its answer screen.
-
-<img src="docs/screenshots/14-faq.png" alt="FAQ" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/20-faq-answer-5.png" alt="FAQ Answer 5" width="240"><br>
+<b>Settings · FAQ Answer 5</b><br>
+"Which expense categories exist?" Brown list icon, a single paragraph.
 </td>
 </tr>
-
 <tr>
-<td width="33%">
-
-#### ❓ FAQ Answer 1
-"How to add a new transaction?" with a blue + icon and 4 numbered steps: tap + on the Dashboard or Finance tab, choose Income or Expense, enter the amount, category and date, then tap Save.
-
-<img src="docs/screenshots/16-faq-answer-1.png" alt="FAQ Answer 1" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/15-about.png" alt="About" width="240"><br>
+<b>Settings · About</b><br>
+Leaf icon, SmartFarm version 1.0 (1) and a short description.
 </td>
-<td width="33%">
-
-#### ❓ FAQ Answer 2
-"How to view reports?" with an orange chart icon and 3 numbered steps: tap Reports in the bottom bar, use the < > arrows to change the month, and tap "Detailed report" for the charts and the daily list.
-
-<img src="docs/screenshots/17-faq-answer-2.png" alt="FAQ Answer 2" width="100%">
-
-</td>
-<td width="33%">
-
-#### ❓ FAQ Answer 3
-"How to change the language?" with a purple globe icon and a single sentence: Settings → Language → choose Khmer or English.
-
-<img src="docs/screenshots/18-faq-answer-3.png" alt="FAQ Answer 3" width="100%">
-
-</td>
-</tr>
-
-<tr>
-<td width="33%">
-
-#### ❓ FAQ Answer 4
-"How to back up data?" with a green document icon and a single paragraph: Settings → Backup data → tap "Back up now" and save the file in Files; to restore, tap "Restore data" and choose the JSON file.
-
-<img src="docs/screenshots/19-faq-answer-4.png" alt="FAQ Answer 4" width="100%">
-
-</td>
-<td width="33%">
-
-#### ❓ FAQ Answer 5
-"Which expense categories exist?" with a brown list icon and a single paragraph listing seeds, fertilizer, labor, tools, sales and other.
-
-<img src="docs/screenshots/20-faq-answer-5.png" alt="FAQ Answer 5" width="100%">
-
-</td>
-<td width="33%">
-
-#### ℹ️ About
-About SmartFarm screen with a leaf icon, the name SmartFarm, version 1.0 (1) and a short description of the app.
-
-<img src="docs/screenshots/15-about.png" alt="About" width="100%">
-
-</td>
+<td width="33%"></td>
+<td width="33%"></td>
 </tr>
 </table>
 

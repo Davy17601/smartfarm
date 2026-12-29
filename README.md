@@ -26,251 +26,151 @@
 
 ## 🖼️ រូបភាពអេក្រង់កម្មវិធី
 
-<table>
+<table width="100%">
 <tr>
-<td width="33%">
-
-### 🌾 ទំព័រស្វាគមន៍
-អេក្រង់ស្វាគមន៍ណែនាំមុខងារសំខាន់របស់ SmartFarm៖ តាមដានចំណូល គ្រប់គ្រងចំណាយ និងវិភាគប្រាក់ចំណេញកសិដ្ឋាន។
-
-<img src="docs/screenshots/01-onboarding.png" alt="Onboarding" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/01-onboarding.png" alt="Onboarding" width="240"><br>
+<b>ស្វាគមន៍ · ទំព័រស្វាគមន៍</b><br>
+អេក្រង់ស្វាគមន៍៖ តាមដានចំណូល គ្រប់គ្រងចំណាយ និងវិភាគប្រាក់ចំណេញកសិដ្ឋាន។
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/02-dashboard.png" alt="Dashboard" width="240"><br>
+<b>ទំព័រដើម · សង្ខេប</b><br>
+ខែវិច្ឆិកា ២០២៦៖ ចំណូល 4,570,000៛ ចំណាយ 2,600,000៛ ចំណេញ +1,970,000៛។
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/21-dashboard-expense-by-category.png" alt="Expense by Category" width="240"><br>
+<b>ទំព័រដើម · ចំណាយតាមប្រភេទ</b><br>
+រមូរចុះក្រោម៖ ក្រាហ្វិក pie និងបញ្ជីប្រភេទជាមួយភាគរយ និងចំនួនទឹកប្រាក់។
 </td>
 </tr>
-</table>
-
-### 🏠 ទំព័រដើម
-
-<table>
 <tr>
-<td width="33%">
-
-#### 📱 ទំព័រដើម
-អេក្រង់ដើមសម្រាប់ខែវិច្ឆិកា ២០២៦ ជាមួយប៊ូតុងជ្រើសរើសខែ។ កាតសង្ខេបបង្ហាញចំណូល 4,570,000៛ (↑ 100%) ចំណាយ 2,600,000៛ (↓ 57%) និងចំណេញ +1,970,000៛ (↑ 43%)។ ភាគរយនីមួយៗជាចំណែកនៃចំណូលរបស់ខែនោះ។ ខាងក្រោមមានប៊ូតុងសកម្មភាពរហ័ស (បន្ថែមចំណូល បន្ថែមចំណាយ របាយការណ៍ ការកំណត់) និងប្រតិបត្តិការថ្មីៗជាមួយតំណ "មើលទាំងអស់"។
-
-<img src="docs/screenshots/02-dashboard.png" alt="Dashboard" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/03-finance-list.png" alt="Finance List" width="240"><br>
+<b>ហិរញ្ញវត្ថុ · បញ្ជី</b><br>
+ផ្ទាំង ទាំងអស់ / ចំណូល / ចំណាយ ការស្វែងរក និងកាតសង្ខេប។ បញ្ជីដាក់ជាក្រុមតាមកាលបរិច្ឆេទ។
 </td>
-<td width="33%">
-
-#### 📊 ចំណាយតាមប្រភេទ
-នៅខាងក្រោមទំព័រដើម (រមូរចុះក្រោម)៖ ក្រាហ្វិក pie នៃចំណាយតាមប្រភេទ បន្ទាប់មកបញ្ជីប្រភេទនីមួយៗជាមួយភាគរយនៃចំណាយសរុប និងចំនួនទឹកប្រាក់ (ឧទាហរណ៍ 23% សម្រាប់ 2,000,000៛)។
-
-<img src="docs/screenshots/21-dashboard-expense-by-category.png" alt="Expense by Category" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/22-finance-income-filter.png" alt="Finance income filter" width="240"><br>
+<b>ហិរញ្ញវត្ថុ · ច្រោះចំណូល</b><br>
+ផ្ទាំងចំណូល៖ បង្ហាញតែធាតុចំណូល ជាពណ៌បៃតងជាមួយសញ្ញា +។
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/23-finance-expense-filter.png" alt="Finance expense filter" width="240"><br>
+<b>ហិរញ្ញវត្ថុ · ច្រោះចំណាយ</b><br>
+ផ្ទាំងចំណាយ៖ បង្ហាញតែធាតុចំណាយ ជាពណ៌ក្រហមជាមួយសញ្ញា −។
 </td>
 </tr>
-</table>
-
-### 💰 ហិរញ្ញវត្ថុ
-
-<table>
 <tr>
-<td width="33%">
-
-#### 💰 បញ្ជីហិរញ្ញវត្ថុ
-ផ្ទាំងហិរញ្ញវត្ថុជាមួយផ្ទាំង ទាំងអស់ / ចំណូល / ចំណាយ របារស្វែងរក ប៊ូតុងប្រភេទ និងប៊ូតុងជ្រើសរើសខែ (ខែវិច្ឆិកា ២០២៦)។ កាតសង្ខេបទាំងបីតាមខែដែលបានជ្រើស៖ ចំណូល 4,570,000៛ ចំណាយ 2,600,000៛ ចំណេញ 1,970,000៛ ជាមួយ 100% / 57% / 43%។ បញ្ជីខាងក្រោមដាក់ជាក្រុមតាមកាលបរិច្ឆេទ ហើយមិនកំណត់ត្រឹមខែនោះទេ ថែមទាំងបង្ហាញធាតុខែធ្នូផងដែរ។ ប៊ូតុងប្រតិទិនក្បែរផ្ទាំងបើកផ្ទាំងជ្រើសរើសខែ។
-
-<img src="docs/screenshots/03-finance-list.png" alt="Finance List" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/04-finance-month-picker.png" alt="Month Picker" width="240"><br>
+<b>ហិរញ្ញវត្ថុ · ជ្រើសរើសខែ</b><br>
+ឆ្នាំ 2026 ជាមួយខែទាំងដប់ពីរ (ជ្រើសខែវិច្ឆិកា)។ ចំណុចបញ្ជាក់ថាមានប្រតិបត្តិការ។
 </td>
-<td width="33%">
-
-#### 🟢 ច្រោះចំណូល
-ផ្ទាំងចំណូលត្រូវបានជ្រើស៖ បង្ហាញតែធាតុចំណូល ជាពណ៌បៃតងជាមួយសញ្ញា + (ឧទាហរណ៍ +150,000៛ +600,000៛ និង +2,000,000៛)។ កាតសង្ខេបនៅដដែល។
-
-<img src="docs/screenshots/22-finance-income-filter.png" alt="Finance income filter" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/05-finance-month-result.png" alt="Monthly Result" width="240"><br>
+<b>ហិរញ្ញវត្ថុ · លទ្ធផលប្រចាំខែ</b><br>
+ខែវិច្ឆិកា ២០២៦៖ ចំណូល 4,570,000៛ ចំណាយ 2,600,000៛ ចំណេញ 1,970,000៛។
 </td>
-<td width="33%">
-
-#### 🔴 ច្រោះចំណាយ
-ផ្ទាំងចំណាយត្រូវបានជ្រើស៖ បង្ហាញតែធាតុចំណាយ ជាពណ៌ក្រហមជាមួយសញ្ញា − (ឧទាហរណ៍ −50,000៛ −500,000៛ −70,000៛ និង −700,000៛)។
-
-<img src="docs/screenshots/23-finance-expense-filter.png" alt="Finance expense filter" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/06-add-transaction.png" alt="Add Transaction" width="240"><br>
+<b>ហិរញ្ញវត្ថុ · បញ្ចូលប្រតិបត្តិការ</b><br>
+ប៊ូតុងប្តូរ ចំណូល / ចំណាយ ប្រភេទ ចំនួនទឹកប្រាក់ 700000 (៛) កាលបរិច្ឆេទ ម្តងទៀត វាលចំណាំ និងរក្សាទុក។
 </td>
 </tr>
-
 <tr>
-<td width="33%">
-
-#### 📅 ជ្រើសរើសខែ
-ផ្ទាំងជ្រើសរើសខែបង្ហាញឆ្នាំ 2026 ជាមួយព្រួញថយក្រោយ/ទៅមុខ និងប៊ូតុងខែទាំងដប់ពីរ (ខែវិច្ឆិកាត្រូវបានជ្រើស)។ ចំណុចក្រោមខែមួយ បញ្ជាក់ថាខែនោះមានប្រតិបត្តិការ ដូចមានចែងក្នុងកំណត់សម្គាល់ខាងក្រោម។ ក៏មានប៊ូតុង "ខែនេះ" ប៊ូតុងយល់ព្រម និងតំណបោះបង់។
-
-<img src="docs/screenshots/04-finance-month-picker.png" alt="Month Picker" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/07-reports.png" alt="Reports overview" width="240"><br>
+<b>របាយការណ៍ · ទិដ្ឋភាពទូទៅ</b><br>
+ចំណេញសុទ្ធ 1,970,000៛ (43%) ក្រាហ្វិកប្រចាំសប្តាហ៍ជាមួយបន្ទាត់ចំណេញ និងប៊ូតុង "របាយការណ៍លម្អិត"។
 </td>
-<td width="33%">
-
-#### 📊 លទ្ធផលប្រចាំខែ
-អេក្រង់លទ្ធផលសម្រាប់ខែវិច្ឆិកា ២០២៦ ជាមួយផ្ទាំង សរុប / ចំណូល / ចំណាយ។ បង្ហាញចំណូល 4,570,000៛ ចំណាយ 2,600,000៛ និងចំណេញ 1,970,000៛ បន្ទាប់មកប្រតិបត្តិការរបស់ខែនោះដាក់ជាក្រុមតាមកាលបរិច្ឆេទ (ឧទាហរណ៍ ថ្ងៃទី ២៨ វិច្ឆិកា៖ +2,000,000៛ និង −500,000៛)។
-
-<img src="docs/screenshots/05-finance-month-result.png" alt="Monthly Result" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/25-reports-income-expense.png" alt="Reports income and expense" width="240"><br>
+<b>របាយការណ៍ · ចំណូល/ចំណាយ</b><br>
+កាតចំណូល 4,570,000៛ និងចំណាយ 2,600,000៛ ជាមួយក្រាហ្វិកកំណាត់ប្រចាំសប្តាហ៍។
 </td>
-<td width="33%">
-
-#### ➕ បញ្ចូលប្រតិបត្តិការ
-ទម្រង់បញ្ចូលជាមួយប៊ូតុងប្តូរ ចំណូល / ចំណាយ (ជ្រើសចំណូល) ប្រភេទដែលវាយជាអក្សរ (លក់គោ) ចំនួនទឹកប្រាក់ 700000 ជាមួយម៉ឺនុយរូបិយប័ណ្ណ (៛) កាលបរិច្ឆេទ 29 ធ្នូ 2026 ម៉ឺនុយធ្វើម្តងទៀតបង្ហាញ "ម្តង" វាលចំណាំជាជម្រើស និងប៊ូតុងរក្សាទុក។
-
-<img src="docs/screenshots/06-add-transaction.png" alt="Add Transaction" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/26-reports-categories.png" alt="Reports categories" width="240"><br>
+<b>របាយការណ៍ · ជំពូក</b><br>
+ក្រាហ្វិក donut ចំណាយ និងបញ្ជីប្រភេទជាមួយភាគរយ និងចំនួនទឹកប្រាក់។
 </td>
 </tr>
-</table>
-
-### 📈 របាយការណ៍
-
-<table>
 <tr>
-<td width="33%">
-
-#### 📈 ទិដ្ឋភាពទូទៅ
-ផ្ទាំងរបាយការណ៍សម្រាប់ខែវិច្ឆិកា ២០២៦ ជាមួយព្រួញប្តូរខែ និងផ្ទាំងរងបីគឺ ទិដ្ឋភាពទូទៅ / ចំណូល/ចំណាយ / ជំពូក ដែល "ទិដ្ឋភាពទូទៅ" ត្រូវបានជ្រើស។ បង្ហាញកាតចំណេញសុទ្ធ 1,970,000៛ ជាមួយ 43% ក្រាហ្វិកកំណាត់ចំណូល (បៃតង) និងចំណាយ (ក្រហម) ប្រចាំសប្តាហ៍ ជាមួយបន្ទាត់ចំណេញ (ពណ៌ទឹកក្រូច) និងប៊ូតុង "របាយការណ៍លម្អិត"។ ក្រាហ្វិកសមាមាត្រចំណាយចាប់ផ្តើមនៅខាងក្រោម។
-
-<img src="docs/screenshots/07-reports.png" alt="Reports overview" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/08-detailed-report.png" alt="Detailed Report" width="240"><br>
+<b>របាយការណ៍ · របាយការណ៍លម្អិត</b><br>
+30 ថ្ងៃចុងក្រោយ៖ ចំណូល 2,600,000៛ ចំណាយ 550,000៛ ចំណេញ 2,050,000៛។
 </td>
-<td width="33%">
-
-#### 💱 ផ្ទាំងចំណូល/ចំណាយ
-ផ្ទាំងរងចំណូល/ចំណាយសម្រាប់ខែវិច្ឆិកា ២០២៦៖ កាតចំណូល (4,570,000៛) និងកាតចំណាយ (2,600,000៛) បន្ទាប់មកក្រាហ្វិកកំណាត់ចំណូល និងចំណាយប្រចាំសប្តាហ៍ សម្រាប់ថ្ងៃទី 1–7, 8–14, 15–21, 22–28 និង 29–30។
-
-<img src="docs/screenshots/25-reports-income-expense.png" alt="Reports income and expense" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/10-settings.png" alt="Settings" width="240"><br>
+<b>ការកំណត់ · ទំព័រមេ</b><br>
+កាតប្រវត្តិរូបកសិដ្ឋាន និងក្រុមបី៖ ទូទៅ ទិន្នន័យ និងជំនួយ។
 </td>
-<td width="33%">
-
-#### 🍩 ផ្ទាំងជំពូក
-ផ្ទាំងរងជំពូក៖ ក្រាហ្វិក donut សមាមាត្រចំណាយ និងបញ្ជីប្រភេទ ដែលនីមួយៗមានភាគរយនៃចំណាយសរុប និងចំនួនទឹកប្រាក់ (26% – 700,000៛, 19% – 500,000៛, 11% – 300,000៛, 9% – 250,000៛, 7%, 7% និង 17% សម្រាប់ "ផ្សេងៗ")។
-
-<img src="docs/screenshots/26-reports-categories.png" alt="Reports categories" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/11-language.png" alt="Language" width="240"><br>
+<b>ការកំណត់ · ភាសា</b><br>
+ខ្មែរ (ខ្មែរ) ត្រូវបានជ្រើសដោយសញ្ញាធីក និង English។
 </td>
 </tr>
-
 <tr>
-<td width="33%">
-
-#### 📊 របាយការណ៍លម្អិត (30 ថ្ងៃចុងក្រោយ)
-របាយការណ៍លម្អិតជាមួយការជ្រើសរើសរយៈពេល 7 ថ្ងៃ / 30 ថ្ងៃ / 3 ខែ / 1 ឆ្នាំ។ "30 ថ្ងៃ" ត្រូវបានជ្រើស គ្របដណ្តប់ពី 29 វិច្ឆិកា ដល់ 29 ធ្នូ 2026 (រយៈពេលរំកិល មិនមែនខែប្រតិទិនទេ)។ កាតបង្ហាញចំណូល 2,600,000៛ (100%) ចំណាយ 550,000៛ (↓ 21%) និងចំណេញ 2,050,000៛ (↑ 79%) ដែលនីមួយៗជាចំណែកនៃចំណូលរបស់រយៈពេលនោះ។ ខាងក្រោមមានដ្យាក្រាម donut សង្ខេបតាមប្រភេទ (550,000៛ នៅចំកណ្តាល 90% និង 9% សម្រាប់ពីរប្រភេទ) និងក្រាហ្វិកចំណូល / ចំណាយ / ចំណេញជាមួយផ្ទាំងរបស់វា។
-
-<img src="docs/screenshots/08-detailed-report.png" alt="Detailed Report" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/12-currency.png" alt="Currency" width="240"><br>
+<b>ការកំណត់ · រូបិយប័ណ្ណ</b><br>
+រៀល (KHR) ត្រូវបានជ្រើស ដុល្លារ (USD) នៅខាងក្រោម។ អត្រាប្តូរប្រាក់ 4100 ជាមួយប៊ូតុងរក្សាទុក។
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/27-notifications.png" alt="Notifications" width="240"><br>
+<b>ការកំណត់ · ការជូនដំណឹង</b><br>
+កុងតាក់ទាំងបីបើកទាំងអស់៖ ជូនដំណឹងប្រចាំថ្ងៃ របាយការណ៍ប្រចាំសប្តាហ៍ ការរំលឹកប្រតិបត្តិការ។
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/13-backup.png" alt="Backup" width="240"><br>
+<b>ការកំណត់ · បម្រុងទុក និងស្តារ</b><br>
+បម្រុងទុកទៅឯកសារ JSON៖ "បម្រុងទុកឥឡូវនេះ" "ការបម្រុងទុកចុងក្រោយ" និង "ស្តារទិន្នន័យ"។
 </td>
 </tr>
-</table>
-
-### ⚙️ ការកំណត់
-
-<table>
 <tr>
-<td width="33%">
-
-#### ⚙️ ការកំណត់
-អេក្រង់ការកំណត់ជាមួយកាតប្រវត្តិរូបកសិដ្ឋាន និងក្រុមបី៖ ទូទៅ (ភាសា រូបិយប័ណ្ណ ការជូនដំណឹង) ទិន្នន័យ (បម្រុងទុក និងធាតុម៉ឺនុយ "របាយការណ៍ & គំនូសតាង" ដែលគ្មានរូបភាពផ្ទាល់ខ្លួន) និងជំនួយ (ជំនួយ និងសំណួរញឹកញាប់ អំពីកម្មវិធី SmartFarm)។
-
-<img src="docs/screenshots/10-settings.png" alt="Settings" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/14-faq.png" alt="FAQ" width="240"><br>
+<b>ការកំណត់ · ជំនួយ និងសំណួរញឹកញាប់</b><br>
+សំណួរញឹកញាប់ប្រាំ។ ចុចសំណួរដើម្បីបើកអេក្រង់ចម្លើយ។
 </td>
-<td width="33%">
-
-#### 🌐 ជ្រើសរើសភាសា
-មានភាសាពីរ៖ ខ្មែរ (ខ្មែរ) ដែលមានសញ្ញាធីកជាភាសាដែលបានជ្រើស និង English។
-
-<img src="docs/screenshots/11-language.png" alt="Language" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/16-faq-answer-1.png" alt="FAQ Answer 1" width="240"><br>
+<b>ការកំណត់ · ចម្លើយ FAQ ទី ១</b><br>
+"របៀបបន្ថែមប្រតិបត្តិការថ្មី?" រូបតំណាង + ពណ៌ខៀវ ជំហានមានលេខ 4។
 </td>
-<td width="33%">
-
-#### 💵 ជ្រើសរើសរូបិយប័ណ្ណ
-រៀល (KHR) ត្រូវបានជ្រើស ហើយដុល្លារ (USD) នៅខាងក្រោម។ កាតអត្រាប្តូរប្រាក់ (រៀលក្នុង 1 ដុល្លារ) បង្ហាញ 4100 ជាមួយប៊ូតុងរក្សាទុក ហើយអត្ថបទណែនាំថា ប្រើសម្រាប់បម្លែងចំនួនទឹកប្រាក់ពេលប្តូររូបិយប័ណ្ណបង្ហាញ។
-
-<img src="docs/screenshots/12-currency.png" alt="Currency" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/17-faq-answer-2.png" alt="FAQ Answer 2" width="240"><br>
+<b>ការកំណត់ · ចម្លើយ FAQ ទី ២</b><br>
+"របៀបមើលរបាយការណ៍?" រូបតំណាងក្រាហ្វិកពណ៌ទឹកក្រូច ជំហានមានលេខ 3។
 </td>
 </tr>
-
 <tr>
-<td width="33%">
-
-#### 🔔 ការជូនដំណឹង
-កុងតាក់ទាំងបីបើកទាំងអស់៖ ការជូនដំណឹងប្រចាំថ្ងៃ របាយការណ៍ប្រចាំសប្តាហ៍ និងការរំលឹកការកត់ត្រាប្រតិបត្តិការ។
-
-<img src="docs/screenshots/27-notifications.png" alt="Notifications" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/18-faq-answer-3.png" alt="FAQ Answer 3" width="240"><br>
+<b>ការកំណត់ · ចម្លើយ FAQ ទី ៣</b><br>
+"របៀបប្តូរភាសា?" រូបតំណាងពិភពលោកពណ៌ស្វាយ និងប្រយោគតែមួយ។
 </td>
-<td width="33%">
-
-#### 💾 បម្រុងទុក និងស្តារ
-ពន្យល់ថាទិន្នន័យហិរញ្ញវត្ថុរបស់អ្នកត្រូវបានបម្រុងទុកទៅឯកសារ JSON។ មានប៊ូតុង "បម្រុងទុកឥឡូវនេះ" កាត "ការបម្រុងទុកចុងក្រោយ" និងប៊ូតុង "ស្តារទិន្នន័យ" ជាមួយអត្ថបទណែនាំឱ្យជ្រើសឯកសារ JSON ដែលបានបម្រុងទុកពីមុន។
-
-<img src="docs/screenshots/13-backup.png" alt="Backup" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/19-faq-answer-4.png" alt="FAQ Answer 4" width="240"><br>
+<b>ការកំណត់ · ចម្លើយ FAQ ទី ៤</b><br>
+"របៀបបម្រុងទុកទិន្នន័យ?" រូបតំណាងឯកសារពណ៌បៃតង និងកថាខណ្ឌតែមួយ។
 </td>
-<td width="33%">
-
-#### ❓ ជំនួយ និងសំណួរញឹកញាប់
-សំណួរញឹកញាប់ប្រាំ៖ របៀបបន្ថែមប្រតិបត្តិការថ្មី របៀបមើលរបាយការណ៍ របៀបប្តូរភាសា របៀបបម្រុងទុកទិន្នន័យ និងប្រភេទចំណាយមានអ្វីខ្លះ។ ចុចសំណួរដើម្បីបើកអេក្រង់ចម្លើយ។
-
-<img src="docs/screenshots/14-faq.png" alt="FAQ" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/20-faq-answer-5.png" alt="FAQ Answer 5" width="240"><br>
+<b>ការកំណត់ · ចម្លើយ FAQ ទី ៥</b><br>
+"ប្រភេទចំណាយមានអ្វីខ្លះ?" រូបតំណាងបញ្ជីពណ៌ត្នោត និងកថាខណ្ឌតែមួយ។
 </td>
 </tr>
-
 <tr>
-<td width="33%">
-
-#### ❓ ចម្លើយ FAQ ទី ១
-"របៀបបន្ថែមប្រតិបត្តិការថ្មី?" ជាមួយរូបតំណាង + ពណ៌ខៀវ និងជំហានដែលមានលេខ 4៖ ចុច + នៅទំព័រដើម ឬផ្ទាំងហិរញ្ញវត្ថុ ជ្រើសចំណូល ឬចំណាយ បញ្ចូលចំនួនទឹកប្រាក់ ប្រភេទ និងកាលបរិច្ឆេទ បន្ទាប់មកចុចរក្សាទុក។
-
-<img src="docs/screenshots/16-faq-answer-1.png" alt="FAQ Answer 1" width="100%">
-
+<td width="33%" align="center" valign="top">
+<img src="docs/screenshots/15-about.png" alt="About" width="240"><br>
+<b>ការកំណត់ · អំពីកម្មវិធី</b><br>
+រូបតំណាងស្លឹកឈើ SmartFarm កំណែ 1.0 (1) និងការពិពណ៌នាខ្លី។
 </td>
-<td width="33%">
-
-#### ❓ ចម្លើយ FAQ ទី ២
-"របៀបមើលរបាយការណ៍?" ជាមួយរូបតំណាងក្រាហ្វិកពណ៌ទឹកក្រូច និងជំហានដែលមានលេខ 3៖ ចុចរបាយការណ៍នៅរបារខាងក្រោម ប្រើព្រួញ < > ដើម្បីប្តូរខែ ហើយចុច "របាយការណ៍លម្អិត" ដើម្បីមើលក្រាហ្វិក និងបញ្ជីប្រចាំថ្ងៃ។
-
-<img src="docs/screenshots/17-faq-answer-2.png" alt="FAQ Answer 2" width="100%">
-
-</td>
-<td width="33%">
-
-#### ❓ ចម្លើយ FAQ ទី ៣
-"របៀបប្តូរភាសា?" ជាមួយរូបតំណាងពិភពលោកពណ៌ស្វាយ និងប្រយោគតែមួយ៖ ការកំណត់ → ភាសា → ជ្រើសខ្មែរ ឬ English។
-
-<img src="docs/screenshots/18-faq-answer-3.png" alt="FAQ Answer 3" width="100%">
-
-</td>
-</tr>
-
-<tr>
-<td width="33%">
-
-#### ❓ ចម្លើយ FAQ ទី ៤
-"របៀបបម្រុងទុកទិន្នន័យ?" ជាមួយរូបតំណាងឯកសារពណ៌បៃតង និងកថាខណ្ឌតែមួយ៖ ការកំណត់ → បម្រុងទុកទិន្នន័យ → ចុច "បម្រុងទុកឥឡូវនេះ" ហើយរក្សាទុកឯកសារក្នុង Files។ ដើម្បីស្តារ ចុច "ស្តារទិន្នន័យ" ហើយជ្រើសឯកសារ JSON។
-
-<img src="docs/screenshots/19-faq-answer-4.png" alt="FAQ Answer 4" width="100%">
-
-</td>
-<td width="33%">
-
-#### ❓ ចម្លើយ FAQ ទី ៥
-"ប្រភេទចំណាយមានអ្វីខ្លះ?" ជាមួយរូបតំណាងបញ្ជីពណ៌ត្នោត និងកថាខណ្ឌតែមួយដែលរាយបញ្ជីគ្រាប់ពូជ ជី កម្លាំងពលកម្ម ឧបករណ៍ ការលក់ និងផ្សេងៗ។
-
-<img src="docs/screenshots/20-faq-answer-5.png" alt="FAQ Answer 5" width="100%">
-
-</td>
-<td width="33%">
-
-#### ℹ️ អំពីកម្មវិធី
-អេក្រង់អំពីកម្មវិធី SmartFarm ជាមួយរូបតំណាងស្លឹកឈើ ឈ្មោះ SmartFarm កំណែ 1.0 (1) និងការពិពណ៌នាខ្លីអំពីកម្មវិធី។
-
-<img src="docs/screenshots/15-about.png" alt="About" width="100%">
-
-</td>
+<td width="33%"></td>
+<td width="33%"></td>
 </tr>
 </table>
 

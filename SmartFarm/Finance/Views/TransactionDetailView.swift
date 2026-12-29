@@ -49,7 +49,7 @@ struct TransactionDetailView: View {
 
                 FarmCard {
                     detailRow(L("finance.type"), transaction.type.displayName)
-                    detailRow(L("finance.category"), transaction.category.isEmpty ? "-" : transaction.category)
+                    detailRow(L("finance.category"), transaction.category.isEmpty ? "-" : TransactionCategory.localizedName(for: transaction.category))
                     detailRow(L("finance.currency"), transaction.currency.displayName)
                     detailRow(L("common.date"), LocalizedDate.mediumString(transaction.date))
                     if !transaction.note.isEmpty {

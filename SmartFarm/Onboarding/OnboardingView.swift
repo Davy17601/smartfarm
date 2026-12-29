@@ -26,11 +26,11 @@ struct OnboardingView: View {
                     .padding(.bottom, 24)
 
                 // App Title - Welcome message in Khmer with "Farm" highlighted
-                (Text("ស្វាគមន៍ ")
+                (Text(L("onboarding.titlePrefix"))
                     .foregroundColor(.black)
                  + Text("Farm")
                     .foregroundColor(Color(red: 0.1, green: 0.6, blue: 0.2))
-                 + Text(" របស់អ្នក")
+                 + Text(L("onboarding.titleSuffix"))
                     .foregroundColor(.black))
                     .font(.custom("KhmerOSMuolLight", size: 32))
                     .lineLimit(1)
@@ -40,7 +40,7 @@ struct OnboardingView: View {
                     .padding(.bottom, 16)
 
                 // Subtitle in Khmer
-                Text("តាមដាន | គ្រប់គ្រង | វិភាគប្រាក់ចំណេញ")
+                Text(L("onboarding.tagline"))
                     .font(.system(size: 22, weight: .medium))
                     .foregroundColor(.black)
                     .multilineTextAlignment(.center)
@@ -48,7 +48,7 @@ struct OnboardingView: View {
                     .padding(.bottom, 24)
 
                 // Description text
-                Text("ជួយអ្នកគ្រប់គ្រងហិរញ្ញវត្ថុកសិដ្ឋានបានយ៉ាងងាយស្រួល")
+                Text(L("onboarding.description"))
                     .font(.system(size: 18, weight: .regular))
                     .foregroundColor(.black.opacity(0.75))
                     .multilineTextAlignment(.center)
@@ -60,7 +60,7 @@ struct OnboardingView: View {
                 Button(action: {
                     showOnboarding = false
                 }) {
-                    Text("ចាប់ផ្ដើម")
+                    Text(L("onboarding.start"))
                         .font(.system(size: 24, weight: .bold))
                         .foregroundColor(.white)
                         .padding(.horizontal, 70)

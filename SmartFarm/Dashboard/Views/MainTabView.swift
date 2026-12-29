@@ -63,7 +63,7 @@ struct MainTabView: View {
 
             tabBarButton(
                 icon: "chart.bar.fill",
-                label: "របាយការណ៍",
+                label: L("tab.reports"),
                 color: .green,
                 index: 2
             )

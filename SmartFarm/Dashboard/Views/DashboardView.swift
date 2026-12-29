@@ -185,7 +185,7 @@ struct DashboardView: View {
                     Text("SmartFarm")
                         .font(.system(size: 20, weight: .bold))
                         .foregroundColor(Theme.primaryText)
-                    Text("តាមដាន | ចំណាយភ្លាមៗ | ប្រាក់ចំណេញប្រចាំខែ")
+                    Text(L("dashboard.subtitle"))
                         .font(.system(size: 12))
                         .foregroundColor(Theme.secondaryText)
                         .lineLimit(1)
@@ -226,7 +226,7 @@ struct DashboardView: View {
                 Text(L("dashboard.greeting"))
                     .font(.system(size: 28, weight: .bold))
                     .foregroundColor(.white)
-                Text("តាមដានចំណូល ចំណាយ")
+                Text(L("dashboard.bannerSubtitle"))
                     .font(.system(size: 22, weight: .medium))
                     .foregroundColor(.white.opacity(0.9))
                 Text(todayDateString)
@@ -253,7 +253,7 @@ struct DashboardView: View {
             Text("32°C")
                 .font(.system(size: 18, weight: .bold))
                 .foregroundColor(.white)
-            Text("ថ្ងៃត្រង់")
+            Text(L("dashboard.noon"))
                 .font(.system(size: 11))
                 .foregroundColor(.white.opacity(0.85))
         }
@@ -273,16 +273,19 @@ struct DashboardView: View {
     private var monthSummary: some View {
         let currency = settings.displayCurrency
         let month = monthSelection.selectedMonth
+        let income = viewModel.monthIncome(for: month, in: currency)
+        let expense = viewModel.monthExpense(for: month, in: currency)
         let profit = viewModel.monthProfit(for: month, in: currency)
+        let badges = SummaryPercentBadges(income: income, expense: expense)
         return HStack(spacing: Theme.Spacing.s) {
             // Income card
             modernSummaryCard(
                 iconName: "arrow.up",
                 iconColor: dashboardGreen,
-                title: "ចំណូលសរុប",
-                value: CurrencyFormatter.string(viewModel.monthIncome(for: month, in: currency), currency: currency),
+                title: L("finance.totalIncome"),
+                value: CurrencyFormatter.string(income, currency: currency),
                 valueColor: dashboardGreen,
-                badge: viewModel.incomeBadge(for: month, in: currency),
+                badge: badges.income,
                 isExpense: false
             )
 
@@ -290,10 +293,10 @@ struct DashboardView: View {
             modernSummaryCard(
                 iconName: "arrow.down",
                 iconColor: darkerRed,
-                title: "ចំណាយសរុប",
-                value: CurrencyFormatter.string(viewModel.monthExpense(for: month, in: currency), currency: currency),
+                title: L("finance.totalExpense"),
+                value: CurrencyFormatter.string(expense, currency: currency),
                 valueColor: darkerRed,
-                badge: viewModel.expenseBadge(for: month, in: currency),
+                badge: badges.expense,
                 isExpense: true
             )
 
@@ -301,16 +304,16 @@ struct DashboardView: View {
             modernSummaryCard(
                 iconName: "chart.bar.fill",
                 iconColor: darkerBlue,
-                title: "ព្រាក់ចំណេញ",
+                title: L("finance.profit"),
                 value: CurrencyFormatter.signedString(profit, currency: currency),
                 valueColor: darkerBlue,
-                badge: viewModel.profitBadge(for: month, in: currency),
+                badge: badges.profit,
                 isExpense: false
             )
         }
     }
 
-    private func modernSummaryCard(iconName: String, iconColor: Color, title: String, value: String, valueColor: Color, badge: DashboardPercentBadge, isExpense: Bool) -> some View {
+    private func modernSummaryCard(iconName: String, iconColor: Color, title: String, value: String, valueColor: Color, badge: PercentBadge, isExpense: Bool) -> some View {
         VStack(spacing: 12) {
             // Circular icon badge at top
             ZStack {
@@ -336,7 +339,7 @@ struct DashboardView: View {
                 .minimumScaleFactor(0.7)
 
             // Percentage badge at bottom
-            percentageBadge(badge: badge, isExpense: isExpense)
+            PercentBadgeView(badge: badge, isExpense: isExpense)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
@@ -346,38 +349,16 @@ struct DashboardView: View {
         .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 2)
     }
 
-    /// Expense card is always a red down arrow; income and profit are a green up arrow
-    /// (profit flips to a red down arrow when negative). 0% is gray with no arrow.
-    private func percentageBadge(badge: DashboardPercentBadge, isExpense: Bool) -> some View {
-        let isDown = isExpense || badge.value < 0
-        let color: Color = badge.value == 0 ? Theme.secondaryText : (isDown ? darkerRed : dashboardGreen)
-        let arrow: String? = badge.value == 0 ? nil : (isDown ? "arrow.down" : "arrow.up")
-        return HStack(spacing: 4) {
-            if let arrow = arrow {
-                Image(systemName: arrow)
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundColor(color)
-            }
-            Text(badge.displayText)
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundColor(color)
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(color.opacity(0.15))
-        .cornerRadius(8)
-    }
-
     // MARK: - Quick Actions
 
     private var quickActionsSection: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            SectionHeader("មុខងារហ័ស") { }
+            SectionHeader(L("dashboard.quickActions")) { }
 
             // Single horizontal row of 4 quick action buttons
             HStack(spacing: Theme.Spacing.s) {
                 quickActionButton(
-                    title: "បញ្ចូលចំណូល",
+                    title: L("dashboard.addIncome"),
                     icon: "plus.circle.fill",
                     color: .green,
                     backgroundColor: Color.green.opacity(0.15),
@@ -387,7 +368,7 @@ struct DashboardView: View {
                     }
                 )
                 quickActionButton(
-                    title: "បញ្ចូលចំណាយ",
+                    title: L("dashboard.addExpense"),
                     icon: "minus.circle.fill",
                     color: .red,
                     backgroundColor: Color.red.opacity(0.15),
@@ -397,14 +378,14 @@ struct DashboardView: View {
                     }
                 )
                 quickActionButton(
-                    title: "របាយការណ៍",
+                    title: L("reports.title"),
                     icon: "chart.bar.fill",
                     color: .blue,
                     backgroundColor: Color.blue.opacity(0.15),
                     action: { selectedTab = 2 }
                 )
                 quickActionButton(
-                    title: "ការកំណត់",
+                    title: L("tab.settings"),
                     icon: "gearshape.fill",
                     color: .gray,
                     backgroundColor: Color.gray.opacity(0.15),
@@ -699,7 +680,7 @@ struct DashboardCategoryPieChartView: View {
                             .font(Theme.Fonts.caption)
                             .foregroundColor(Theme.primaryText)
                         Spacer()
-                        Text("\(Int(slice.percentage))%")
+                        Text(LocalizedDate.localizedDigits("\(Int(slice.percentage))%"))
                             .font(Theme.Fonts.caption.weight(.medium))
                             .foregroundColor(Theme.secondaryText)
                         Text(CurrencyFormatter.string(slice.amount, currency: currency))

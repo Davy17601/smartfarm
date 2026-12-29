@@ -86,6 +86,41 @@ enum LocalizedDate {
         LocalizationManager.shared.language == .khmer ? toKhmerNumerals(text) : text
     }
 
+    private static let khmerMonthNames = [
+        "មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា",
+        "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"
+    ]
+
+    /// Month name for `month` (1...12) in the app language. English uses the
+    /// abbreviated form when `short` is true (Khmer names are already short).
+    static func monthName(_ month: Int, short: Bool = false) -> String {
+        let index = min(max(month, 1), 12) - 1
+        if LocalizationManager.shared.language == .khmer { return khmerMonthNames[index] }
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        return (short ? formatter.shortMonthSymbols : formatter.monthSymbols)[index]
+    }
+
+    /// Month name + year (e.g. "ធ្នូ ២០២៦" / "December 2026").
+    static func monthNameYearString(_ date: Date) -> String {
+        let parts = Calendar.current.dateComponents([.month, .year], from: date)
+        return "\(monthName(parts.month ?? 1)) \(localizedDigits("\(parts.year ?? 0)"))"
+    }
+
+    /// Long day header (e.g. "ថ្ងៃ ២៨ ធ្នូ ២០២៦" / "28 December 2026").
+    static func longDayString(_ date: Date, dayOf: Bool = false) -> String {
+        let parts = Calendar.current.dateComponents([.day, .month, .year], from: date)
+        return String(format: L(dayOf ? "date.longFormatDayOf" : "date.longFormat"),
+                      localizedDigits("\(parts.day ?? 1)"),
+                      monthName(parts.month ?? 1),
+                      localizedDigits("\(parts.year ?? 0)"))
+    }
+
+    /// Formats with a fixed `dateFormat` in the app language (Khmer digits in Khmer).
+    static func string(_ date: Date, format: String) -> String {
+        localizedDigits(formatted(date) { $0.dateFormat = format })
+    }
+
     private static func formatted(_ date: Date, _ configure: (DateFormatter) -> Void) -> String {
         let formatter = DateFormatter()
         formatter.locale = locale

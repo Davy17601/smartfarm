@@ -59,7 +59,7 @@ final class FinanceViewModel: ObservableObject {
                 case .income:  matchesType = t.type == .income
                 case .expense: matchesType = t.type == .expense
                 }
-                let matchesCategory = selectedCategory == nil || t.category == selectedCategory
+                let matchesCategory = selectedCategory == nil || TransactionCategory.stableID(for: t.category) == selectedCategory
                 let matchesSearch = query.isEmpty
                     || t.title.localizedCaseInsensitiveContains(query)
                     || t.note.localizedCaseInsensitiveContains(query)
@@ -129,36 +129,6 @@ final class FinanceViewModel: ObservableObject {
             calendar.isDate($0.date, equalTo: date, toGranularity: .month)
                 && $0.currency == currency
         }
-    }
-
-    // MARK: - Previous Month Comparison
-
-    /// Returns the percentage change from previous month for income (nil if previous month has no data)
-    func incomePercentChange(for date: Date, in currency: Currency) -> Double? {
-        let current = monthIncome(for: date, in: currency)
-        guard let previousDate = Calendar.current.date(byAdding: .month, value: -1, to: date) else { return nil }
-        let previous = monthIncome(for: previousDate, in: currency)
-        guard previous > 0 else { return nil }
-        return ((current - previous) / previous) * 100
-    }
-
-    /// Returns the percentage change from previous month for expense (nil if previous month has no data)
-    func expensePercentChange(for date: Date, in currency: Currency) -> Double? {
-        let current = monthExpense(for: date, in: currency)
-        guard let previousDate = Calendar.current.date(byAdding: .month, value: -1, to: date) else { return nil }
-        let previous = monthExpense(for: previousDate, in: currency)
-        guard previous > 0 else { return nil }
-        return ((current - previous) / previous) * 100
-    }
-
-    /// Returns the percentage change from previous month for profit (nil if previous month has no data)
-    func profitPercentChange(for date: Date, in currency: Currency) -> Double? {
-        let current = monthProfit(for: date, in: currency)
-        guard let previousDate = Calendar.current.date(byAdding: .month, value: -1, to: date) else { return nil }
-        let previous = monthProfit(for: previousDate, in: currency)
-        // Handle case where previous is 0 or very close to 0
-        guard abs(previous) > 0.01 else { return nil }
-        return ((current - previous) / abs(previous)) * 100
     }
 
     // MARK: - All-Time Calculations (kept for reference/future use)

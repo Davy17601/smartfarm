@@ -34,8 +34,8 @@ struct ProfitAnalysisView: View {
 
         // Category breakdown by profit contribution
         var categoryProfits: [String: Double] = [:]
-        let incomeByCategory = Dictionary(grouping: monthTx.filter { $0.type == .income }) { $0.category }
-        let expenseByCategory = Dictionary(grouping: monthTx.filter { $0.type == .expense }) { $0.category }
+        let incomeByCategory = Dictionary(grouping: monthTx.filter { $0.type == .income }) { TransactionCategory.stableID(for: $0.category) }
+        let expenseByCategory = Dictionary(grouping: monthTx.filter { $0.type == .expense }) { TransactionCategory.stableID(for: $0.category) }
 
         // Calculate profit per category
         let allCategories = Set(incomeByCategory.keys).union(Set(expenseByCategory.keys))
@@ -106,7 +106,7 @@ struct ProfitAnalysisView: View {
 
             Spacer()
 
-            Text("ការវិភាគប្រាក់ចំណេញ")
+            Text(L("reports.profitAnalysis"))
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(Theme.primaryText)
 
@@ -122,7 +122,7 @@ struct ProfitAnalysisView: View {
 
     private var monthSelector: some View {
         HStack {
-            Text("សរុបប្រចាំខែ")
+            Text(L("reports.monthlyTotal"))
                 .font(.system(size: 16, weight: .bold))
                 .foregroundColor(Theme.primaryText)
 
@@ -171,7 +171,7 @@ struct ProfitAnalysisView: View {
 
             // Profit label and amount
             VStack(alignment: .leading, spacing: 4) {
-                Text("ប្រាក់ចំណេញសុទ្ធ")
+                Text(L("reports.netProfit"))
                     .font(.system(size: 14))
                     .foregroundColor(.white.opacity(0.9))
                 Text(CurrencyFormatter.string(data.profit, currency: settings.displayCurrency))
@@ -187,7 +187,7 @@ struct ProfitAnalysisView: View {
                     HStack(spacing: 4) {
                         Image(systemName: isIncrease ? "arrow.up" : "arrow.down")
                             .font(.system(size: 12, weight: .bold))
-                        Text(String(format: "%.0f%%", abs(changePercentage)))
+                        Text(LocalizedDate.localizedDigits(String(format: "%.0f%%", abs(changePercentage))))
                             .font(.system(size: 14, weight: .bold))
                     }
                     .foregroundColor(.white)
@@ -196,7 +196,7 @@ struct ProfitAnalysisView: View {
                     .background(isIncrease ? Color.white.opacity(0.25) : Color.red.opacity(0.4))
                     .cornerRadius(12)
 
-                    Text("ប្រៀបធៀបខែមុន")
+                    Text(L("reports.compareLastMonth"))
                         .font(.system(size: 10))
                         .foregroundColor(.white.opacity(0.8))
                 }
@@ -225,7 +225,7 @@ struct ProfitAnalysisView: View {
             summaryRow(
                 icon: "arrow.up.circle.fill",
                 iconColor: .green,
-                label: "សរុបចំណូល",
+                label: L("reports.sumIncome"),
                 amount: data.income
             )
 
@@ -235,7 +235,7 @@ struct ProfitAnalysisView: View {
             summaryRow(
                 icon: "arrow.down.circle.fill",
                 iconColor: .red,
-                label: "សរុបចំណាយ",
+                label: L("reports.sumExpense"),
                 amount: data.expense
             )
 
@@ -245,7 +245,7 @@ struct ProfitAnalysisView: View {
             summaryRow(
                 icon: "leaf.circle.fill",
                 iconColor: data.profit >= 0 ? .green : .red,
-                label: "ប្រាក់ចំណេញ",
+                label: L("finance.profit"),
                 amount: data.profit
             )
         }
@@ -283,7 +283,7 @@ struct ProfitAnalysisView: View {
         let topCategories = Array(monthData.categoryBreakdown.prefix(5))
 
         return VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-            Text("ការវិភាគប្រាក់ចំណេញតាមប្រភេទ")
+            Text(L("reports.profitByCategory"))
                 .font(.system(size: 16, weight: .bold))
                 .foregroundColor(Theme.primaryText)
 
@@ -297,7 +297,7 @@ struct ProfitAnalysisView: View {
                 .background(Theme.cardBackground)
                 .cornerRadius(12)
             } else {
-                Text("មិនមានទិន្នន័យប្រភេទ")
+                Text(L("reports.noCategoryData"))
                     .font(.system(size: 14))
                     .foregroundColor(Theme.secondaryText)
                     .frame(maxWidth: .infinity)
@@ -328,7 +328,7 @@ struct ProfitAnalysisView: View {
                     Text(CurrencyFormatter.string(category.amount, currency: settings.displayCurrency))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(Theme.primaryText)
-                    Text("(\(String(format: "%.0f%%", abs(category.percentage))))")
+                    Text(LocalizedDate.localizedDigits("(\(String(format: "%.0f%%", abs(category.percentage))))"))
                         .font(.system(size: 11))
                         .foregroundColor(Theme.secondaryText)
                 }
@@ -360,7 +360,7 @@ struct ProfitAnalysisView: View {
                 .font(.system(size: 48))
                 .foregroundColor(Theme.secondaryText.opacity(0.5))
 
-            Text("មិនមានទិន្នន័យសម្រាប់ខែនេះ")
+            Text(L("reports.noDataMonth"))
                 .font(.system(size: 16, weight: .medium))
                 .foregroundColor(Theme.secondaryText)
         }
@@ -373,10 +373,7 @@ struct ProfitAnalysisView: View {
     // MARK: - Helper Functions
 
     private func formatMonthYear(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "km")
-        formatter.dateFormat = "MMMM yyyy"
-        return formatter.string(from: date)
+        return LocalizedDate.monthNameYearString(date)
     }
 
     private func generateMonthOptions() -> [Date] {

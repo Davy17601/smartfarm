@@ -80,7 +80,7 @@ struct DetailedReportView: View {
             )
         }.sorted { $0.amount > $1.amount }
 
-        // Limit to top 5, group rest as "ផ្សេងៗ"
+        // Limit to top 5, group the rest as "Other"
         let topCategories: [CategoryBreakdown]
         if allCategories.count <= 5 {
             topCategories = allCategories
@@ -92,7 +92,7 @@ struct DetailedReportView: View {
 
             if otherTotal > 0 {
                 topCategories = top5 + [CategoryBreakdown(
-                    category: "ផ្សេងៗ",
+                    category: L("category.other"),
                     amount: otherTotal,
                     percentage: otherPercentage
                 )]
@@ -109,8 +109,8 @@ struct DetailedReportView: View {
 
         // Category profit breakdown (for reusing ProfitAnalysisView component)
         var categoryProfits: [String: Double] = [:]
-        let incomeByCategory = Dictionary(grouping: periodTx.filter { $0.type == .income }) { $0.category }
-        let expenseByCategory = Dictionary(grouping: periodTx.filter { $0.type == .expense }) { $0.category }
+        let incomeByCategory = Dictionary(grouping: periodTx.filter { $0.type == .income }) { TransactionCategory.stableID(for: $0.category) }
+        let expenseByCategory = Dictionary(grouping: periodTx.filter { $0.type == .expense }) { TransactionCategory.stableID(for: $0.category) }
 
         let allProfitCategories = Set(incomeByCategory.keys).union(Set(expenseByCategory.keys))
         for category in allProfitCategories {
@@ -195,7 +195,7 @@ struct DetailedReportView: View {
                     .frame(width: 36, height: 36)
             }
 
-            Text("របាយការណ៍លម្អិត")
+            Text(L("reports.detailedReport"))
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(Theme.primaryText)
 
@@ -255,15 +255,11 @@ struct DetailedReportView: View {
     }
 
     private func formatDateRange() -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "km")
-        formatter.dateFormat = "d MMMM yyyy"
-
         let data = periodData
-        let startStr = formatter.string(from: data.periodStart)
-        let endStr = formatter.string(from: data.periodEnd)
+        let startStr = LocalizedDate.string(data.periodStart, format: "d MMMM yyyy")
+        let endStr = LocalizedDate.string(data.periodEnd, format: "d MMMM yyyy")
 
-        return "ចាប់ពី \(startStr) - \(endStr)"
+        return String(format: L("reports.dateRange"), startStr, endStr)
     }
 
     // MARK: - Summary Cards
@@ -273,7 +269,7 @@ struct DetailedReportView: View {
 
         return HStack(spacing: Theme.Spacing.s) {
             summaryCard(
-                title: "ចំណូល",
+                title: L("finance.income"),
                 amount: data.income,
                 backgroundColor: Color(red: 0.18, green: 0.62, blue: 0.27),
                 cardType: .income,
@@ -281,7 +277,7 @@ struct DetailedReportView: View {
             )
 
             summaryCard(
-                title: "ចំណាយ",
+                title: L("finance.expense"),
                 amount: data.expense,
                 backgroundColor: Color(red: 0.85, green: 0.23, blue: 0.23),
                 cardType: .expense,
@@ -289,7 +285,7 @@ struct DetailedReportView: View {
             )
 
             summaryCard(
-                title: "ប្រាក់ចំណេញ",
+                title: L("finance.profit"),
                 amount: data.profit,
                 backgroundColor: data.profit >= 0 ? Color(red: 0.19, green: 0.44, blue: 0.84) : Color(red: 0.85, green: 0.23, blue: 0.23),
                 cardType: .profit,
@@ -362,7 +358,7 @@ struct DetailedReportView: View {
         }
 
         return VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Text("សង្ខេបតាមប្រភេទ")
+            Text(L("reports.categorySummary"))
                 .font(.system(size: 16, weight: .bold))
                 .foregroundColor(Color(red: 0.07, green: 0.09, blue: 0.15)) // #111827
 
@@ -406,7 +402,7 @@ struct DetailedReportView: View {
                                             .font(.system(size: 12, weight: .medium))
                                             .foregroundColor(Theme.primaryText)
                                             .lineLimit(1)
-                                        Text("\(Int(slice.percentage))%")
+                                        Text(LocalizedDate.localizedDigits("\(Int(slice.percentage))%"))
                                             .font(.system(size: 10))
                                             .foregroundColor(Theme.secondaryText)
                                     }
@@ -419,7 +415,7 @@ struct DetailedReportView: View {
                 }
             } else {
                 FarmCard {
-                    Text("មិនមានទិន្នន័យ")
+                    Text(L("reports.noData"))
                         .foregroundColor(Theme.secondaryText)
                         .padding(Theme.Spacing.m)
                 }
@@ -441,7 +437,7 @@ struct DetailedReportView: View {
 
     private var barChartSection: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Text("ក្រាហ្វិកប្រាក់ចំណូល-ចំណាយ")
+            Text(L("reports.incomeExpenseChart"))
                 .font(.system(size: 16, weight: .bold))
                 .foregroundColor(Color(red: 0.07, green: 0.09, blue: 0.15)) // #111827
 
@@ -508,8 +504,8 @@ struct DetailedReportView: View {
         case .profit:
             // For profit, show top profit category and top expense category
             var profitByCategory: [String: Double] = [:]
-            let incomeByCategory = Dictionary(grouping: transactions.filter { $0.type == .income }) { $0.category }
-            let expenseByCategory = Dictionary(grouping: transactions.filter { $0.type == .expense }) { $0.category }
+            let incomeByCategory = Dictionary(grouping: transactions.filter { $0.type == .income }) { TransactionCategory.stableID(for: $0.category) }
+            let expenseByCategory = Dictionary(grouping: transactions.filter { $0.type == .expense }) { TransactionCategory.stableID(for: $0.category) }
 
             let allCategories = Set(incomeByCategory.keys).union(Set(expenseByCategory.keys))
             for category in allCategories {
@@ -563,7 +559,7 @@ struct DetailedReportView: View {
 
     private var dailyReportSection: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-            Text("របាយការណ៍ប្រចាំថ្ងៃ")
+            Text(L("reports.dailyReport"))
                 .font(.system(size: 16, weight: .bold))
                 .foregroundColor(Color(red: 0.07, green: 0.09, blue: 0.15)) // #111827
 
@@ -575,7 +571,7 @@ struct DetailedReportView: View {
                         Image(systemName: "calendar.badge.exclamationmark")
                             .font(.system(size: 36))
                             .foregroundColor(Theme.secondaryText.opacity(0.5))
-                        Text("មិនមានទិន្នន័យសម្រាប់រយៈពេលនេះ")
+                        Text(L("reports.noDataPeriod"))
                             .font(.system(size: 14))
                             .foregroundColor(Theme.secondaryText)
                     }
@@ -601,17 +597,17 @@ struct DetailedReportView: View {
                 // Three figures in a row
                 HStack(spacing: Theme.Spacing.s) {
                     dailySummaryItem(
-                        label: "ចំណូល",
+                        label: L("finance.income"),
                         amount: daily.income,
                         color: .green
                     )
                     dailySummaryItem(
-                        label: "ចំណាយ",
+                        label: L("finance.expense"),
                         amount: daily.expense,
                         color: .red
                     )
                     dailySummaryItem(
-                        label: "ប្រាក់ចំណេញ",
+                        label: L("finance.profit"),
                         amount: daily.profit,
                         color: daily.profit >= 0 ? .green : .red
                     )
@@ -673,10 +669,7 @@ struct DetailedReportView: View {
     }
 
     private func formatDayDate(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "km")
-        formatter.dateFormat = "ថ្ងៃទី d MMMM yyyy"
-        return formatter.string(from: date)
+        return LocalizedDate.longDayString(date, dayOf: true)
     }
 
     // MARK: - Category Analysis Section (reused from ProfitAnalysisView)
@@ -685,7 +678,7 @@ struct DetailedReportView: View {
         let topCategories = Array(periodData.categoryProfitBreakdown.prefix(5))
 
         return VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-            Text("ការវិភាគប្រាក់ចំណេញតាមប្រភេទ")
+            Text(L("reports.profitByCategory"))
                 .font(.system(size: 16, weight: .bold))
                 .foregroundColor(Color(red: 0.07, green: 0.09, blue: 0.15)) // #111827
 
@@ -699,7 +692,7 @@ struct DetailedReportView: View {
                 .background(Theme.cardBackground)
                 .cornerRadius(12)
             } else {
-                Text("មិនមានទិន្នន័យប្រភេទ")
+                Text(L("reports.noCategoryData"))
                     .font(.system(size: 14))
                     .foregroundColor(Theme.secondaryText)
                     .frame(maxWidth: .infinity)
@@ -727,7 +720,7 @@ struct DetailedReportView: View {
                     Text(CurrencyFormatter.string(category.amount, currency: settings.displayCurrency))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(Theme.primaryText)
-                    Text("(\(String(format: "%.0f%%", abs(category.percentage))))")
+                    Text(LocalizedDate.localizedDigits("(\(String(format: "%.0f%%", abs(category.percentage))))"))
                         .font(.system(size: 11))
                         .foregroundColor(Theme.secondaryText)
                 }
@@ -805,10 +798,7 @@ struct DetailedReportView: View {
                 let income = bucketTx.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
                 let expense = bucketTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
 
-                let formatter = DateFormatter()
-                formatter.locale = Locale(identifier: "km")
-                formatter.dateFormat = "d"
-                let label = formatter.string(from: bucketDate)
+                let label = LocalizedDate.string(bucketDate, format: "d")
 
                 buckets.append(ChartBucket(
                     label: label,
@@ -830,11 +820,8 @@ struct DetailedReportView: View {
                 let income = bucketTx.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
                 let expense = bucketTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
 
-                let formatter = DateFormatter()
-                formatter.locale = Locale(identifier: "km")
-                formatter.dateFormat = "d"
-                let startLabel = formatter.string(from: weekStart)
-                let endLabel = formatter.string(from: weekEnd)
+                let startLabel = LocalizedDate.string(weekStart, format: "d")
+                let endLabel = LocalizedDate.string(weekEnd, format: "d")
                 let label = "\(startLabel)-\(endLabel)"
 
                 buckets.append(ChartBucket(
@@ -858,10 +845,7 @@ struct DetailedReportView: View {
                 let income = bucketTx.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
                 let expense = bucketTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
 
-                let formatter = DateFormatter()
-                formatter.locale = Locale(identifier: "km")
-                formatter.dateFormat = "MMM"
-                let label = formatter.string(from: monthDate)
+                let label = LocalizedDate.monthName(Calendar.current.component(.month, from: monthDate) , short: true)
 
                 buckets.append(ChartBucket(
                     label: label,
@@ -882,10 +866,7 @@ struct DetailedReportView: View {
                 let income = bucketTx.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
                 let expense = bucketTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
 
-                let formatter = DateFormatter()
-                formatter.locale = Locale(identifier: "km")
-                formatter.dateFormat = "MMM"
-                let label = formatter.string(from: monthDate)
+                let label = LocalizedDate.monthName(Calendar.current.component(.month, from: monthDate) , short: true)
 
                 buckets.append(ChartBucket(
                     label: label,
@@ -911,10 +892,10 @@ enum TimePeriod: CaseIterable {
 
     var displayName: String {
         switch self {
-        case .sevenDays: return "7 ថ្ងៃ"
-        case .thirtyDays: return "30 ថ្ងៃ"
-        case .threeMonths: return "3 ខែ"
-        case .oneYear: return "1 ឆ្នាំ"
+        case .sevenDays: return L("reports.period.7d")
+        case .thirtyDays: return L("reports.period.30d")
+        case .threeMonths: return L("reports.period.3m")
+        case .oneYear: return L("reports.period.1y")
         }
     }
 }
@@ -926,9 +907,9 @@ enum ChartType {
 
     var displayName: String {
         switch self {
-        case .income: return "ចំណូល"
-        case .expense: return "ចំណាយ"
-        case .profit: return "ប្រាក់ចំណេញ"
+        case .income: return L("finance.income")
+        case .expense: return L("finance.expense")
+        case .profit: return L("finance.profit")
         }
     }
 }

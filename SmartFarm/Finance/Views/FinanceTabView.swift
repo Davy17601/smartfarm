@@ -59,12 +59,6 @@ struct FinanceTabView: View {
     private let expenseBorder = Color(red: 0.96, green: 0.72, blue: 0.69) // #F5B7B1 (light red/pink)
     private let profitBorder = Color(red: 0.65, green: 0.84, blue: 0.65) // #A5D6A7 (light green)
 
-    // Percent pill colors (light tinted capsules)
-    private let percentGreenBg = Color(red: 0.78, green: 0.90, blue: 0.79) // #C8E6C9 (light green)
-    private let percentGreenText = Color(red: 0.18, green: 0.49, blue: 0.20) // #2E7D32 (dark green)
-    private let percentRedBg = Color(red: 1.0, green: 0.80, blue: 0.82) // #FFCDD2 (light red)
-    private let percentRedText = Color(red: 0.78, green: 0.16, blue: 0.16) // #C62828 (dark red)
-
     // Pill tab colors
     private let selectedPillGreen = Color(red: 0.26, green: 0.63, blue: 0.28) // #43A047 (medium green)
     private let unselectedPillGray = Color(red: 0.22, green: 0.26, blue: 0.32) // #374151
@@ -83,29 +77,9 @@ struct FinanceTabView: View {
 
     // MARK: - Month Navigation Helpers
 
-    /// Formats date header as "ថ្ងៃ {day} {month name} {year}" in Khmer or appropriate format in English
+    /// Date header, e.g. "ថ្ងៃ ២៨ ធ្នូ ២០២៦" in Khmer or "28 December 2026" in English
     private func formattedDateHeader(_ date: Date) -> String {
-        let calendar = Calendar.current
-        let day = calendar.component(.day, from: date)
-        let year = calendar.component(.year, from: date)
-
-        let formatter = DateFormatter()
-        formatter.locale = LocalizationManager.shared.language.locale
-
-        if LocalizationManager.shared.language == .khmer {
-            formatter.setLocalizedDateFormatFromTemplate("MMMM")
-            let monthName = formatter.string(from: date)
-            let arabicToKhmer: [Character: Character] = [
-                "0": "០", "1": "១", "2": "២", "3": "៣", "4": "៤",
-                "5": "៥", "6": "៦", "7": "៧", "8": "៨", "9": "៩"
-            ]
-            let dayKhmer = String("\(day)".map { arabicToKhmer[$0] ?? $0 })
-            let yearKhmer = String("\(year)".map { arabicToKhmer[$0] ?? $0 })
-            return "ថ្ងៃ \(dayKhmer) \(monthName) \(yearKhmer)"
-        } else {
-            formatter.setLocalizedDateFormatFromTemplate("d MMMM yyyy")
-            return formatter.string(from: date)
-        }
+        LocalizedDate.longDayString(date)
     }
 
     var body: some View {
@@ -328,9 +302,8 @@ struct FinanceTabView: View {
         let expense = viewModel.monthExpense(for: selectedMonth, in: currency)
         let profit = viewModel.monthProfit(for: selectedMonth, in: currency)
 
-        let incomePercent = viewModel.incomePercentChange(for: selectedMonth, in: currency)
-        let expensePercent = viewModel.expensePercentChange(for: selectedMonth, in: currency)
-        let profitPercent = viewModel.profitPercentChange(for: selectedMonth, in: currency)
+        // Same shared rule as the Dashboard, from the same month totals shown in the cards
+        let badges = SummaryPercentBadges(income: income, expense: expense)
 
         return HStack(spacing: 10) {
             // Income card
@@ -344,7 +317,7 @@ struct FinanceTabView: View {
                 amountColor: incomeAmountGreen,
                 backgroundColor: incomeCardBg,
                 borderColor: incomeBorder,
-                percentChange: incomePercent,
+                badge: badges.income,
                 isExpense: false
             )
 
@@ -359,7 +332,7 @@ struct FinanceTabView: View {
                 amountColor: expenseAmountRed,
                 backgroundColor: expenseCardBg,
                 borderColor: expenseBorder,
-                percentChange: expensePercent,
+                badge: badges.expense,
                 isExpense: true
             )
 
@@ -369,7 +342,7 @@ struct FinanceTabView: View {
                 label: L("finance.profit"),
                 amount: CurrencyFormatter.string(profit, currency: currency),
                 amountColor: profitAmountGreen,
-                percentChange: profitPercent
+                badge: badges.profit
             )
         }
         .padding(.horizontal, Theme.Spacing.m)
@@ -380,7 +353,7 @@ struct FinanceTabView: View {
         label: String,
         amount: String,
         amountColor: Color,
-        percentChange: Double?
+        badge: PercentBadge
     ) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
             // Custom stacked coins icon badge (medium green circle with white coins)
@@ -431,21 +404,10 @@ struct FinanceTabView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
 
-            // Bottom row: percent pill + "ពីមុន"
-            if let percent = percentChange {
-                HStack(spacing: 4) {
-                    percentPill(percent: percent, isExpense: false)
-                    Spacer()
-                    Text(L("finance.previous"))
-                        .font(.system(size: 11))
-                        .foregroundColor(grayText)
-                }
-            } else {
-                HStack {
-                    Spacer()
-                }
-                .frame(height: 20) // Maintain consistent height
-            }
+            // Percent badge, centered in the card
+            PercentBadgeView(badge: badge, isExpense: false)
+                .frame(maxWidth: .infinity)
+                .frame(height: 20)
         }
         .padding(12)
         .frame(maxWidth: .infinity)
@@ -467,7 +429,7 @@ struct FinanceTabView: View {
         amountColor: Color,
         backgroundColor: Color,
         borderColor: Color,
-        percentChange: Double?,
+        badge: PercentBadge,
         isExpense: Bool
     ) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
@@ -493,21 +455,10 @@ struct FinanceTabView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
 
-            // Bottom row: percent pill + "ពីមុន"
-            if let percent = percentChange {
-                HStack(spacing: 4) {
-                    percentPill(percent: percent, isExpense: isExpense)
-                    Spacer()
-                    Text(L("finance.previous"))
-                        .font(.system(size: 11))
-                        .foregroundColor(grayText)
-                }
-            } else {
-                HStack {
-                    Spacer()
-                }
-                .frame(height: 20) // Maintain consistent height
-            }
+            // Percent badge, centered in the card
+            PercentBadgeView(badge: badge, isExpense: isExpense)
+                .frame(maxWidth: .infinity)
+                .frame(height: 20)
         }
         .padding(12)
         .frame(maxWidth: .infinity)
@@ -517,27 +468,6 @@ struct FinanceTabView: View {
             RoundedRectangle(cornerRadius: 20)
                 .stroke(borderColor, lineWidth: 1)
         )
-    }
-
-    private func percentPill(percent: Double, isExpense: Bool) -> some View {
-        let isPositive = percent >= 0
-        // For expense: up is bad (red), down is good (green)
-        // For income/profit: up is good (green), down is bad (red)
-        let isGood = isExpense ? !isPositive : isPositive
-
-        let bgColor = isGood ? percentGreenBg : percentRedBg
-        let textColor = isGood ? percentGreenText : percentRedText
-        let arrow = isPositive ? "↑" : "↓"
-
-        return HStack(spacing: 2) {
-            Text("\(arrow) \(abs(percent), specifier: "%.0f")%")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundColor(textColor)
-        }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 3)
-        .background(bgColor)
-        .cornerRadius(10)
     }
 
     // MARK: - Pill-shaped Tab Selector
@@ -588,7 +518,7 @@ struct FinanceTabView: View {
     }
 
     private var categoryChips: some View {
-        let uniqueCategories = Array(Set(viewModel.transactions.map { $0.category }))
+        let uniqueCategories = Array(Set(viewModel.transactions.map { TransactionCategory.stableID(for: $0.category) }))
             .filter { !$0.isEmpty }
             .sorted()
 
@@ -715,21 +645,21 @@ struct FinanceTabView: View {
                                         showingMonthPicker = false
                                     }
                                 }) {
-                                    Text("បោះបង់")
+                                    Text(L("common.cancel"))
                                         .font(.system(size: 15, weight: .semibold))
                                         .foregroundColor(Color(red: 0.18, green: 0.49, blue: 0.20)) // #2E7D32
                                 }
 
                                 Spacer()
 
-                                Text("ជ្រើសរើសខែ")
+                                Text(L("common.chooseMonth"))
                                     .font(.system(size: 17, weight: .bold))
                                     .foregroundColor(darkText)
 
                                 Spacer()
 
                                 // Invisible spacer for centering
-                                Text("បោះបង់")
+                                Text(L("common.cancel"))
                                     .font(.system(size: 15, weight: .semibold))
                                     .foregroundColor(.clear)
                             }
@@ -748,7 +678,7 @@ struct FinanceTabView: View {
 
                             // "ខែនេះ" button
                             Button(action: { jumpToCurrentMonth() }) {
-                                Text("ខែនេះ")
+                                Text(L("common.thisMonth"))
                                     .font(.system(size: 16, weight: .bold))
                                     .foregroundColor(Color(red: 0.26, green: 0.63, blue: 0.28)) // #43A047
                                     .frame(maxWidth: .infinity)
@@ -765,7 +695,7 @@ struct FinanceTabView: View {
 
                             // "យល់ព្រម" button
                             Button(action: { applyMonthSelection() }) {
-                                Text("យល់ព្រម")
+                                Text(L("common.ok"))
                                     .font(.system(size: 17, weight: .bold))
                                     .foregroundColor(.white)
                                     .frame(maxWidth: .infinity)
@@ -779,7 +709,7 @@ struct FinanceTabView: View {
                             .padding(.bottom, 12)
 
                             // Caption
-                            Text("● ចំណុចបៃតង = ខែដែលមានប្រតិបត្តិការ ចុចលើខែណាមួយ បញ្ជីនឹងបង្ហាញតែខែនេះ")
+                            Text(L("finance.monthPickerHint"))
                                 .font(.system(size: 13))
                                 .foregroundColor(grayText)
                                 .multilineTextAlignment(.center)
@@ -838,18 +768,13 @@ struct FinanceTabView: View {
     }
 
     private var monthGrid: some View {
-        let khmerMonths = [
-            "មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា",
-            "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"
-        ]
-
         return LazyVGrid(columns: [
             GridItem(.flexible(), spacing: 12),
             GridItem(.flexible(), spacing: 12),
             GridItem(.flexible(), spacing: 12)
         ], spacing: 10) {
             ForEach(0..<12, id: \.self) { monthIndex in
-                monthButton(for: monthIndex, monthName: khmerMonths[monthIndex])
+                monthButton(for: monthIndex, monthName: LocalizedDate.monthName(monthIndex + 1, short: true))
             }
         }
     }
@@ -930,14 +855,7 @@ struct FinanceTabView: View {
     }
 
     private func formatYear(_ year: Int) -> String {
-        if LocalizationManager.shared.language == .khmer {
-            let arabicToKhmer: [Character: Character] = [
-                "0": "០", "1": "១", "2": "២", "3": "៣", "4": "៤",
-                "5": "៥", "6": "៦", "7": "៧", "8": "៨", "9": "៩"
-            ]
-            return String("\(year)".map { arabicToKhmer[$0] ?? $0 })
-        }
-        return "\(year)"
+        LocalizedDate.localizedDigits("\(year)")
     }
 
     private func isFutureMonth(_ date: Date) -> Bool {

@@ -95,11 +95,38 @@ extension TransactionCategory {
     /// Returns the localized display name for a category string
     /// Converts raw enum values (e.g., "Seeds", "Fertilizer") to localized names
     static func localizedName(for categoryString: String) -> String {
-        // Try to match the raw value to an enum case
-        if let category = TransactionCategory(rawValue: categoryString) {
+        // Default categories map to a stable key, so they follow the app language
+        if let category = defaultCategory(for: categoryString) {
             return category.displayName
         }
         // If no match, return the original string (handles custom/unknown categories)
         return categoryString.isEmpty ? L("category.other") : categoryString
+    }
+
+    /// Names under which a default category can be stored: the English raw value
+    /// and the Khmer names used by the seed data / older entries.
+    private static let storedKhmerNames: [String: TransactionCategory] = [
+        "គ្រាប់ពូជ": .seeds,
+        "ជី": .fertilizer,
+        "កម្លាំងពលកម្ម": .labor,
+        "ឧបករណ៍": .tools,
+        "ការលក់": .sales,
+        "ផ្សេងៗ": .other
+    ]
+
+    /// The default category a stored string stands for, or nil for a custom one.
+    static func defaultCategory(for categoryString: String) -> TransactionCategory? {
+        let trimmed = categoryString.trimmingCharacters(in: .whitespaces)
+        if let category = TransactionCategory(rawValue: trimmed) { return category }
+        if let category = storedKhmerNames[trimmed] { return category }
+        return TransactionCategory.allCases.first {
+            $0.rawValue.caseInsensitiveCompare(trimmed) == .orderedSame
+        }
+    }
+
+    /// Language-independent identity used to group/filter categories: the raw value
+    /// for a default category, the exact typed text otherwise.
+    static func stableID(for categoryString: String) -> String {
+        defaultCategory(for: categoryString)?.rawValue ?? categoryString
     }
 }

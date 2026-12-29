@@ -94,7 +94,7 @@ struct ReportsView: View {
             Image(systemName: "chart.bar.fill")
                 .font(.system(size: 20))
                 .foregroundColor(Theme.brand)
-            Text("របាយការណ៍")
+            Text(L("reports.title"))
                 .font(.system(size: 28, weight: .bold))
                 .foregroundColor(Theme.primaryText)
             Spacer()
@@ -149,19 +149,16 @@ struct ReportsView: View {
     }
 
     private var monthYearText: String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "km")
-        formatter.dateFormat = "MMMM yyyy"
-        return formatter.string(from: viewModel.selectedMonth)
+        return LocalizedDate.monthNameYearString(viewModel.selectedMonth)
     }
 
     // MARK: - Tab Selector
 
     private var tabSelector: some View {
         HStack(spacing: 0) {
-            tabButton(title: "ទិដ្ឋភាពទូទៅ", index: 0)
-            tabButton(title: "ចំណូល/ចំណាយ", index: 1)
-            tabButton(title: "ជំពូក", index: 2)
+            tabButton(title: L("reports.tab.overview"), index: 0)
+            tabButton(title: L("reports.tab.incomeExpense"), index: 1)
+            tabButton(title: L("reports.tab.categories"), index: 2)
         }
         .padding(4)
         .background(Color.white)
@@ -206,7 +203,7 @@ struct ReportsView: View {
                 .foregroundColor(.green)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("ប្រាក់ចំណេញសុទ្ធ")
+                Text(L("reports.netProfit"))
                     .font(Theme.Fonts.caption)
                     .foregroundColor(Theme.secondaryText)
                 Text(CurrencyFormatter.string(currentData.profit, currency: settings.displayCurrency))
@@ -220,7 +217,7 @@ struct ReportsView: View {
                 HStack(spacing: 4) {
                     Image(systemName: isIncrease ? "arrow.up" : "arrow.down")
                         .font(.system(size: 10))
-                    Text("\(percentageChange)%")
+                    Text(LocalizedDate.localizedDigits("\(percentageChange)%"))
                         .font(.system(size: 14, weight: .semibold))
                 }
                 .foregroundColor(.white)
@@ -242,15 +239,15 @@ struct ReportsView: View {
                       viewModel.monthlyTotals.contains { $0.income > 0 || $0.expense > 0 }
 
         return VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Text("ការវិភាគប្រាក់ចំណេញ")
+            Text(L("reports.profitAnalysis"))
                 .font(Theme.Fonts.body.weight(.semibold))
                 .foregroundColor(Theme.primaryText)
 
             // Legend
             HStack(spacing: Theme.Spacing.m) {
-                legendItem(color: .green, label: "ចំណូល")
-                legendItem(color: .red, label: "ចំណាយ")
-                legendItem(color: .orange, label: "ប្រាក់ចំណេញ")
+                legendItem(color: .green, label: L("finance.income"))
+                legendItem(color: .red, label: L("finance.expense"))
+                legendItem(color: .orange, label: L("finance.profit"))
             }
             .font(Theme.Fonts.caption)
 
@@ -261,7 +258,7 @@ struct ReportsView: View {
                         .frame(height: 220)
                 } else {
                     VStack(spacing: Theme.Spacing.s) {
-                        Text("មិនមានទិន្នន័យក្នុងខែនេះ")
+                        Text(L("reports.noDataMonth"))
                             .font(Theme.Fonts.body)
                             .foregroundColor(Theme.secondaryText)
                     }
@@ -277,7 +274,7 @@ struct ReportsView: View {
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.white)
 
-                    Text("របាយការណ៍លម្អិត")
+                    Text(L("reports.detailedReport"))
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(.white)
 
@@ -328,7 +325,7 @@ struct ReportsView: View {
         }
 
         return VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Text("សមាមាត្រចំណាយ")
+            Text(L("reports.expenseRatio"))
                 .font(Theme.Fonts.body.weight(.semibold))
                 .foregroundColor(Theme.primaryText)
 
@@ -358,7 +355,7 @@ struct ReportsView: View {
 
                                     // Percentage and amount aligned right
                                     VStack(alignment: .trailing, spacing: 2) {
-                                        Text("\(Int(slice.percentage))%")
+                                        Text(LocalizedDate.localizedDigits("\(Int(slice.percentage))%"))
                                             .font(.system(size: 14, weight: .semibold))
                                             .foregroundColor(Theme.primaryText)
                                         Text(CurrencyFormatter.string(slice.amount, currency: viewModel.currency))
@@ -374,7 +371,7 @@ struct ReportsView: View {
                 }
             } else {
                 FarmCard {
-                    Text("មិនមានទិន្នន័យ")
+                    Text(L("reports.noData"))
                         .foregroundColor(Theme.secondaryText)
                         .padding(Theme.Spacing.m)
                 }
@@ -405,10 +402,10 @@ struct ReportsView: View {
                 .foregroundColor(.yellow)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("អនុសាសន៍")
+                Text(L("reports.recommendation"))
                     .font(Theme.Fonts.body.weight(.bold))
                     .foregroundColor(Theme.primaryText)
-                Text("ចំណាយរបស់អ្នកកើនឡើង 12% ក្នុងខែនេះ។ ពិចារណាកាត់បន្ថយការចំណាយលើធាតុផ្សំដែលមិនចាំបាច់ដើម្បីបង្កើនប្រាក់ចំណេញ។")
+                Text(L("reports.recommendationText"))
                     .font(Theme.Fonts.caption)
                     .foregroundColor(Theme.secondaryText)
                     .lineLimit(3)
@@ -435,7 +432,7 @@ struct ReportsView: View {
                         .foregroundColor(.green)
                     Spacer()
                 }
-                Text("ចំណូល")
+                Text(L("finance.income"))
                     .font(Theme.Fonts.caption)
                     .foregroundColor(Theme.secondaryText)
                 Text(CurrencyFormatter.string(income, currency: settings.displayCurrency))
@@ -455,7 +452,7 @@ struct ReportsView: View {
                         .foregroundColor(.red)
                     Spacer()
                 }
-                Text("ចំណាយ")
+                Text(L("finance.expense"))
                     .font(Theme.Fonts.caption)
                     .foregroundColor(Theme.secondaryText)
                 Text(CurrencyFormatter.string(expense, currency: settings.displayCurrency))
@@ -474,14 +471,14 @@ struct ReportsView: View {
                       viewModel.monthlyTotals.contains { $0.income > 0 || $0.expense > 0 }
 
         return VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Text("ការវិភាគប្រាក់ចំណេញ")
+            Text(L("reports.profitAnalysis"))
                 .font(Theme.Fonts.body.weight(.semibold))
                 .foregroundColor(Theme.primaryText)
 
             // Legend (without profit)
             HStack(spacing: Theme.Spacing.m) {
-                legendItem(color: .green, label: "ចំណូល")
-                legendItem(color: .red, label: "ចំណាយ")
+                legendItem(color: .green, label: L("finance.income"))
+                legendItem(color: .red, label: L("finance.expense"))
             }
             .font(Theme.Fonts.caption)
 
@@ -492,7 +489,7 @@ struct ReportsView: View {
                         .frame(height: 220)
                 } else {
                     VStack(spacing: Theme.Spacing.s) {
-                        Text("មិនមានទិន្នន័យក្នុងខែនេះ")
+                        Text(L("reports.noDataMonth"))
                             .font(Theme.Fonts.body)
                             .foregroundColor(Theme.secondaryText)
                     }

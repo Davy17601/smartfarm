@@ -13,7 +13,7 @@ struct TransactionRow: View {
     private var categoryIcon: String {
         guard !transaction.category.isEmpty else { return "tag.fill" }
         // Try to match TransactionCategory enum cases
-        if let category = TransactionCategory(rawValue: transaction.category) {
+        if let category = TransactionCategory.defaultCategory(for: transaction.category) {
             return category.systemImage
         }
         return "tag.fill"

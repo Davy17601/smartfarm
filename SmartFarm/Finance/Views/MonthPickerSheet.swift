@@ -19,12 +19,6 @@ struct MonthPickerSheet: View {
     private let brandGreen = Color(red: 0.11, green: 0.42, blue: 0.18) // #1B6B2F
     private let borderGreen = Color(red: 0.81, green: 0.89, blue: 0.81) // #CFE3CF
 
-    // Khmer month names
-    private let khmerMonths = [
-        "មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា",
-        "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"
-    ]
-
     init(selectedMonth: Binding<Date>, isPresented: Binding<Bool>, transactions: [Transaction]) {
         self._selectedMonth = selectedMonth
         self._isPresented = isPresented
@@ -62,7 +56,7 @@ struct MonthPickerSheet: View {
 
             // Header
             HStack {
-                Text("ជ្រើសរើសខែ")
+                Text(L("common.chooseMonth"))
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(primaryText)
 
@@ -93,7 +87,7 @@ struct MonthPickerSheet: View {
 
                 Spacer()
 
-                Text("\(displayedYear)")
+                Text(LocalizedDate.localizedDigits("\(displayedYear)"))
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(brandGreen)
 
@@ -128,7 +122,7 @@ struct MonthPickerSheet: View {
             HStack(spacing: 12) {
                 // "ខែនេះ" button (This Month)
                 Button(action: { jumpToCurrentMonth() }) {
-                    Text("ខែនេះ")
+                    Text(L("common.thisMonth"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(brandGreen)
                         .frame(maxWidth: .infinity)
@@ -143,7 +137,7 @@ struct MonthPickerSheet: View {
 
                 // "យល់ព្រម" button (Confirm)
                 Button(action: { applySelection() }) {
-                    Text("យល់ព្រម")
+                    Text(L("common.ok"))
                         .font(.system(size: 16, weight: .bold))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
@@ -181,7 +175,7 @@ struct MonthPickerSheet: View {
                 }
             }) {
                 VStack(spacing: 4) {
-                    Text(khmerMonths[monthIndex])
+                    Text(LocalizedDate.monthName(monthIndex + 1, short: true))
                         .font(.system(size: 15, weight: isTempSelected ? .bold : .semibold))
                         .foregroundColor(isTempSelected ? .white : primaryText)
 

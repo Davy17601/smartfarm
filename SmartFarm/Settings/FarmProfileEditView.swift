@@ -94,8 +94,9 @@ struct FarmProfileEditView: View {
         .navigationBarHidden(true)
         .onAppear {
             editedFarmName = farmName
-            editedVillage = farmVillage
-            editedProvince = farmProvince
+            // Default placeholders ("ភូមិ"/"ខេត្ត") show as the localized field placeholder
+            editedVillage = (farmVillage == "ភូមិ" || farmVillage == "Village") ? "" : farmVillage
+            editedProvince = (farmProvince == "ខេត្ត" || farmProvince == "Province") ? "" : farmProvince
         }
     }
 

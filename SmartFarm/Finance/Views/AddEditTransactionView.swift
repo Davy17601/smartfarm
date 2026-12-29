@@ -8,10 +8,19 @@ enum TransactionFormMode {
 
 /// Repeat frequency for transactions
 enum RepeatFrequency: String, CaseIterable {
-    case once = "ម្តង"
-    case daily = "រាល់ថ្ងៃ"
-    case weekly = "រាល់សប្ដាហ៍"
-    case monthly = "រាល់ខែ"
+    case once
+    case daily
+    case weekly
+    case monthly
+
+    var displayName: String {
+        switch self {
+        case .once:    return L("repeat.once")
+        case .daily:   return L("repeat.daily")
+        case .weekly:  return L("repeat.weekly")
+        case .monthly: return L("repeat.monthly")
+        }
+    }
 }
 
 /// Shared form for creating and editing a transaction.
@@ -19,6 +28,8 @@ enum RepeatFrequency: String, CaseIterable {
 struct AddEditTransactionView: View {
     let mode: TransactionFormMode
     let onSave: (Transaction) -> Void
+    /// Category exactly as stored when editing; the field shows its localized name.
+    private let originalCategory: String
 
     @Environment(\.presentationMode) private var presentationMode
     @EnvironmentObject private var settings: AppSettings
@@ -41,6 +52,7 @@ struct AddEditTransactionView: View {
     init(mode: TransactionFormMode, initialType: TransactionType = .expense, onSave: @escaping (Transaction) -> Void) {
         self.mode = mode
         self.onSave = onSave
+        if case .edit(let t) = mode { originalCategory = t.category } else { originalCategory = "" }
         switch mode {
         case .add:
             _editingID = State(initialValue: nil)
@@ -56,7 +68,7 @@ struct AddEditTransactionView: View {
             _title = State(initialValue: t.title)
             _amountText = State(initialValue: String(t.amount))
             _type = State(initialValue: t.type)
-            _category = State(initialValue: t.category)
+            _category = State(initialValue: t.category.isEmpty ? "" : TransactionCategory.localizedName(for: t.category))
             _currency = State(initialValue: t.currency)
             _date = State(initialValue: t.date)
             _note = State(initialValue: t.note)
@@ -89,7 +101,7 @@ struct AddEditTransactionView: View {
 
                         // Amount field
                         fieldSection(
-                            label: "ចំនួនទឹកប្រាក់",
+                            label: L("finance.amount"),
                             icon: nil,
                             iconColor: nil,
                             value: amountText.isEmpty ? "0" : amountText,
@@ -100,7 +112,7 @@ struct AddEditTransactionView: View {
 
                         // Date field
                         fieldSection(
-                            label: "កាលបរិច្ឆេទ",
+                            label: L("common.date"),
                             icon: "calendar",
                             iconColor: Theme.primaryText,
                             value: formattedDate(date),
@@ -110,10 +122,10 @@ struct AddEditTransactionView: View {
 
                         // Repeat field
                         fieldSection(
-                            label: "កម្រិត/ជំពូក",
+                            label: L("finance.repeatLabel"),
                             icon: "calendar",
                             iconColor: Theme.primaryText,
-                            value: repeatFrequency.rawValue,
+                            value: repeatFrequency.displayName,
                             showChevron: true,
                             action: { showRepeatPicker = true }
                         )
@@ -152,7 +164,7 @@ struct AddEditTransactionView: View {
 
             Spacer()
 
-            Text("បញ្ចូលប្រតិបត្តិការ")
+            Text(L("finance.formTitle"))
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundColor(Theme.primaryText)
 
@@ -173,7 +185,7 @@ struct AddEditTransactionView: View {
         HStack(spacing: 4) {
             // Income button
             Button(action: { type = .income }) {
-                Text("ចំណូល")
+                Text(L("finance.income"))
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(type == .income ? .white : Theme.primaryText)
                     .frame(maxWidth: .infinity)
@@ -184,7 +196,7 @@ struct AddEditTransactionView: View {
 
             // Expense button
             Button(action: { type = .expense }) {
-                Text("ចំណាយ")
+                Text(L("finance.expense"))
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(type == .expense ? .white : Theme.primaryText)
                     .frame(maxWidth: .infinity)
@@ -203,7 +215,7 @@ struct AddEditTransactionView: View {
 
     private var categoryFieldSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("ប្រភេទ")
+            Text(L("finance.categoryLabel"))
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Theme.secondaryText)
                 .padding(.horizontal, 16)
@@ -213,7 +225,7 @@ struct AddEditTransactionView: View {
                     .font(.system(size: 16))
                     .foregroundColor(type == .income ? dashboardGreen : .red)
 
-                TextField("បញ្ចូលប្រភេទ", text: $category)
+                TextField(L("finance.categoryPlaceholder"), text: $category)
                     .font(.system(size: 16))
                     .foregroundColor(Theme.primaryText)
             }
@@ -290,14 +302,14 @@ struct AddEditTransactionView: View {
 
     private var noteSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("កំណត់ចំណាំ (ជម្រើស)")
+            Text(L("finance.noteOptional"))
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Theme.secondaryText)
                 .padding(.horizontal, 16)
 
             ZStack(alignment: .topLeading) {
                 if note.isEmpty {
-                    Text("បញ្ចូលកំណត់ចំណាំ...")
+                    Text(L("finance.notePlaceholder"))
                         .font(.system(size: 16))
                         .foregroundColor(Theme.secondaryText.opacity(0.5))
                         .padding(.horizontal, 20)
@@ -322,7 +334,7 @@ struct AddEditTransactionView: View {
 
     private var saveButton: some View {
         Button(action: { save() }) {
-            Text("រក្សាទុក")
+            Text(L("common.save"))
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
@@ -341,16 +353,16 @@ struct AddEditTransactionView: View {
     private var datePickerSheet: some View {
         NavigationView {
             VStack {
-                DatePicker("កាលបរិច្ឆេទ", selection: $date, displayedComponents: .date)
+                DatePicker(L("common.date"), selection: $date, displayedComponents: .date)
                     .datePickerStyle(GraphicalDatePickerStyle())
                     .padding()
                 Spacer()
             }
-            .navigationTitle("កាលបរិច្ឆេទ")
+            .navigationTitle(L("common.date"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") {
+                    Button(L("common.done")) {
                         showDatePicker = false
                     }
                 }
@@ -367,7 +379,7 @@ struct AddEditTransactionView: View {
                         showRepeatPicker = false
                     }) {
                         HStack {
-                            Text(freq.rawValue)
+                            Text(freq.displayName)
                                 .foregroundColor(Theme.primaryText)
                             Spacer()
                             if repeatFrequency == freq {
@@ -378,11 +390,11 @@ struct AddEditTransactionView: View {
                     }
                 }
             }
-            .navigationTitle("កម្រិត/ជំពូក")
+            .navigationTitle(L("finance.repeatLabel"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") {
+                    Button(L("common.done")) {
                         showRepeatPicker = false
                     }
                 }
@@ -396,26 +408,20 @@ struct AddEditTransactionView: View {
         let formatter = DateFormatter()
         formatter.locale = LocalizationManager.shared.language.locale
         formatter.setLocalizedDateFormatFromTemplate("dd MMMM yyyy")
-        let dateString = formatter.string(from: date)
-
-        // Convert to Khmer numerals if in Khmer locale
-        if LocalizationManager.shared.language == .khmer {
-            let arabicToKhmer: [Character: Character] = [
-                "0": "០", "1": "១", "2": "២", "3": "៣", "4": "៤",
-                "5": "៥", "6": "៦", "7": "៧", "8": "៨", "9": "៩"
-            ]
-            return String(dateString.map { arabicToKhmer[$0] ?? $0 })
-        }
-        return dateString
+        return LocalizedDate.localizedDigits(formatter.string(from: date))
     }
 
     private func save() {
+        // Untouched default category keeps its stored value (shown localized in the field)
+        let storedCategory = (!originalCategory.isEmpty
+            && category == TransactionCategory.localizedName(for: originalCategory))
+            ? originalCategory : category
         let transaction = Transaction(
             id: editingID ?? UUID(),
-            title: title.isEmpty ? (category.isEmpty ? "ប្រតិបត្តិការ" : category) : title,
+            title: title.isEmpty ? (category.isEmpty ? L("finance.defaultTitle") : category) : title,
             amount: amount,
             type: type,
-            category: category,
+            category: storedCategory,
             currency: currency,
             date: date,
             note: note

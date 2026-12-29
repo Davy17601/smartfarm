@@ -88,7 +88,7 @@ struct BackupDataView: View {
                 return Alert(
                     title: Text(alertTitle),
                     message: Text(alertMessage),
-                    dismissButton: .default(Text("OK"))
+                    dismissButton: .default(Text(L("common.ok")))
                 )
             }
         }

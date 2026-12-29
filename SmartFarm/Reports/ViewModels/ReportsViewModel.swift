@@ -147,7 +147,7 @@ final class ReportsViewModel: ObservableObject {
 
         if otherTotal > 0 {
             return topCategories + [CategoryBreakdown(
-                category: "ផ្សេងៗ",
+                category: L("category.other"),
                 amount: otherTotal,
                 percentage: otherPercentage
             )]
@@ -158,10 +158,6 @@ final class ReportsViewModel: ObservableObject {
 
     private func computeMonthlyTotals(for month: Date) -> [MonthlyTotal] {
         let calendar = Calendar.current
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "km")
-        formatter.dateFormat = "d" // Day number for weekly groupings
-
         guard let monthInterval = calendar.dateInterval(of: .month, for: month) else {
             return []
         }
@@ -194,9 +190,9 @@ final class ReportsViewModel: ObservableObject {
 
             let label: String
             if startDay == endDay {
-                label = "\(startDay)"
+                label = LocalizedDate.localizedDigits("\(startDay)")
             } else {
-                label = "\(startDay)-\(endDay)"
+                label = LocalizedDate.localizedDigits("\(startDay)-\(endDay)")
             }
 
             weeklyTotals.append(MonthlyTotal(

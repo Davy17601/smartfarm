@@ -6,11 +6,19 @@
 import SwiftUI
 
 enum MonthResultFilter: String, CaseIterable, Identifiable {
-    case all = "សរុប"
-    case income = "ចំណូល"
-    case expense = "ចំណាយ"
+    case all
+    case income
+    case expense
 
     var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .all:     return L("finance.monthAll")
+        case .income:  return L("finance.income")
+        case .expense: return L("finance.expense")
+        }
+    }
 }
 
 struct MonthResultScreen: View {
@@ -31,12 +39,6 @@ struct MonthResultScreen: View {
     private let darkGray = Color(red: 0.12, green: 0.16, blue: 0.22) // #1F2937
     private let grayText = Color(red: 0.29, green: 0.34, blue: 0.39) // #4B5563
     private let dateHeaderBg = Color(red: 0.835, green: 0.910, blue: 0.831) // #D5E8D4
-
-    // Khmer month names
-    private let khmerMonths = [
-        "មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា",
-        "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"
-    ]
 
     private var monthTransactions: [Transaction] {
         let calendar = Calendar.current
@@ -126,7 +128,7 @@ struct MonthResultScreen: View {
 
             Spacer()
 
-            Text("ខែ \(formattedMonthYear)")
+            Text(String(format: L("date.monthTitle"), formattedMonthYear))
                 .font(.system(size: 22, weight: .bold))
                 .foregroundColor(primaryText)
 
@@ -145,7 +147,7 @@ struct MonthResultScreen: View {
                         filter = filterOption
                     }
                 }) {
-                    Text(filterOption.rawValue)
+                    Text(filterOption.displayName)
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(filter == filterOption ? .white : primaryText)
                         .frame(maxWidth: .infinity)
@@ -166,9 +168,9 @@ struct MonthResultScreen: View {
             if filter == .all {
                 // All: show income, expense, profit
                 HStack(spacing: 12) {
-                    summaryItem(label: "ចំណូល", amount: totalIncome, color: incomeGreen)
-                    summaryItem(label: "ចំណាយ", amount: totalExpense, color: expenseRed)
-                    summaryItem(label: "ប្រាក់ចំណេញ", amount: profit, color: darkGray)
+                    summaryItem(label: L("finance.income"), amount: totalIncome, color: incomeGreen)
+                    summaryItem(label: L("finance.expense"), amount: totalExpense, color: expenseRed)
+                    summaryItem(label: L("finance.profit"), amount: profit, color: darkGray)
                 }
             } else if filter == .income {
                 // Income only
@@ -176,7 +178,7 @@ struct MonthResultScreen: View {
                     Text(CurrencyFormatter.string(totalIncome, currency: currency))
                         .font(.system(size: 28, weight: .bold).monospacedDigit())
                         .foregroundColor(incomeGreen)
-                    Text("\(filteredTransactions.count) ប្រតិបត្តិការ")
+                    Text(LocalizedDate.localizedDigits(String(format: L("finance.transactionCount"), filteredTransactions.count)))
                         .font(.system(size: 14))
                         .foregroundColor(grayText)
                 }
@@ -191,7 +193,7 @@ struct MonthResultScreen: View {
                     Text(CurrencyFormatter.string(totalExpense, currency: currency))
                         .font(.system(size: 28, weight: .bold).monospacedDigit())
                         .foregroundColor(expenseRed)
-                    Text("\(filteredTransactions.count) ប្រតិបត្តិការ")
+                    Text(LocalizedDate.localizedDigits(String(format: L("finance.transactionCount"), filteredTransactions.count)))
                         .font(.system(size: 14))
                         .foregroundColor(grayText)
                 }
@@ -229,7 +231,7 @@ struct MonthResultScreen: View {
                     Image(systemName: "doc.text")
                         .font(.system(size: 48))
                         .foregroundColor(grayText.opacity(0.5))
-                    Text("មិនមានប្រតិបត្តិការក្នុងខែនេះ")
+                    Text(L("finance.noTransactionsMonth"))
                         .font(.system(size: 16))
                         .foregroundColor(grayText)
                 }
@@ -276,45 +278,10 @@ struct MonthResultScreen: View {
     }
 
     private var formattedMonthYear: String {
-        let calendar = Calendar.current
-        let month = calendar.component(.month, from: selectedMonth)
-        let year = calendar.component(.year, from: selectedMonth)
-
-        let monthName = khmerMonths[month - 1]
-
-        if LocalizationManager.shared.language == .khmer {
-            let arabicToKhmer: [Character: Character] = [
-                "0": "០", "1": "១", "2": "២", "3": "៣", "4": "៤",
-                "5": "៥", "6": "៦", "7": "៧", "8": "៨", "9": "៩"
-            ]
-            let yearKhmer = String("\(year)".map { arabicToKhmer[$0] ?? $0 })
-            return "\(monthName) \(yearKhmer)"
-        } else {
-            return "\(monthName) \(year)"
-        }
+        LocalizedDate.monthNameYearString(selectedMonth)
     }
 
     private func formattedDateHeader(_ date: Date) -> String {
-        let calendar = Calendar.current
-        let day = calendar.component(.day, from: date)
-        let year = calendar.component(.year, from: date)
-
-        let formatter = DateFormatter()
-        formatter.locale = LocalizationManager.shared.language.locale
-
-        if LocalizationManager.shared.language == .khmer {
-            formatter.setLocalizedDateFormatFromTemplate("MMMM")
-            let monthName = formatter.string(from: date)
-            let arabicToKhmer: [Character: Character] = [
-                "0": "០", "1": "១", "2": "២", "3": "៣", "4": "៤",
-                "5": "៥", "6": "៦", "7": "៧", "8": "៨", "9": "៩"
-            ]
-            let dayKhmer = String("\(day)".map { arabicToKhmer[$0] ?? $0 })
-            let yearKhmer = String("\(year)".map { arabicToKhmer[$0] ?? $0 })
-            return "ថ្ងៃ \(dayKhmer) \(monthName) \(yearKhmer)"
-        } else {
-            formatter.setLocalizedDateFormatFromTemplate("d MMMM yyyy")
-            return formatter.string(from: date)
-        }
+        LocalizedDate.longDayString(date)
     }
 }

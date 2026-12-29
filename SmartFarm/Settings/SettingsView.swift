@@ -58,6 +58,16 @@ struct SettingsView: View {
     @AppStorage("farmVillage") private var farmVillage = "ភូមិ"
     @AppStorage("farmProvince") private var farmProvince = "ខេត្ត"
 
+    // The stored defaults are Khmer placeholders; show them in the current language.
+    private var displayVillage: String {
+        let v = farmVillage.trimmingCharacters(in: .whitespaces)
+        return (v.isEmpty || v == "ភូមិ" || v == "Village") ? L("settings.village") : farmVillage
+    }
+    private var displayProvince: String {
+        let p = farmProvince.trimmingCharacters(in: .whitespaces)
+        return (p.isEmpty || p == "ខេត្ត" || p == "Province") ? L("settings.province") : farmProvince
+    }
+
     // Colors
     private let primaryText = Color(red: 0.07, green: 0.09, blue: 0.15) // #111827
     private let secondaryText = Color(red: 0.22, green: 0.26, blue: 0.32) // #374151
@@ -182,7 +192,7 @@ struct SettingsView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
 
-                    Text("\(farmVillage) / \(farmProvince)")
+                    Text("\(displayVillage) / \(displayProvince)")
                         .font(.system(size: 14))
                         .foregroundColor(Color.white.opacity(0.85))
                         .lineLimit(1)
@@ -263,7 +273,7 @@ struct SettingsView: View {
                         icon: "bell",
                         iconColor: Color(red: 0.86, green: 0.15, blue: 0.15), // #DC2626 red
                         title: L("settings.notifications"),
-                        value: notificationsEnabled ? "ទទួល" : "បិទ"
+                        value: notificationsEnabled ? L("settings.notificationsOn") : L("settings.notificationsOff")
                     )
                 }
                 .buttonStyle(OpacityButtonStyle())
@@ -371,7 +381,7 @@ struct SettingsView: View {
     // Footer
     private var footerView: some View {
         VStack(spacing: 8) {
-            Text("SmartFarm · Small Farm, Big Future")
+            Text(L("settings.footer"))
                 .font(.system(size: 13))
                 .foregroundColor(Color(red: 0.29, green: 0.34, blue: 0.39)) // #4B5563
 

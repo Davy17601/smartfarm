@@ -28,6 +28,13 @@ struct NotificationsView: View {
     @State private var editingActivity: FarmActivity?
     @State private var editingReminder: Reminder?
 
+    /// Upcoming/overdue rows whose checkbox was just tapped: the completion
+    /// is already saved (see `toggle(_:)`), but the row is deliberately kept
+    /// visible — checkmark showing — for `pendingCompletionDelay` before it
+    /// animates into "បានធ្វើរួច". Also doubles as the double-tap guard.
+    @State private var pendingCompletionIDs: Set<UUID> = []
+    private let pendingCompletionDelay: TimeInterval = 0.8
+
     // MARK: - Palette (matches `SettingsView`'s header)
 
     private let headerColor     = Color(red: 0x2E / 255, green: 0x7D / 255, blue: 0x32 / 255)
@@ -107,8 +114,8 @@ struct NotificationsView: View {
             BackButton(action: switchToCalendarTab)
 
             Image(systemName: "bell.fill")
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundColor(Color.white.opacity(0.92))
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(.white)
                 .shadow(color: Color.black.opacity(0.15), radius: 2, x: 0, y: 1)
 
             Text(L("notifications.title"))
@@ -152,13 +159,15 @@ struct NotificationsView: View {
         } label: {
             HStack(spacing: 5) {
                 Text(L(candidate.titleKey))
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
                 if candidate == .overdue, overdueCount > 0 {
                     Text(LocalizedDate.localizedNumber(min(overdueCount, 99)))
-                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                        .font(.system(size: 11, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
                         .background(Capsule().fill(Theme.expense))
@@ -166,7 +175,7 @@ struct NotificationsView: View {
             }
             .foregroundColor(isSelected ? .white : CalendarTheme.mutedText)
             .padding(.horizontal, 10)
-            .padding(.vertical, 8)
+            .padding(.vertical, 9)
             .frame(maxWidth: .infinity)
             .background(Capsule().fill(isSelected ? CalendarTheme.deepGreen : Color.clear))
         }
@@ -185,6 +194,7 @@ struct NotificationsView: View {
             VStack(spacing: 12) {
                 ForEach(items) { item in
                     NotificationRow(item: item, segment: segment,
+                                     isPendingComplete: pendingCompletionIDs.contains(item.id),
                                      onToggle: { toggle(item) },
                                      onTap: { openEditor(for: item) },
                                      onDelete: { viewModel.deleteItem(item) })
@@ -201,11 +211,35 @@ struct NotificationsView: View {
         }
     }
 
-    /// Animates the row's move out of the current segment (a short fade +
-    /// shrink) instead of it just vanishing/appearing instantly.
+    /// "បានធ្វើរួច" undo, or the upcoming/overdue checkbox: for undo, keeps
+    /// the original immediate toggle + move. For marking done, the
+    /// completion is saved right away (`completeItemWithoutReload`) but the
+    /// row's removal from this segment is held for `pendingCompletionDelay`
+    /// so the green checkmark `NotificationRow` now shows has a moment to be
+    /// seen, then animates out (fade + shrink) into "បានធ្វើរួច".
+    /// `pendingCompletionIDs` also blocks a second tap on the same row
+    /// (`NotificationRow` disables its checkbox while pending) from saving
+    /// or scheduling the delayed reload twice.
     private func toggle(_ item: AgendaItem) {
-        withAnimation(.easeInOut(duration: 0.3)) {
-            viewModel.toggleCompleted(item)
+        guard segment != .completed else {
+            withAnimation(.easeInOut(duration: 0.3)) {
+                viewModel.toggleCompleted(item)
+            }
+            return
+        }
+
+        guard !pendingCompletionIDs.contains(item.id) else { return }
+
+        viewModel.completeItemWithoutReload(item)
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.55)) {
+            pendingCompletionIDs.insert(item.id)
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + pendingCompletionDelay) {
+            withAnimation(.easeInOut(duration: 0.3)) {
+                pendingCompletionIDs.remove(item.id)
+                viewModel.reload()
+            }
         }
     }
 
@@ -215,7 +249,7 @@ struct NotificationsView: View {
                 .font(.system(size: 30, weight: .medium))
                 .foregroundColor(CalendarTheme.mutedText.opacity(0.6))
             Text(L(emptyMessageKey))
-                .font(Theme.Fonts.body.weight(.semibold))
+                .font(.system(size: 16, weight: .semibold))
                 .foregroundColor(CalendarTheme.farmText)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

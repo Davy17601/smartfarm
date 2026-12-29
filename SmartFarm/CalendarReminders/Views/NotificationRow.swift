@@ -9,27 +9,45 @@ import SwiftUI
 struct NotificationRow: View {
     let item: AgendaItem
     let segment: NotificationsSegment
+    /// Upcoming/overdue only: true for the ~0.8s window after the checkbox is
+    /// tapped, during which `NotificationsView` has already saved the
+    /// completion but is deliberately holding the row in this segment so the
+    /// checkmark is visible before it animates away. Forces the "checked"
+    /// look even though `segment` hasn't changed, and disables the checkbox
+    /// so a second tap in that window can't re-toggle or double-fire.
+    var isPendingComplete: Bool = false
     let onToggle: () -> Void
     let onTap: () -> Void
     let onDelete: () -> Void
 
     @State private var confirmingDelete = false
 
+    /// Whether the checkbox should render as the filled green checkmark.
+    private var showsChecked: Bool { segment == .completed || isPendingComplete }
+
     var body: some View {
         SwipeActionsRow(actions: swipeActions) {
-            Button(action: onTap) {
-                HStack(spacing: 12) {
-                    checkbox
-                    iconBadge
-                    titleBlock
-                    Spacer(minLength: 8)
-                    trailingBadge
+            // `checkbox` is a sibling of the row's tap `Button`, not nested
+            // inside its label — SwiftUI doesn't reliably route taps to a
+            // Button nested inside another Button's label, so nesting it
+            // here would make the checkbox untappable (or fire the wrong
+            // action, opening the editor instead of toggling done).
+            HStack(spacing: 12) {
+                checkbox
+                Button(action: onTap) {
+                    HStack(spacing: 12) {
+                        iconBadge
+                        titleBlock
+                        Spacer(minLength: 8)
+                        trailingBadge
+                    }
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 14)
-                .background(Color.white)
+                .buttonStyle(PlainButtonStyle())
             }
-            .buttonStyle(PlainButtonStyle())
+            .padding(.horizontal, 20)
+            .padding(.vertical, 15)
+            .background(Color.white)
+            .opacity(isPendingComplete ? 0.7 : 1)
         }
         .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 3)
         .alert(isPresented: $confirmingDelete) {
@@ -46,18 +64,33 @@ struct NotificationRow: View {
         Button(action: handleToggle) {
             ZStack {
                 Circle()
-                    .fill(segment == .completed ? CalendarTheme.farmGreen : Color.clear)
+                    .fill(showsChecked ? CalendarTheme.farmGreen : Color.clear)
                 Circle()
-                    .stroke(segment == .completed ? Color.clear : CalendarTheme.mutedText.opacity(0.35), lineWidth: 2)
-                if segment == .completed {
+                    .stroke(showsChecked ? Color.clear : CalendarTheme.mutedText.opacity(0.35), lineWidth: 2)
+                if showsChecked {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.system(size: 14, weight: .bold))
                         .foregroundColor(.white)
+                        .transition(.scale.combined(with: .opacity))
                 }
             }
-            .frame(width: 26, height: 26)
+            .frame(width: 28, height: 28)
+            // No `value:`-based `.animation()` (iOS 15+, see AppWelcomeView.swift)
+            // — the parameterless form still animates the checkmark
+            // scaling/fading in whenever this view re-renders inside a
+            // `withAnimation` (the spring `NotificationsView.toggle()` wraps
+            // the pending-complete flag in).
+            .animation(.spring(response: 0.3, dampingFraction: 0.55))
+            // Visible circle stays a fixed size (same row spacing) but the
+            // tappable area is widened to the 44x44pt minimum by hit-testing a
+            // larger rect than the view's own layout frame.
+            .contentShape(Rectangle().inset(by: -8))
         }
         .buttonStyle(PlainButtonStyle())
+        // Blocks a second tap during the pending window — `onToggle` would
+        // otherwise be invoked again before the delayed removal/reload,
+        // re-marking or racing the same item.
+        .disabled(isPendingComplete)
     }
 
     private func handleToggle() {
@@ -83,14 +116,16 @@ struct NotificationRow: View {
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(item.title)
-                .font(.system(size: 16, weight: .bold, design: .rounded))
-                .foregroundColor(segment == .completed ? CalendarTheme.mutedText : Theme.primaryText)
-                .strikethrough(segment == .completed)
+                .font(.system(size: 17, weight: .bold, design: .rounded))
+                .foregroundColor(showsChecked ? CalendarTheme.mutedText : Theme.primaryText)
+                .strikethrough(showsChecked)
                 .lineLimit(1)
+                .minimumScaleFactor(0.9)
             Text(subtitleText)
-                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .font(.system(size: 13, weight: .semibold, design: .rounded))
                 .foregroundColor(CalendarTheme.mutedText)
                 .lineLimit(1)
+                .minimumScaleFactor(0.9)
         }
     }
 
@@ -114,8 +149,10 @@ struct NotificationRow: View {
 
     private func pill(text: String, color: Color) -> some View {
         Text(text)
-            .font(.system(size: 11, weight: .bold, design: .rounded))
+            .font(.system(size: 12, weight: .bold, design: .rounded))
             .foregroundColor(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
             .background(color)
@@ -150,7 +187,7 @@ struct NotificationRow: View {
     // MARK: - Swipe actions
 
     private var swipeActions: [SwipeAction] {
-        guard segment != .completed else { return [] }
+        guard segment != .completed, !isPendingComplete else { return [] }
         return [
             SwipeAction(title: L("notif.swipe.done"), icon: "checkmark", color: CalendarTheme.farmGreen, action: handleToggle),
             SwipeAction(title: L("common.delete"), icon: "trash", color: Theme.expense) {

@@ -171,6 +171,34 @@ final class CalendarViewModel: ObservableObject {
         }
     }
 
+    /// Notifications tab only: marks `item` done and saves it right away —
+    /// so nothing is lost if the user leaves the screen — but, unlike
+    /// `toggleCompleted`, does **not** call `reload()`. The published
+    /// `activities`/`reminders` (and so the item's upcoming/overdue
+    /// segment) stay exactly as they were until the caller reloads, which
+    /// lets `NotificationsView` hold the tapped row on screen with its
+    /// checkmark for a moment before animating it into "បានធ្វើរួច". A
+    /// no-op if `item` is already completed, so a second tap landing before
+    /// that reload can't re-save or schedule a duplicate notification cancel.
+    func completeItemWithoutReload(_ item: AgendaItem) {
+        switch item {
+        case .activity(let activity):
+            guard !activity.isCompleted else { return }
+            var updated = activity
+            updated.isCompleted = true
+            updated.completedAt = Date()
+            activityRepository.update(updated)
+            notifications.cancel(id: updated.id)
+        case .reminder(let reminder):
+            guard !reminder.isCompleted else { return }
+            var updated = reminder
+            updated.isCompleted = true
+            updated.completedAt = Date()
+            reminderRepository.update(updated)
+            notifications.cancel(id: updated.id)
+        }
+    }
+
     func deleteReminder(_ reminder: Reminder) {
         notifications.cancel(id: reminder.id)
         reminderRepository.delete(id: reminder.id)

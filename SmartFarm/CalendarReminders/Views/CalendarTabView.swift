@@ -36,11 +36,13 @@ struct CalendarTabView: View {
                     VStack(spacing: Theme.Spacing.m) {
                         MonthCalendarGridView(selectedDate: $viewModel.selectedDate,
                                               activities: viewModel.activities,
-                                              calendar: weekGridCalendar)
+                                              calendar: weekGridCalendar,
+                                              onReselectSameDay: { _ in addingActivity = true })
                             .padding(Theme.Spacing.m)
                             .farmCard()
 
                         selectedDayCard
+                        addActivityToSelectedDayButton
                         scheduleSection
                         viewAllButton
                     }
@@ -135,15 +137,16 @@ struct CalendarTabView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(L("appWelcome.splashTitle"))
-                    .font(.system(size: 20, weight: .heavy))
+                    .font(.system(size: 20, weight: .heavy, design: .rounded))
                     .tracking(1)
                     .foregroundColor(.white)
                 // Today's date (not a static tagline) — e.g. "ថ្ងៃច័ន្ទ ៩
                 // វិច្ឆិកា ២០២៦" — `lineSpacing` + `fixedSize` so the full
                 // Khmer string never gets clipped if it needs 2 lines.
                 Text(LocalizedDate.headlineString(Date()))
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(.white.opacity(0.9))
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(.white)
+                    .shadow(color: Color.black.opacity(0.25), radius: 2, x: 0, y: 1)
                     .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -241,12 +244,12 @@ struct CalendarTabView: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(selectedDayTitle)
-                        .font(Theme.Fonts.heading.weight(.bold))
+                        .font(.system(size: 18, weight: .bold))
                         .foregroundColor(CalendarTheme.deepGreen)
                         .lineLimit(2)
                         .minimumScaleFactor(0.8)
                     Text(String(format: L("calendar.todayTasks.count"), selectedDayItems.count))
-                        .font(Theme.Fonts.caption.weight(.medium))
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(CalendarTheme.mutedText)
                 }
                 Spacer(minLength: 0)
@@ -266,6 +269,34 @@ struct CalendarTabView: View {
         .farmCard()
     }
 
+    /// Always-visible "+ បន្ថែមសកម្មភាព" — its own standalone pill below
+    /// `selectedDayCard` (not inside it, so the two read as separate
+    /// elements), opening the same add sheet `onReselectSameDay` and the old
+    /// in-card empty-state button used to, pre-filled to
+    /// `viewModel.selectedDate` via `defaultActivityDate`. Sits in the same
+    /// outer `VStack` as `selectedDayCard` (`body`), so it picks up that
+    /// stack's `Theme.Spacing.m` gap and horizontal padding for free —
+    /// matching the card's width with a clear gap above it.
+    private var addActivityToSelectedDayButton: some View {
+        Button(action: { addingActivity = true }) {
+            HStack(spacing: 6) {
+                Image(systemName: "plus.circle.fill")
+                    .font(.system(size: 16, weight: .bold))
+                Text(L("calendar.addActivity"))
+                    .font(.system(size: 17, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.9)
+            }
+            .foregroundColor(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .background(CalendarTheme.farmGreen)
+            .clipShape(Capsule())
+            .shadow(color: Color.black.opacity(0.15), radius: 10, x: 0, y: 4)
+        }
+        .buttonStyle(ScaleButtonStyle())
+    }
+
     private var selectedDayTitle: String {
         String(format: L("calendar.dayActivities.title"), LocalizedDate.dayMonthYearString(viewModel.selectedDate))
     }
@@ -281,28 +312,12 @@ struct CalendarTabView: View {
     }
 
     private var selectedDayEmptyState: some View {
-        VStack(spacing: 12) {
-            Text(L("calendar.dayActivities.empty"))
-                .font(Theme.Fonts.body.weight(.medium))
-                .foregroundColor(CalendarTheme.mutedText)
-                .multilineTextAlignment(.center)
-            Button(action: { addingActivity = true }) {
-                HStack(spacing: 6) {
-                    Image(systemName: "plus")
-                        .font(.system(size: 14, weight: .bold))
-                    Text(L("calendar.addActivity"))
-                        .font(Theme.Fonts.body.weight(.bold))
-                }
-                .foregroundColor(.white)
-                .padding(.horizontal, 18)
-                .padding(.vertical, 10)
-                .background(CalendarTheme.farmGreen)
-                .clipShape(Capsule())
-            }
-            .buttonStyle(ScaleButtonStyle())
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        Text(L("calendar.dayActivities.empty"))
+            .font(Theme.Fonts.body.weight(.medium))
+            .foregroundColor(CalendarTheme.mutedText)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
     }
 
     /// The default date+time an activity added for the selected day should

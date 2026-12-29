@@ -14,6 +14,10 @@ struct MonthCalendarGridView: View {
     @Binding var selectedDate: Date
     let activities: [FarmActivity]
     let calendar: Calendar
+    /// Called instead of re-assigning `selectedDate` when the tapped day is
+    /// already the selection — lets the caller open "add activity" for that
+    /// day rather than no-op-ing on a tap that would otherwise do nothing.
+    var onReselectSameDay: (Date) -> Void = { _ in }
 
     @State private var displayedMonth: Date
     /// Measured width of the table card — cell size is derived from this so
@@ -27,10 +31,12 @@ struct MonthCalendarGridView: View {
 
     private let headerRowHeight: CGFloat = 36
 
-    init(selectedDate: Binding<Date>, activities: [FarmActivity], calendar: Calendar) {
+    init(selectedDate: Binding<Date>, activities: [FarmActivity], calendar: Calendar,
+         onReselectSameDay: @escaping (Date) -> Void = { _ in }) {
         _selectedDate = selectedDate
         self.activities = activities
         self.calendar = calendar
+        self.onReselectSameDay = onReselectSameDay
         _displayedMonth = State(initialValue: selectedDate.wrappedValue)
     }
 
@@ -92,8 +98,7 @@ struct MonthCalendarGridView: View {
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundColor(CalendarTheme.deepGreen)
                 Text(LocalizedDate.monthYearString(displayedMonth))
-                    .font(Theme.Fonts.heading)
-                    .fontWeight(.bold)
+                    .font(.system(size: 20, weight: .bold))
                     .foregroundColor(CalendarTheme.deepGreen)
             }
 
@@ -115,9 +120,9 @@ struct MonthCalendarGridView: View {
         HStack(spacing: 0) {
             ForEach(weekdaySymbols, id: \.self) { symbol in
                 Text(symbol)
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: 13, weight: .bold))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.5)
+                    .minimumScaleFactor(0.8)
                     .foregroundColor(CalendarTheme.farmGreenDark)
                     .frame(width: cellSize, height: headerRowHeight)
             }
@@ -158,7 +163,8 @@ struct MonthCalendarGridView: View {
 
         return VStack(spacing: 4) {
             Text("\(calendar.component(.day, from: day.date))")
-                .font(.system(size: isEmphasized ? 17 : 16, weight: isEmphasized ? .bold : .semibold))
+                .font(.system(size: 17, weight: isEmphasized ? .bold : .semibold))
+                .minimumScaleFactor(0.8)
                 .foregroundColor(dayNumberColor(isSelected: isSelected, isTodayRing: isTodayRing, isInCurrentMonth: day.isInCurrentMonth))
                 .frame(width: circleSize, height: circleSize)
                 .background(Circle().fill(isSelected ? CalendarTheme.farmGreen : Color.clear))
@@ -181,7 +187,11 @@ struct MonthCalendarGridView: View {
             if !day.isInCurrentMonth {
                 displayedMonth = day.date
             }
-            selectedDate = day.date
+            if isSelected {
+                onReselectSameDay(day.date)
+            } else {
+                selectedDate = day.date
+            }
         }
     }
 

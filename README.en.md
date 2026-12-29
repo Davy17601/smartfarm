@@ -380,32 +380,58 @@ a20e31d Improve DetailedReportView: thinner bar chart
 
 ## ✨ Features
 
-### 📊 Financial Management
-- ✅ **Transaction Tracking**: Record income and expenses with categories
-- ✅ **Multi-Currency**: Support for KHR (៛) and USD ($)
-- ✅ **Month Selector**: Pick a month to update the summary cards on Dashboard and Finance (the Finance list itself shows all dates)
-- ✅ **Search & Filter**: Find transactions by keyword, type, or category
-- ✅ **Quick Actions**: Fast access to add income/expense from Dashboard
+### 🌾 Onboarding
+- A full-screen welcome page with a farm background image, a 🌾 emoji and the title "Welcome to Your Farm", with the word "Farm" highlighted in green.
+- Under the title it shows the tagline "Track | Manage | Analyze profit" and the line "Helps you manage your farm finances with ease".
+- Tapping the "Get started" button closes the welcome page and opens the main app.
+- The welcome page appears every time the app is launched.
 
-### 📈 Reports & Analytics
-- ✅ **Profit Analysis**: Monthly/weekly profit trends with percentage changes
-- ✅ **Expense Breakdown**: Category-wise spending with pie charts
-- ✅ **Bar Charts**: Weekly income vs expense visualization
-- ✅ **Time Period Selection**: 7 days, 30 days, 3 months, 1 year views
-- ✅ **Detailed Analytics**: Donut charts, trend lines, summary cards
+### 🏠 Home (Dashboard)
+- A greeting banner "🌾 Hello! Your Farm" shows today's date, and a month bar with ‹ › arrows picks the month shown on Home; the same month is also used on the Finance tab.
+- Three summary cards (Total Income, Total Expense, Profit) show the selected month in the display currency, and each card has a percentage badge showing its share of that month's income.
+- "Quick actions" has four buttons: "Add income" and "Add expense" open the transaction form with that type already selected, while "Reports" and "Settings" jump to those tabs.
+- "Recent transactions" lists up to 5 transactions of the selected month; "View all" jumps to Finance, the ⋯ button opens that transaction in Finance, and "Undo last" deletes the most recent transaction after a confirmation.
+- "Transaction History" lists every transaction from all months; the pencil opens it in Finance, the trash icon deletes it after a confirmation, and "Clear old" deletes everything older than 30 days after a confirmation.
+- "Expenses by Category" is a pie chart with a legend showing each category's color, name, percentage of total expenses and amount; it is hidden when there are no expenses.
 
-### ⚙️ Settings & Preferences
-- ✅ **Bilingual Support**: Khmer (default) and English
-- ✅ **Currency Selection**: KHR or USD display preference
-- ✅ **Data Backup**: Export all transactions to JSON
-- ✅ **Data Restore**: Import transactions from backup file
-- ✅ **Help & FAQ**: 5 common questions, tap to open answer screen
+### 💰 Finance
+- The header shows the title, the subtitle "Manage your income and expenses" and a "+" button for a new transaction, and a search bar finds transactions by title or note.
+- A month bar and three summary cards (Total Income, Total Expense, Profit) show the selected month, with the same percentage badges as Home.
+- The All / Income / Expense tabs and the category chips filter the list; the list itself is not limited to the selected month and is grouped by day, newest first.
+- Each row shows the category icon, title, type, time and amount, with income in green with a "+" and expense in red with a "−".
+- The calendar button opens the "Choose month" picker with year arrows and a 12-month grid; after "OK", a full-screen month result shows that month's transactions grouped by day, with All / Income / Expense filters and the month's totals and transaction count.
+- The transaction form has an Income/Expense switch, a free-text category, an amount (must be greater than 0), a currency (KHR or USD), a date picked from a calendar, and an optional note; "Save" stays disabled until the form is valid.
+- Tapping a row opens a details screen with the amount, type, category, currency, date and note, and its "Edit" button opens the same form to change the transaction.
 
-### 🎨 User Experience
-- ✅ **Onboarding**: Welcome screen for new users
-- ✅ **Offline-First**: All data stored locally, no internet required
-- ✅ **Localized Dates**: Khmer numerals and date formatting
-- ✅ **Custom Components**: Reusable design system (FarmCard, SummaryCardView, etc.)
+### 📊 Reports
+- A month bar with ‹ › arrows picks the month, and three tabs switch between Overview, Income/Expense and Categories.
+- The Overview tab starts with a "Net profit" card with a percentage badge, followed by the "Profit analysis" chart: weekly bars for income (green) and expense (red) in the selected month with an orange profit line.
+- The "Expense ratio" donut chart lists up to 6 categories with their color, percentage and amount, and groups the remaining ones as "Other".
+- The Income/Expense tab shows an income card and an expense card, a weekly income and expense bar chart without the profit line, and the expense donut chart.
+- The Categories tab shows the expense donut chart with its category legend.
+- The "Detailed report" button opens a sheet with 7 days, 30 days, 3 months and 1 year periods, and shows the date range, income, expense and profit cards, a "Summary by category" donut, an income/expense/profit chart you can switch between, a "Daily report" list and "Profit analysis by category".
+
+### ⚙️ Settings
+- A farm profile card shows the farm name, village and province, and "Edit profile" lets you change them.
+- "Language" switches between Khmer and English and the whole app updates immediately.
+- "Display currency" switches between Riel (KHR) and Dollar (USD), and an exchange rate field (default 4100 riel per 1 USD) converts all amounts for display only; the stored transactions keep their original currency.
+- "Backup data" has a "Backup now" button that saves all transactions to a JSON file through the share sheet and a "Last backup" card, and "Restore data" reads a JSON file, asks for confirmation and adds only the transactions that are not already stored.
+- "Reports & Charts" is a shortcut that opens the Reports tab.
+- "Help & FAQ" lists 5 questions (add a transaction, view reports, change language, back up data, expense categories), each opening its own answer screen.
+- "About" shows the app name, the version and build number, and a short description of SmartFarm.
+
+### 🌐 Localization
+- Khmer is the default language and every screen text comes from Khmer and English string files.
+- Switching the language in Settings re-renders the current screens immediately and the choice is remembered.
+- In Khmer, dates use Khmer numerals and Khmer month names.
+- Amounts always use Latin digits with the ៛ or $ symbol, in both languages.
+
+### 🧱 Technical
+- Built with SwiftUI for iOS 14.0 and later (Xcode 13), with no third-party dependencies.
+- Uses MVVM with a Repository layer, so views never touch CoreData and only render domain models.
+- All data is stored locally with CoreData, so the app works fully offline with no account or server.
+- Charts (bars, profit line, pie and donut) are drawn with `GeometryReader`, `Path` and shapes, without Swift Charts.
+- The custom bottom tab bar (Home, Finance, Reports, Settings) and shared components such as `FarmCard` and `SummaryCardView` keep the screens consistent.
 
 ---
 

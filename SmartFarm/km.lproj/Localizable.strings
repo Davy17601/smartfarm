@@ -213,7 +213,6 @@
 "reports.noCategoryData" = "មិនមានទិន្នន័យប្រភេទ";
 "reports.dateRange" = "ចាប់ពី %@ - %@";
 "reports.monthlyTotal" = "សរុបប្រចាំខែ";
-"reports.compareLastMonth" = "ប្រៀបធៀបខែមុន";
 "reports.sumIncome" = "សរុបចំណូល";
 "reports.sumExpense" = "សរុបចំណាយ";
 "reports.period.7d" = "7 ថ្ងៃ";

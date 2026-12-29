@@ -85,27 +85,6 @@ final class ReportsViewModel: ObservableObject {
         return (income: income, expense: expense, profit: income - expense)
     }
 
-    func previousMonthData() -> (income: Double, expense: Double, profit: Double)? {
-        let calendar = Calendar.current
-        guard let prevMonth = calendar.date(byAdding: .month, value: -1, to: selectedMonth) else {
-            return nil
-        }
-
-        let inCurrency = transactions.filter { $0.currency == currency }
-        let monthTx = inCurrency.filter {
-            calendar.isDate($0.date, equalTo: prevMonth, toGranularity: .month)
-        }
-
-        // Return nil if no data in previous month
-        if monthTx.isEmpty {
-            return nil
-        }
-
-        let income = monthTx.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
-        let expense = monthTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
-        return (income: income, expense: expense, profit: income - expense)
-    }
-
     /// Computes category breakdown for expenses in the selected currency and month
     func categoryBreakdown() -> [CategoryBreakdown] {
         let calendar = Calendar.current

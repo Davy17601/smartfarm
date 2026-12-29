@@ -38,28 +38,6 @@ struct DetailedReportView: View {
         let expense = periodTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
         let profit = income - expense
 
-        // Calculate previous period for comparison
-        let previousStart: Date
-        let previousEnd = periodStart
-        switch selectedPeriod {
-        case .sevenDays:
-            previousStart = calendar.date(byAdding: .day, value: -7, to: periodStart) ?? periodStart
-        case .thirtyDays:
-            previousStart = calendar.date(byAdding: .day, value: -30, to: periodStart) ?? periodStart
-        case .threeMonths:
-            previousStart = calendar.date(byAdding: .month, value: -3, to: periodStart) ?? periodStart
-        case .oneYear:
-            previousStart = calendar.date(byAdding: .year, value: -1, to: periodStart) ?? periodStart
-        }
-
-        let previousTx = transactions.filter {
-            $0.date >= previousStart && $0.date < previousEnd
-        }
-
-        let prevIncome = previousTx.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
-        let prevExpense = previousTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
-        let prevProfit = prevIncome - prevExpense
-
         // Category breakdown for donut chart
         let expenses = periodTx.filter { $0.type == .expense }
         let total = expenses.reduce(0.0) { $0 + $1.amount }
@@ -105,25 +83,8 @@ struct DetailedReportView: View {
         // Daily breakdown
         let dailyBreakdown = computeDailyBreakdown(transactions: periodTx, start: periodStart, end: now)
 
-        // Category profit breakdown (for reusing ProfitAnalysisView component)
-        var categoryProfits: [String: Double] = [:]
-        let incomeByCategory = Dictionary(grouping: periodTx.filter { $0.type == .income }) { TransactionCategory.stableID(for: $0.category) }
-        let expenseByCategory = Dictionary(grouping: periodTx.filter { $0.type == .expense }) { TransactionCategory.stableID(for: $0.category) }
-
-        let allProfitCategories = Set(incomeByCategory.keys).union(Set(expenseByCategory.keys))
-        for category in allProfitCategories {
-            let categoryIncome = incomeByCategory[category]?.reduce(0) { $0 + $1.amount } ?? 0
-            let categoryExpense = expenseByCategory[category]?.reduce(0) { $0 + $1.amount } ?? 0
-            categoryProfits[category] = categoryIncome - categoryExpense
-        }
-
-        let categoryProfitBreakdown = categoryProfits.map { category, profit in
-            CategoryProfit(
-                category: TransactionCategory.localizedName(for: category),
-                amount: profit,
-                percentage: profit / max(abs(profit), 1) * 100
-            )
-        }.sorted { $0.amount > $1.amount }
+        // Category profit breakdown (shares of income / expense of the period)
+        let categoryProfitBreakdown = CategoryProfit.breakdown(of: periodTx)
 
         return PeriodData(
             periodStart: periodStart,
@@ -131,10 +92,6 @@ struct DetailedReportView: View {
             income: income,
             expense: expense,
             profit: profit,
-            previousIncome: prevIncome,
-            previousExpense: prevExpense,
-            previousProfit: prevProfit,
-            hasPreviousData: !previousTx.isEmpty,
             categoryBreakdown: topCategories,
             chartBuckets: chartBuckets,
             dailyBreakdown: dailyBreakdown,
@@ -264,35 +221,36 @@ struct DetailedReportView: View {
 
     private var summaryCards: some View {
         let data = periodData
+        let badges = SummaryPercentBadges(income: data.income, expense: data.expense)
 
         return HStack(spacing: Theme.Spacing.s) {
             summaryCard(
                 title: L("finance.income"),
                 amount: data.income,
                 backgroundColor: Color(red: 0.18, green: 0.62, blue: 0.27),
-                cardType: .income,
-                change: data.hasPreviousData ? calculatePercentageChange(current: data.income, previous: data.previousIncome, type: .income) : nil
+                badge: badges.income,
+                isExpense: false
             )
 
             summaryCard(
                 title: L("finance.expense"),
                 amount: data.expense,
                 backgroundColor: Color(red: 0.85, green: 0.23, blue: 0.23),
-                cardType: .expense,
-                change: data.hasPreviousData ? calculatePercentageChange(current: data.expense, previous: data.previousExpense, type: .expense) : nil
+                badge: badges.expense,
+                isExpense: true
             )
 
             summaryCard(
                 title: L("finance.profit"),
                 amount: data.profit,
                 backgroundColor: data.profit >= 0 ? Color(red: 0.19, green: 0.44, blue: 0.84) : Color(red: 0.85, green: 0.23, blue: 0.23),
-                cardType: .profit,
-                change: data.hasPreviousData ? calculatePercentageChange(current: data.profit, previous: data.previousProfit, type: .profit) : nil
+                badge: badges.profit,
+                isExpense: false
             )
         }
     }
 
-    private func summaryCard(title: String, amount: Double, backgroundColor: Color, cardType: CardType, change: PercentageChange?) -> some View {
+    private func summaryCard(title: String, amount: Double, backgroundColor: Color, badge: PercentBadge, isExpense: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.system(size: 11, weight: .medium))
@@ -304,42 +262,12 @@ struct DetailedReportView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
 
-            if let change = change {
-                HStack(spacing: 2) {
-                    Image(systemName: change.isIncrease ? "arrow.up" : "arrow.down")
-                        .font(.system(size: 8, weight: .bold))
-                    Text("\(Int(abs(change.percentage)))%")
-                        .font(.system(size: 9, weight: .semibold))
-                }
-                .foregroundColor(.white)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 3)
-                .background(Color.white.opacity(0.3))
-                .cornerRadius(6)
-            }
+            PercentBadgeView(badge: badge, isExpense: isExpense, onDark: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.s)
         .background(backgroundColor)
         .cornerRadius(12)
-    }
-
-    private func calculatePercentageChange(current: Double, previous: Double, type: CardType) -> PercentageChange? {
-        guard previous != 0 else { return nil }
-        let percentage = ((current - previous) / abs(previous)) * 100
-
-        // Determine if increase is "good" based on card type
-        let isIncrease: Bool
-        switch type {
-        case .income, .profit:
-            // For income and profit: up is good (green), down is bad (red)
-            isIncrease = percentage >= 0
-        case .expense:
-            // For expense: up is bad (red), down is good (green)
-            isIncrease = percentage < 0
-        }
-
-        return PercentageChange(percentage: percentage, isIncrease: isIncrease)
     }
 
     // MARK: - Donut Chart Section
@@ -718,7 +646,7 @@ struct DetailedReportView: View {
                     Text(CurrencyFormatter.string(category.amount, currency: settings.displayCurrency))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(Theme.primaryText)
-                    Text("(\(String(format: "%.0f%%", abs(category.percentage))))")
+                    Text("(\(Int(category.percentage))%)")
                         .font(.system(size: 11))
                         .foregroundColor(Theme.secondaryText)
                 }
@@ -734,7 +662,7 @@ struct DetailedReportView: View {
 
                     Rectangle()
                         .fill(color)
-                        .frame(width: max(0, min(geometry.size.width, geometry.size.width * CGFloat(abs(category.percentage) / 100))), height: 6)
+                        .frame(width: max(0, min(geometry.size.width, geometry.size.width * CGFloat(category.percentage / 100))), height: 6)
                         .cornerRadius(3)
                 }
             }
@@ -912,22 +840,12 @@ enum ChartType {
     }
 }
 
-enum CardType {
-    case income
-    case expense
-    case profit
-}
-
 struct PeriodData {
     let periodStart: Date
     let periodEnd: Date
     let income: Double
     let expense: Double
     let profit: Double
-    let previousIncome: Double
-    let previousExpense: Double
-    let previousProfit: Double
-    let hasPreviousData: Bool
     let categoryBreakdown: [CategoryBreakdown]
     let chartBuckets: [ChartBucket]
     let dailyBreakdown: [DailyBreakdown]
@@ -955,11 +873,6 @@ struct DailyBreakdown: Identifiable {
     var hasTransactions: Bool {
         !transactions.isEmpty
     }
-}
-
-struct PercentageChange {
-    let percentage: Double
-    let isIncrease: Bool
 }
 
 // MARK: - Bar Chart Component

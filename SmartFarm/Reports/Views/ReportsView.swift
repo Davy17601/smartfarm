@@ -183,20 +183,7 @@ struct ReportsView: View {
 
     private var summaryCard: some View {
         let currentData = viewModel.selectedMonthData()
-        let previousData = viewModel.previousMonthData()
-
-        let showBadge = previousData != nil
-        let percentageChange: Int
-        let isIncrease: Bool
-
-        if let prev = previousData, prev.profit != 0 {
-            let change = ((currentData.profit - prev.profit) / abs(prev.profit)) * 100
-            percentageChange = Int(abs(change))
-            isIncrease = change >= 0
-        } else {
-            percentageChange = 0
-            isIncrease = true
-        }
+        let badge = PercentBadge(amount: currentData.profit, income: currentData.income)
 
         return HStack {
             Image(systemName: "leaf.fill")
@@ -214,19 +201,7 @@ struct ReportsView: View {
 
             Spacer()
 
-            if showBadge {
-                HStack(spacing: 4) {
-                    Image(systemName: isIncrease ? "arrow.up" : "arrow.down")
-                        .font(.system(size: 10))
-                    Text("\(percentageChange)%")
-                        .font(.system(size: 14, weight: .semibold))
-                }
-                .foregroundColor(.white)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(isIncrease ? Color.green : Color.red)
-                .cornerRadius(12)
-            }
+            PercentBadgeView(badge: badge, isExpense: false)
         }
         .padding(Theme.Spacing.m)
         .background(Color.green.opacity(0.1))

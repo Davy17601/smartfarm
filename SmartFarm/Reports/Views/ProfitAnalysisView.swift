@@ -21,42 +21,12 @@ struct ProfitAnalysisView: View {
         let expense = monthTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
         let profit = income - expense
 
-        // Previous month for comparison
-        let previousMonth = calendar.date(byAdding: .month, value: -1, to: selectedMonth) ?? selectedMonth
-        let prevMonthTx = transactions.filter {
-            calendar.isDate($0.date, equalTo: previousMonth, toGranularity: .month)
-        }
-        let prevIncome = prevMonthTx.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
-        let prevExpense = prevMonthTx.filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
-        let prevProfit = prevIncome - prevExpense
-
-        // Category breakdown by profit contribution
-        var categoryProfits: [String: Double] = [:]
-        let incomeByCategory = Dictionary(grouping: monthTx.filter { $0.type == .income }) { TransactionCategory.stableID(for: $0.category) }
-        let expenseByCategory = Dictionary(grouping: monthTx.filter { $0.type == .expense }) { TransactionCategory.stableID(for: $0.category) }
-
-        // Calculate profit per category
-        let allCategories = Set(incomeByCategory.keys).union(Set(expenseByCategory.keys))
-        for category in allCategories {
-            let categoryIncome = incomeByCategory[category]?.reduce(0) { $0 + $1.amount } ?? 0
-            let categoryExpense = expenseByCategory[category]?.reduce(0) { $0 + $1.amount } ?? 0
-            categoryProfits[category] = categoryIncome - categoryExpense
-        }
-
-        let categoryBreakdown = categoryProfits.map { category, profit in
-            CategoryProfit(
-                category: TransactionCategory.localizedName(for: category),
-                amount: profit,
-                percentage: profit / max(abs(profit), 1) * 100 // Percentage of total profit
-            )
-        }.sorted { $0.amount > $1.amount }
+        let categoryBreakdown = CategoryProfit.breakdown(of: monthTx)
 
         return MonthData(
             income: income,
             expense: expense,
             profit: profit,
-            previousProfit: prevProfit,
-            hasPreviousData: !prevMonthTx.isEmpty,
             categoryBreakdown: categoryBreakdown
         )
     }
@@ -153,10 +123,7 @@ struct ProfitAnalysisView: View {
 
     private var profitSummaryCard: some View {
         let data = monthData
-        let changePercentage = data.hasPreviousData && data.previousProfit != 0
-            ? ((data.profit - data.previousProfit) / abs(data.previousProfit)) * 100
-            : 0
-        let isIncrease = changePercentage >= 0
+        let badge = PercentBadge(amount: data.profit, income: data.income)
 
         return HStack(spacing: Theme.Spacing.m) {
             // Icon badge
@@ -179,26 +146,8 @@ struct ProfitAnalysisView: View {
 
             Spacer()
 
-            // Percentage badge (if previous month has data)
-            if data.hasPreviousData {
-                VStack(spacing: 4) {
-                    HStack(spacing: 4) {
-                        Image(systemName: isIncrease ? "arrow.up" : "arrow.down")
-                            .font(.system(size: 12, weight: .bold))
-                        Text(String(format: "%.0f%%", abs(changePercentage)))
-                            .font(.system(size: 14, weight: .bold))
-                    }
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(isIncrease ? Color.white.opacity(0.25) : Color.red.opacity(0.4))
-                    .cornerRadius(12)
-
-                    Text(L("reports.compareLastMonth"))
-                        .font(.system(size: 10))
-                        .foregroundColor(.white.opacity(0.8))
-                }
-            }
+            // Share of the selected month's income (same rule as Dashboard/Finance)
+            PercentBadgeView(badge: badge, isExpense: false, onDark: true)
         }
         .padding(Theme.Spacing.m)
         .background(
@@ -326,7 +275,7 @@ struct ProfitAnalysisView: View {
                     Text(CurrencyFormatter.string(category.amount, currency: settings.displayCurrency))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(Theme.primaryText)
-                    Text("(\(String(format: "%.0f%%", abs(category.percentage))))")
+                    Text("(\(Int(category.percentage))%)")
                         .font(.system(size: 11))
                         .foregroundColor(Theme.secondaryText)
                 }
@@ -342,7 +291,7 @@ struct ProfitAnalysisView: View {
 
                     Rectangle()
                         .fill(color)
-                        .frame(width: max(0, min(geometry.size.width, geometry.size.width * CGFloat(abs(category.percentage) / 100))), height: 6)
+                        .frame(width: max(0, min(geometry.size.width, geometry.size.width * CGFloat(category.percentage / 100))), height: 6)
                         .cornerRadius(3)
                 }
             }
@@ -405,15 +354,39 @@ struct MonthData {
     let income: Double
     let expense: Double
     let profit: Double
-    let previousProfit: Double
-    let hasPreviousData: Bool
     let categoryBreakdown: [CategoryProfit]
 }
 
 struct CategoryProfit {
     let category: String
     let amount: Double
+    /// Whole-number share (0...100) of the category's own type total for the period:
+    /// a category with a positive net amount is a share of total income, a negative one
+    /// a share of total expense. 0 when that total is 0.
     let percentage: Double
+
+    /// Net amount (income - expense) per category, largest first, with each category's share.
+    static func breakdown(of transactions: [Transaction]) -> [CategoryProfit] {
+        let incomeTx = transactions.filter { $0.type == .income }
+        let expenseTx = transactions.filter { $0.type == .expense }
+        let totalIncome = incomeTx.reduce(0) { $0 + $1.amount }
+        let totalExpense = expenseTx.reduce(0) { $0 + $1.amount }
+
+        let incomeByCategory = Dictionary(grouping: incomeTx) { TransactionCategory.stableID(for: $0.category) }
+        let expenseByCategory = Dictionary(grouping: expenseTx) { TransactionCategory.stableID(for: $0.category) }
+
+        return Set(incomeByCategory.keys).union(Set(expenseByCategory.keys)).map { category in
+            let categoryIncome = incomeByCategory[category]?.reduce(0) { $0 + $1.amount } ?? 0
+            let categoryExpense = expenseByCategory[category]?.reduce(0) { $0 + $1.amount } ?? 0
+            let net = categoryIncome - categoryExpense
+            let share = PercentBadge(amount: abs(net), income: net >= 0 ? totalIncome : totalExpense)
+            return CategoryProfit(
+                category: TransactionCategory.localizedName(for: category),
+                amount: net,
+                percentage: Double(share.value)
+            )
+        }.sorted { $0.amount > $1.amount }
+    }
 }
 
 // MARK: - Preview

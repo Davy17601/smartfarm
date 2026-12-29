@@ -213,7 +213,6 @@
 "reports.noCategoryData" = "No category data";
 "reports.dateRange" = "From %@ - %@";
 "reports.monthlyTotal" = "Monthly total";
-"reports.compareLastMonth" = "Compared to last month";
 "reports.sumIncome" = "Total income";
 "reports.sumExpense" = "Total expense";
 "reports.period.7d" = "7 days";

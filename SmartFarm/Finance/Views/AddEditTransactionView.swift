@@ -60,13 +60,13 @@ struct AddEditTransactionView: View {
             _amountText = State(initialValue: "")
             _type = State(initialValue: initialType)
             _category = State(initialValue: "")
-            _currency = State(initialValue: .khr)
+            _currency = State(initialValue: AppSettings.shared.displayCurrency)
             _date = State(initialValue: Date())
             _note = State(initialValue: "")
         case .edit(let t):
             _editingID = State(initialValue: t.id)
             _title = State(initialValue: t.title)
-            _amountText = State(initialValue: String(t.amount))
+            _amountText = State(initialValue: NumberInput.editString(t.amount))
             _type = State(initialValue: t.type)
             _category = State(initialValue: t.category.isEmpty ? "" : TransactionCategory.localizedName(for: t.category))
             _currency = State(initialValue: t.currency)
@@ -75,7 +75,12 @@ struct AddEditTransactionView: View {
         }
     }
 
-    private var amount: Double { Double(amountText) ?? 0 }
+    /// Typed amount; KHR is stored as a whole number, USD keeps up to 2 decimals.
+    private var amount: Double {
+        let value = NumberInput.parse(amountText, maxFractionDigits: 2) ?? 0
+        return currency == .khr ? value.rounded() : value
+    }
+    private var maxFractionDigits: Int { currency == .usd ? 2 : 0 }
     private var isValid: Bool {
         amount > 0
     }
@@ -238,6 +243,31 @@ struct AddEditTransactionView: View {
         }
     }
 
+    // MARK: - Currency Menu
+
+    private var currencyMenu: some View {
+        Menu {
+            ForEach(Currency.allCases, id: \.self) { option in
+                Button(action: { currency = option }) {
+                    if option == currency {
+                        Label(option == .khr ? L("currency.menu.khr") : L("currency.menu.usd"),
+                              systemImage: "checkmark")
+                    } else {
+                        Text(option == .khr ? L("currency.menu.khr") : L("currency.menu.usd"))
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(currency.symbol)
+                    .font(.system(size: 16))
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 14))
+            }
+            .foregroundColor(Theme.secondaryText)
+        }
+    }
+
     // MARK: - Field Section
 
     private func fieldSection(label: String, icon: String?, iconColor: Color?, value: String, showChevron: Bool, isEditable: Bool = false, action: @escaping () -> Void) -> some View {
@@ -253,12 +283,12 @@ struct AddEditTransactionView: View {
                         .font(.system(size: 16))
                         .foregroundColor(Theme.primaryText)
                         .keyboardType(.decimalPad)
+                        .onChange(of: amountText) { newValue in
+                            let cleaned = NumberInput.sanitize(newValue, maxFractionDigits: maxFractionDigits)
+                            if cleaned != newValue { amountText = cleaned }
+                        }
 
-                    if showChevron {
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 14))
-                            .foregroundColor(Theme.secondaryText)
-                    }
+                    currencyMenu
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 14)

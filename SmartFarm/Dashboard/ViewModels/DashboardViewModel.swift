@@ -49,20 +49,23 @@ final class DashboardViewModel: ObservableObject {
 
     // MARK: - Selected month
 
-    private func monthTransactions(for month: Date, in currency: Currency) -> [Transaction] {
+    /// Transactions in `month`, in every stored currency (converted when summed).
+    private func monthTransactions(for month: Date) -> [Transaction] {
         let calendar = Calendar.current
         return transactions.filter {
             calendar.isDate($0.date, equalTo: month, toGranularity: .month)
-                && $0.currency == currency
         }
     }
 
+    /// Totals are in `currency` (display currency): each transaction is converted first, then summed.
     func monthIncome(for month: Date, in currency: Currency) -> Double {
-        monthTransactions(for: month, in: currency).filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
+        CurrencyConverter(displayCurrency: currency)
+            .total(of: monthTransactions(for: month).filter { $0.type == .income })
     }
 
     func monthExpense(for month: Date, in currency: Currency) -> Double {
-        monthTransactions(for: month, in: currency).filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
+        CurrencyConverter(displayCurrency: currency)
+            .total(of: monthTransactions(for: month).filter { $0.type == .expense })
     }
 
     func monthProfit(for month: Date, in currency: Currency) -> Double {
@@ -155,17 +158,18 @@ final class DashboardViewModel: ObservableObject {
 
     // MARK: - Category breakdown for pie chart
 
-    /// Computes category breakdown for expenses in the selected currency
+    /// Computes category breakdown for expenses, converted to the display currency
     func categoryBreakdown(in currency: Currency) -> [DashboardCategoryBreakdown] {
-        let expenses = transactions.filter { $0.type == .expense && $0.currency == currency }
-        let total = expenses.reduce(0.0) { $0 + $1.amount }
+        let converter = CurrencyConverter(displayCurrency: currency)
+        let expenses = transactions.filter { $0.type == .expense }
+        let total = converter.total(of: expenses)
 
         guard total > 0 else { return [] }
 
         // Group by category and sum
         var categoryTotals: [String: Double] = [:]
         for tx in expenses {
-            categoryTotals[TransactionCategory.stableID(for: tx.category), default: 0] += tx.amount
+            categoryTotals[TransactionCategory.stableID(for: tx.category), default: 0] += converter.amount(of: tx)
         }
 
         // Convert to breakdown with percentages, using localized category names

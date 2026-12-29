@@ -79,70 +79,43 @@ final class FinanceViewModel: ObservableObject {
             .sorted { $0.date > $1.date }
     }
 
-    // MARK: - Current Month Calculations (synced with Dashboard)
+    // MARK: - Month / all-time totals (converted to the display currency, then summed)
 
-    /// Returns income for the current month in the specified currency
-    func monthIncome(in currency: Currency) -> Double {
-        monthTransactions(in: currency).filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
+    private func total(_ type: TransactionType, in currency: Currency, month: Date? = nil) -> Double {
+        let calendar = Calendar.current
+        let matching = transactions.filter { t in
+            t.type == type
+                && (month.map { calendar.isDate(t.date, equalTo: $0, toGranularity: .month) } ?? true)
+        }
+        return CurrencyConverter(displayCurrency: currency).total(of: matching)
     }
 
-    /// Returns expense for the current month in the specified currency
-    func monthExpense(in currency: Currency) -> Double {
-        monthTransactions(in: currency).filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
-    }
+    /// Income for the current month in the display currency
+    func monthIncome(in currency: Currency) -> Double { total(.income, in: currency, month: Date()) }
 
-    /// Returns profit (income - expense) for the current month in the specified currency
+    /// Expense for the current month in the display currency
+    func monthExpense(in currency: Currency) -> Double { total(.expense, in: currency, month: Date()) }
+
+    /// Profit (income - expense) for the current month in the display currency
     func monthProfit(in currency: Currency) -> Double {
         monthIncome(in: currency) - monthExpense(in: currency)
     }
 
-    /// Filters transactions to only those in the current month with the specified currency
-    private func monthTransactions(in currency: Currency) -> [Transaction] {
-        let calendar = Calendar.current
-        return transactions.filter {
-            calendar.isDate($0.date, equalTo: Date(), toGranularity: .month)
-                && $0.currency == currency
-        }
-    }
+    /// Income for a specific month in the display currency
+    func monthIncome(for date: Date, in currency: Currency) -> Double { total(.income, in: currency, month: date) }
 
-    // MARK: - Specific Month Calculations (for Finance tab month selector)
+    /// Expense for a specific month in the display currency
+    func monthExpense(for date: Date, in currency: Currency) -> Double { total(.expense, in: currency, month: date) }
 
-    /// Returns income for a specific month in the specified currency
-    func monthIncome(for date: Date, in currency: Currency) -> Double {
-        monthTransactions(for: date, in: currency).filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
-    }
-
-    /// Returns expense for a specific month in the specified currency
-    func monthExpense(for date: Date, in currency: Currency) -> Double {
-        monthTransactions(for: date, in: currency).filter { $0.type == .expense }.reduce(0) { $0 + $1.amount }
-    }
-
-    /// Returns profit (income - expense) for a specific month in the specified currency
+    /// Profit (income - expense) for a specific month in the display currency
     func monthProfit(for date: Date, in currency: Currency) -> Double {
         monthIncome(for: date, in: currency) - monthExpense(for: date, in: currency)
     }
 
-    /// Filters transactions to only those in the specified month with the specified currency
-    private func monthTransactions(for date: Date, in currency: Currency) -> [Transaction] {
-        let calendar = Calendar.current
-        return transactions.filter {
-            calendar.isDate($0.date, equalTo: date, toGranularity: .month)
-                && $0.currency == currency
-        }
-    }
-
-    // MARK: - All-Time Calculations (kept for reference/future use)
-
-    func totalIncome(in currency: Currency) -> Double { sum(.income, currency) }
-    func totalExpense(in currency: Currency) -> Double { sum(.expense, currency) }
+    func totalIncome(in currency: Currency) -> Double { total(.income, in: currency) }
+    func totalExpense(in currency: Currency) -> Double { total(.expense, in: currency) }
     func profit(in currency: Currency) -> Double {
         totalIncome(in: currency) - totalExpense(in: currency)
-    }
-
-    private func sum(_ type: TransactionType, _ currency: Currency) -> Double {
-        transactions
-            .filter { $0.type == type && $0.currency == currency }
-            .reduce(0) { $0 + $1.amount }
     }
 
     func transaction(for id: UUID) -> Transaction? {

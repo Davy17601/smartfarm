@@ -83,13 +83,13 @@
 "dashboard.today" = "ថ្ងៃនេះ";
 "dashboard.tomorrow" = "ស្អែក";
 "dashboard.noReminders" = "គ្មានការរំលឹកខាងមុខ";
-"dashboard.next7" = "ខាងមុខ ៧ ថ្ងៃ";
+"dashboard.next7" = "ខាងមុខ 7 ថ្ងៃ";
 "dashboard.noSchedule" = "គ្មានកាលវិភាគ";
 "dashboard.undoLast" = "លុបចុងក្រោយ";
 "dashboard.transactionHistory" = "ប្រវត្តិប្រតិបត្តិការ";
 "dashboard.clearOld" = "សម្អាតប្រវត្តិចាស់";
 "dashboard.clearOldTitle" = "សម្អាតប្រតិបត្តិការចាស់?";
-"dashboard.clearOldMessage" = "តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការចាស់ជាង ៣០ ថ្ងៃ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។";
+"dashboard.clearOldMessage" = "តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការចាស់ជាង 30 ថ្ងៃ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។";
 "dashboard.clearOldConfirm" = "សម្អាត";
 "dashboard.undoLastTitle" = "លុបប្រតិបត្តិការចុងក្រោយ?";
 "dashboard.undoLastMessage" = "តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការចុងក្រោយបំផុត?";
@@ -102,7 +102,7 @@
 
 /* Reports */
 "reports.title" = "របាយការណ៍";
-"reports.last6" = "ចំណេញ/ខាត ៦ ខែចុងក្រោយ";
+"reports.last6" = "ចំណេញ/ខាត 6 ខែចុងក្រោយ";
 "reports.expenseByCategory" = "ចំណាយតាមប្រភេទ";
 "reports.exportCSV" = "នាំចេញ CSV";
 "reports.exportPDF" = "នាំចេញ PDF";
@@ -204,7 +204,7 @@
 "reports.detailedReport" = "របាយការណ៍លម្អិត";
 "reports.expenseRatio" = "សមាមាត្រចំណាយ";
 "reports.recommendation" = "អនុសាសន៍";
-"reports.recommendationText" = "ចំណាយរបស់អ្នកកើនឡើង ១២% ក្នុងខែនេះ។ ពិចារណាកាត់បន្ថយការចំណាយលើធាតុផ្សំដែលមិនចាំបាច់ដើម្បីបង្កើនប្រាក់ចំណេញ។";
+"reports.recommendationText" = "ចំណាយរបស់អ្នកកើនឡើង 12% ក្នុងខែនេះ។ ពិចារណាកាត់បន្ថយការចំណាយលើធាតុផ្សំដែលមិនចាំបាច់ដើម្បីបង្កើនប្រាក់ចំណេញ។";
 "reports.dailyReport" = "របាយការណ៍ប្រចាំថ្ងៃ";
 "reports.noDataPeriod" = "មិនមានទិន្នន័យសម្រាប់រយៈពេលនេះ";
 "reports.categorySummary" = "សង្ខេបតាមប្រភេទ";
@@ -216,10 +216,10 @@
 "reports.compareLastMonth" = "ប្រៀបធៀបខែមុន";
 "reports.sumIncome" = "សរុបចំណូល";
 "reports.sumExpense" = "សរុបចំណាយ";
-"reports.period.7d" = "៧ ថ្ងៃ";
-"reports.period.30d" = "៣០ ថ្ងៃ";
-"reports.period.3m" = "៣ ខែ";
-"reports.period.1y" = "១ ឆ្នាំ";
+"reports.period.7d" = "7 ថ្ងៃ";
+"reports.period.30d" = "30 ថ្ងៃ";
+"reports.period.3m" = "3 ខែ";
+"reports.period.1y" = "1 ឆ្នាំ";
 "onboarding.titlePrefix" = "ស្វាគមន៍ ";
 "onboarding.titleSuffix" = " របស់អ្នក";
 "onboarding.tagline" = "តាមដាន | គ្រប់គ្រង | វិភាគប្រាក់ចំណេញ";
@@ -228,3 +228,8 @@
 "settings.notificationsOn" = "ទទួល";
 "settings.notificationsOff" = "បិទ";
 "settings.footer" = "SmartFarm · កសិដ្ឋានតូច អនាគតធំ";
+"settings.exchangeRate" = "អត្រាប្តូរប្រាក់ (រៀល ក្នុង 1 ដុល្លារ)";
+"settings.exchangeRateHint" = "ប្រើសម្រាប់បម្លែងចំនួនទឹកប្រាក់ពេលប្តូររូបិយប័ណ្ណបង្ហាញ";
+"settings.exchangeRateInvalid" = "សូមបញ្ចូលលេខធំជាង 0";
+"currency.menu.khr" = "រៀល (៛)";
+"currency.menu.usd" = "ដុល្លារ ($)";

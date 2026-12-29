@@ -39,6 +39,8 @@ enum ReportExporter {
     static func pdfFile(transactions: [Transaction],
                         monthlyTotals: [MonthlyTotal],
                         currency: Currency) -> URL? {
+        // Display-only conversion; stored transactions are untouched.
+        let displayTx = CurrencyConverter(displayCurrency: currency).converted(transactions)
         let pageWidth: CGFloat = 612   // US Letter @ 72dpi
         let pageHeight: CGFloat = 792
         let margin: CGFloat = 40
@@ -54,9 +56,9 @@ enum ReportExporter {
                      font: .boldSystemFont(ofSize: 20))
             y += 8
 
-            let income = transactions.filter { $0.type == .income && $0.currency == currency }
+            let income = displayTx.filter { $0.type == .income && $0.currency == currency }
                 .reduce(0) { $0 + $1.amount }
-            let expense = transactions.filter { $0.type == .expense && $0.currency == currency }
+            let expense = displayTx.filter { $0.type == .expense && $0.currency == currency }
                 .reduce(0) { $0 + $1.amount }
             y = draw("\(L("reports.totalIncome")): \(CurrencyFormatter.string(income, currency: currency))",
                      at: y, margin: margin, font: .systemFont(ofSize: 13))
@@ -69,7 +71,7 @@ enum ReportExporter {
             y = draw(L("reports.transactions"), at: y, margin: margin, font: .boldSystemFont(ofSize: 15))
             y += 4
 
-            for t in transactions {
+            for t in displayTx {
                 if y > pageHeight - margin {
                     context.beginPage()
                     y = margin

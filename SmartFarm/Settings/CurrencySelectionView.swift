@@ -3,6 +3,8 @@ import SwiftUI
 struct CurrencySelectionView: View {
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject private var settings: AppSettings
+    @State private var rateText: String = ""
+    @State private var rateError = false
 
     private let primaryText = Color(red: 0.07, green: 0.09, blue: 0.15) // #111827
     private let secondaryText = Color(red: 0.22, green: 0.26, blue: 0.32) // #374151
@@ -34,10 +36,13 @@ struct CurrencySelectionView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 24)
 
+                exchangeRateCard
+
                 Spacer()
             }
         }
         .navigationBarHidden(true)
+        .onAppear { rateText = Self.rateString(settings.exchangeRate) }
     }
 
     private var customHeader: some View {
@@ -63,6 +68,62 @@ struct CurrencySelectionView: View {
         .padding(.horizontal, 16)
         .padding(.top, 60)
         .padding(.bottom, 16)
+    }
+
+    private var exchangeRateCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(L("settings.exchangeRate"))
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundColor(primaryText)
+
+            HStack(spacing: 12) {
+                TextField("4100", text: $rateText)
+                    .keyboardType(.decimalPad)
+                    .onChange(of: rateText) { newValue in
+                        let cleaned = NumberInput.sanitize(newValue, maxFractionDigits: 2)
+                        if cleaned != newValue { rateText = cleaned }
+                    }
+                    .font(.system(size: 16))
+                    .padding(10)
+                    .background(pageBackground)
+                    .cornerRadius(10)
+
+                Button(action: saveRate) {
+                    Text(L("common.save"))
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                        .background(darkGreen)
+                        .cornerRadius(10)
+                }
+                .buttonStyle(OpacityButtonStyle())
+            }
+
+            Text(rateError ? L("settings.exchangeRateInvalid") : L("settings.exchangeRateHint"))
+                .font(.system(size: 13))
+                .foregroundColor(rateError ? Color.red : secondaryText)
+        }
+        .padding(16)
+        .background(Color.white)
+        .cornerRadius(18)
+        .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 2)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+    }
+
+    private func saveRate() {
+        if let value = NumberInput.parse(rateText, maxFractionDigits: 2), settings.updateExchangeRate(value) {
+            rateError = false
+            rateText = Self.rateString(settings.exchangeRate)
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        } else {
+            rateError = true
+        }
+    }
+
+    private static func rateString(_ rate: Double) -> String {
+        rate == rate.rounded() ? String(Int(rate)) : String(rate)
     }
 
     private func currencyOption(currency: Currency) -> some View {

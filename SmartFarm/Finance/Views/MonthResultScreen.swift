@@ -26,6 +26,7 @@ struct MonthResultScreen: View {
     let selectedMonth: Date
     let transactions: [Transaction]
     let currency: Currency
+    @ObservedObject private var settings = AppSettings.shared
 
     @State private var filter: MonthResultFilter = .all
 
@@ -68,13 +69,13 @@ struct MonthResultScreen: View {
     }
 
     private var totalIncome: Double {
-        monthTransactions.filter { $0.type == .income && $0.currency == currency }
-            .reduce(0) { $0 + $1.amount }
+        CurrencyConverter(displayCurrency: currency, rate: settings.exchangeRate)
+            .total(of: monthTransactions.filter { $0.type == .income })
     }
 
     private var totalExpense: Double {
-        monthTransactions.filter { $0.type == .expense && $0.currency == currency }
-            .reduce(0) { $0 + $1.amount }
+        CurrencyConverter(displayCurrency: currency, rate: settings.exchangeRate)
+            .total(of: monthTransactions.filter { $0.type == .expense })
     }
 
     private var profit: Double {
@@ -178,7 +179,7 @@ struct MonthResultScreen: View {
                     Text(CurrencyFormatter.string(totalIncome, currency: currency))
                         .font(.system(size: 28, weight: .bold).monospacedDigit())
                         .foregroundColor(incomeGreen)
-                    Text(LocalizedDate.localizedDigits(String(format: L("finance.transactionCount"), filteredTransactions.count)))
+                    Text(String(format: L("finance.transactionCount"), filteredTransactions.count))
                         .font(.system(size: 14))
                         .foregroundColor(grayText)
                 }
@@ -193,7 +194,7 @@ struct MonthResultScreen: View {
                     Text(CurrencyFormatter.string(totalExpense, currency: currency))
                         .font(.system(size: 28, weight: .bold).monospacedDigit())
                         .foregroundColor(expenseRed)
-                    Text(LocalizedDate.localizedDigits(String(format: L("finance.transactionCount"), filteredTransactions.count)))
+                    Text(String(format: L("finance.transactionCount"), filteredTransactions.count))
                         .font(.system(size: 14))
                         .foregroundColor(grayText)
                 }

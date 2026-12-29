@@ -13,7 +13,7 @@ struct DetailedReportView: View {
     private var periodData: PeriodData {
         let calendar = Calendar.current
         let now = Date()
-        let transactions = repository.fetchAll()
+        let transactions = settings.converter.converted(repository.fetchAll())
 
         // Calculate date range for selected period
         let periodStart: Date
@@ -30,7 +30,6 @@ struct DetailedReportView: View {
 
         // Filter transactions for current period
         let periodTx = transactions.filter {
-            $0.currency == settings.displayCurrency &&
             $0.date >= periodStart && $0.date <= now
         }
 
@@ -54,7 +53,6 @@ struct DetailedReportView: View {
         }
 
         let previousTx = transactions.filter {
-            $0.currency == settings.displayCurrency &&
             $0.date >= previousStart && $0.date < previousEnd
         }
 
@@ -402,7 +400,7 @@ struct DetailedReportView: View {
                                             .font(.system(size: 12, weight: .medium))
                                             .foregroundColor(Theme.primaryText)
                                             .lineLimit(1)
-                                        Text(LocalizedDate.localizedDigits("\(Int(slice.percentage))%"))
+                                        Text("\(Int(slice.percentage))%")
                                             .font(.system(size: 10))
                                             .foregroundColor(Theme.secondaryText)
                                     }
@@ -720,7 +718,7 @@ struct DetailedReportView: View {
                     Text(CurrencyFormatter.string(category.amount, currency: settings.displayCurrency))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(Theme.primaryText)
-                    Text(LocalizedDate.localizedDigits("(\(String(format: "%.0f%%", abs(category.percentage))))"))
+                    Text("(\(String(format: "%.0f%%", abs(category.percentage))))")
                         .font(.system(size: 11))
                         .foregroundColor(Theme.secondaryText)
                 }

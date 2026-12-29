@@ -53,6 +53,7 @@ struct ReportsView: View {
         }
         .onAppear { viewModel.reload(currency: settings.displayCurrency) }
         .onChange(of: settings.displayCurrency) { viewModel.reload(currency: $0) }
+        .onChange(of: settings.exchangeRate) { _ in viewModel.reload(currency: settings.displayCurrency) }
         .onChange(of: viewModel.selectedMonth) { _ in
             // Reload data when month changes
             viewModel.reloadForSelectedMonth()
@@ -217,7 +218,7 @@ struct ReportsView: View {
                 HStack(spacing: 4) {
                     Image(systemName: isIncrease ? "arrow.up" : "arrow.down")
                         .font(.system(size: 10))
-                    Text(LocalizedDate.localizedDigits("\(percentageChange)%"))
+                    Text("\(percentageChange)%")
                         .font(.system(size: 14, weight: .semibold))
                 }
                 .foregroundColor(.white)
@@ -355,7 +356,7 @@ struct ReportsView: View {
 
                                     // Percentage and amount aligned right
                                     VStack(alignment: .trailing, spacing: 2) {
-                                        Text(LocalizedDate.localizedDigits("\(Int(slice.percentage))%"))
+                                        Text("\(Int(slice.percentage))%")
                                             .font(.system(size: 14, weight: .semibold))
                                             .foregroundColor(Theme.primaryText)
                                         Text(CurrencyFormatter.string(slice.amount, currency: viewModel.currency))

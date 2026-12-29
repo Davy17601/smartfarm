@@ -12,9 +12,8 @@ struct ProfitAnalysisView: View {
     // Computed data for selected month
     private var monthData: MonthData {
         let calendar = Calendar.current
-        let transactions = repository.fetchAll()
+        let transactions = settings.converter.converted(repository.fetchAll())
         let monthTx = transactions.filter {
-            $0.currency == settings.displayCurrency &&
             calendar.isDate($0.date, equalTo: selectedMonth, toGranularity: .month)
         }
 
@@ -25,7 +24,6 @@ struct ProfitAnalysisView: View {
         // Previous month for comparison
         let previousMonth = calendar.date(byAdding: .month, value: -1, to: selectedMonth) ?? selectedMonth
         let prevMonthTx = transactions.filter {
-            $0.currency == settings.displayCurrency &&
             calendar.isDate($0.date, equalTo: previousMonth, toGranularity: .month)
         }
         let prevIncome = prevMonthTx.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
@@ -187,7 +185,7 @@ struct ProfitAnalysisView: View {
                     HStack(spacing: 4) {
                         Image(systemName: isIncrease ? "arrow.up" : "arrow.down")
                             .font(.system(size: 12, weight: .bold))
-                        Text(LocalizedDate.localizedDigits(String(format: "%.0f%%", abs(changePercentage))))
+                        Text(String(format: "%.0f%%", abs(changePercentage)))
                             .font(.system(size: 14, weight: .bold))
                     }
                     .foregroundColor(.white)
@@ -328,7 +326,7 @@ struct ProfitAnalysisView: View {
                     Text(CurrencyFormatter.string(category.amount, currency: settings.displayCurrency))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(Theme.primaryText)
-                    Text(LocalizedDate.localizedDigits("(\(String(format: "%.0f%%", abs(category.percentage))))"))
+                    Text("(\(String(format: "%.0f%%", abs(category.percentage))))")
                         .font(.system(size: 11))
                         .foregroundColor(Theme.secondaryText)
                 }

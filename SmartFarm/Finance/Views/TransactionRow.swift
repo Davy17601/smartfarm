@@ -3,6 +3,7 @@ import SwiftUI
 /// A single transaction cell: category icon, title + type label, signed amount + time.
 struct TransactionRow: View {
     let transaction: Transaction
+    @ObservedObject private var settings = AppSettings.shared
 
     // Darker, more saturated colors for better contrast
     private let strongGreen = Color(red: 0.08, green: 0.50, blue: 0.24) // #15803D
@@ -34,7 +35,7 @@ struct TransactionRow: View {
 
     private var signedAmount: String {
         let prefix = transaction.type == .income ? "+" : "-"
-        return prefix + CurrencyFormatter.string(transaction.amount, currency: transaction.currency)
+        return prefix + settings.converter.format(transaction)
     }
 
     private var timeString: String {

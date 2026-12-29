@@ -42,7 +42,7 @@ struct TransactionDetailView: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.m) {
                 FarmCard {
                     Text(transaction.title).font(Theme.Fonts.title)
-                    Text(CurrencyFormatter.string(transaction.amount, currency: transaction.currency))
+                    Text(settings.converter.format(transaction))
                         .font(Theme.Fonts.amount)
                         .foregroundColor(tint)
                 }

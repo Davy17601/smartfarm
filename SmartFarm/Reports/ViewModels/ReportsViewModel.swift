@@ -34,7 +34,7 @@ final class ReportsViewModel: ObservableObject {
 
     func reload(currency: Currency) {
         self.currency = currency
-        transactions = repository.fetchAll()
+        transactions = CurrencyConverter(displayCurrency: currency).converted(repository.fetchAll())
         reloadForSelectedMonth()
     }
 

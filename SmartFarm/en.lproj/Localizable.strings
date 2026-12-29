@@ -228,3 +228,8 @@
 "settings.notificationsOn" = "On";
 "settings.notificationsOff" = "Off";
 "settings.footer" = "SmartFarm · Small Farm, Big Future";
+"settings.exchangeRate" = "Exchange rate (Riel per 1 USD)";
+"settings.exchangeRateHint" = "Used to convert amounts when the display currency is switched";
+"settings.exchangeRateInvalid" = "Enter a number greater than 0";
+"currency.menu.khr" = "Riel (៛)";
+"currency.menu.usd" = "Dollar ($)";

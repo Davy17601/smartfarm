@@ -16,9 +16,9 @@ struct PercentBadge: Equatable {
         value = Int(min(100, max(-100, raw.rounded())))
     }
 
-    /// e.g. "57%", "−43%"; Khmer digits when the app language is Khmer.
+    /// e.g. "57%", "−43%"; Latin digits in both languages.
     var displayText: String {
-        LocalizedDate.localizedDigits("\(value < 0 ? "−" : "")\(abs(value))%")
+        "\(value < 0 ? "−" : "")\(abs(value))%"
     }
 }
 

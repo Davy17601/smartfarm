@@ -511,7 +511,7 @@ struct DashboardView: View {
             }
             Spacer(minLength: Theme.Spacing.s)
             HStack(spacing: 4) {
-                Text(CurrencyFormatter.string(transaction.amount, currency: transaction.currency))
+                Text(settings.converter.format(transaction))
                     .font(Theme.Fonts.body.monospacedDigit())
                     .foregroundColor(tint)
                     .lineLimit(1)
@@ -567,7 +567,7 @@ struct DashboardView: View {
                                             .foregroundColor(Theme.secondaryText)
                                     }
                                     Spacer(minLength: Theme.Spacing.s)
-                                    Text(CurrencyFormatter.string(transaction.amount, currency: transaction.currency))
+                                    Text(settings.converter.format(transaction))
                                         .font(Theme.Fonts.body.monospacedDigit())
                                         .foregroundColor(transaction.type == .income ? dashboardGreen : darkerRed)
                                         .lineLimit(1)
@@ -680,7 +680,7 @@ struct DashboardCategoryPieChartView: View {
                             .font(Theme.Fonts.caption)
                             .foregroundColor(Theme.primaryText)
                         Spacer()
-                        Text(LocalizedDate.localizedDigits("\(Int(slice.percentage))%"))
+                        Text("\(Int(slice.percentage))%")
                             .font(Theme.Fonts.caption.weight(.medium))
                             .foregroundColor(Theme.secondaryText)
                         Text(CurrencyFormatter.string(slice.amount, currency: currency))

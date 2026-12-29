@@ -12,6 +12,7 @@ struct MainTabView: View {
     // The coordinator's selectedTab property is also bound to the TabView
     // so that Finance's back button can navigate to Dashboard.
     @StateObject private var financeCoordinator = FinanceCoordinator()
+    @Namespace private var pillNamespace
 
     var body: some View {
         ZStack {
@@ -47,36 +48,15 @@ struct MainTabView: View {
 
     private var customTabBar: some View {
         HStack(spacing: 0) {
-            tabBarButton(
-                icon: "house.fill",
-                label: L("tab.dashboard"),
-                color: .blue,
-                index: 0
-            )
-
-            tabBarButton(
-                icon: "bag.fill",
-                label: L("tab.finance"),
-                color: .red,
-                index: 1
-            )
-
-            tabBarButton(
-                icon: "chart.bar.fill",
-                label: L("tab.reports"),
-                color: .green,
-                index: 2
-            )
-
-            tabBarButton(
-                icon: "gearshape.fill",
-                label: L("tab.settings"),
-                color: .gray,
-                index: 3
-            )
+            tabBarButton(icon: "house.fill", label: L("tab.dashboard"), index: 0)
+            tabBarButton(icon: "bag.fill", label: L("tab.finance"), index: 1)
+            tabBarButton(icon: "chart.bar.fill", label: L("tab.reports"), index: 2)
+            tabBarButton(icon: "gearshape.fill", label: L("tab.settings"), index: 3)
         }
-        .padding(.top, 8)
-        .padding(.bottom, 8)
+        .padding(.horizontal, 8)
+        .padding(.top, 4)
+        .padding(.bottom, 4)
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: financeCoordinator.selectedTab)
         .background(
             Color(.systemBackground)
                 .shadow(color: Color.black.opacity(0.1), radius: 4, x: 0, y: -2)
@@ -84,20 +64,34 @@ struct MainTabView: View {
         )
     }
 
-    private func tabBarButton(icon: String, label: String, color: Color, index: Int) -> some View {
-        Button {
+    private func tabBarButton(icon: String, label: String, index: Int) -> some View {
+        let isSelected = financeCoordinator.selectedTab == index
+        return Button {
             financeCoordinator.selectedTab = index
         } label: {
             VStack(spacing: 4) {
                 Image(systemName: icon)
-                    .font(.system(size: financeCoordinator.selectedTab == index ? 24 : 22))
-                    .foregroundColor(color)
+                    .font(.system(size: 22))
 
                 Text(label)
-                    .font(.system(size: 10, weight: financeCoordinator.selectedTab == index ? .semibold : .regular))
-                    .foregroundColor(color)
+                    .font(.system(size: 10, weight: isSelected ? .semibold : .regular))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
+            .foregroundColor(isSelected ? .white : Theme.secondaryText)
+            .padding(.vertical, 6)
+            .padding(.horizontal, 6)
             .frame(maxWidth: .infinity)
+            .background(
+                ZStack {
+                    if isSelected {
+                        Capsule()
+                            .fill(Theme.brand)
+                            .matchedGeometryEffect(id: "selectedTabPill", in: pillNamespace)
+                    }
+                }
+            )
+            .padding(.horizontal, 4)
             .contentShape(Rectangle())
         }
         .buttonStyle(PlainButtonStyle())

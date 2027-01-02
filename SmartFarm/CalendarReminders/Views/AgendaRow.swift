@@ -13,7 +13,7 @@ struct AgendaRow: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: Theme.Spacing.m) {
+            HStack(spacing: 12) {
                 ZStack {
                     Circle().fill(item.accentColor.opacity(0.15)).frame(width: 40, height: 40)
                     Image(systemName: item.icon)
@@ -26,17 +26,21 @@ struct AgendaRow: View {
                         .font(.system(size: 17, weight: .bold))
                         .foregroundColor(Theme.primaryText)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.9)
+                        .minimumScaleFactor(0.85)
+                        .layoutPriority(0)
                     Text(item.subtitle)
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(CalendarTheme.mutedText)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.9)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .minimumScaleFactor(0.85)
+                        .layoutPriority(1)
                 }
 
                 Spacer()
 
                 statusPill
+                    .layoutPriority(1)
 
                 Image(systemName: "chevron.right")
                     .font(.system(size: 13, weight: .semibold))
@@ -56,10 +60,13 @@ struct AgendaRow: View {
     private var statusPill: some View {
         let isToday = Calendar.current.isDateInToday(item.date)
         return Text(isToday ? L("calendar.pill.today") : L("calendar.pill.later"))
-            .font(.system(size: 12, weight: .bold))
+            .font(.system(size: 11, weight: .bold))
             .foregroundColor(.white)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .minimumScaleFactor(0.85)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
             .background(isToday ? CalendarTheme.farmGreen : CalendarTheme.actionBlue)
             .clipShape(Capsule())
     }

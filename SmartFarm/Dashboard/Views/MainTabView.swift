@@ -72,10 +72,11 @@ struct MainTabView: View {
 private struct CustomTabBar: View {
     @Binding var selectedTab: AppTab
 
-    private let selectedGreen   = Color(red: 0x2E / 255, green: 0x7D / 255, blue: 0x32 / 255)
-    // Darkened from the original #7A8F7C — that shade read as roughly 3.5:1
-    // against the bar's white background, under the ~4.5:1 target for text.
-    private let unselectedColor = Color(red: 0x55 / 255, green: 0x66 / 255, blue: 0x5C / 255)
+    // Drawn from `HomeTheme` (the Home tab's palette) rather than local hex
+    // literals — this bar is the Home tab's always-visible chrome, not a
+    // separate screen, so it shares Home's deep-green/dark-gray redesign.
+    private let selectedGreen   = HomeTheme.tabSelected
+    private let unselectedColor = HomeTheme.tabUnselected
 
     private struct Item {
         let tab: AppTab

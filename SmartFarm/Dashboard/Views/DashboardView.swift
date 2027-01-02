@@ -26,26 +26,29 @@ struct DashboardView: View {
 
     // MARK: - Palette
     //
-    // All colors below are built as `Double(0x..) / 255.0` (explicit numerator
-    // cast + float denominator) rather than from named assets, so this screen
-    // never inherits `AppPrimary`/`AppPrimaryDeep` or any other catalog color.
-    // `todayCardStart`/`todayCardEnd` are #66BB6A → #2E7D32 — no `.opacity()`,
+    // All colors below come from `HomeTheme` — a Home-tab-only palette (see
+    // that file) rather than `Theme`'s catalog colors, so this screen's
+    // redesign never changes `AppPrimary`/`AppPrimaryDeep` or any other
+    // shared color used by Calendar/Notifications/Settings.
+    // `todayCardStart`/`todayCardEnd` are #43A047 → #66BB6A — no `.opacity()`,
     // `.saturation()`, `.blendMode()`, or dark overlay touches this gradient
-    // anywhere in this file.
+    // anywhere in this file, so the background photo can't wash it out.
 
-    private let pageBackground      = Color(red: Double(0xF3) / 255.0, green: Double(0xF8) / 255.0, blue: Double(0xF1) / 255.0)
-    private let headerTitleGreen    = Color(red: Double(0x1B) / 255.0, green: Double(0x5E) / 255.0, blue: Double(0x20) / 255.0)
-    private let headerSubtitleGreen = Color(red: Double(0x4E) / 255.0, green: Double(0x6E) / 255.0, blue: Double(0x50) / 255.0)
-    private let todayCardStart      = Color(red: Double(0x66) / 255.0, green: Double(0xBB) / 255.0, blue: Double(0x6A) / 255.0)
-    private let todayCardEnd        = Color(red: Double(0x2E) / 255.0, green: Double(0x7D) / 255.0, blue: Double(0x32) / 255.0)
-    private let viewAllGreen        = Color(red: Double(0x2E) / 255.0, green: Double(0x7D) / 255.0, blue: Double(0x32) / 255.0)
-    private let pillGreen           = Color(red: Double(0x2E) / 255.0, green: Double(0x7D) / 255.0, blue: Double(0x32) / 255.0)
-    private let gridLabelColor      = Color(red: Double(0x1F) / 255.0, green: Double(0x3D) / 255.0, blue: Double(0x24) / 255.0)
-    // Darkened from the original #7A8E82 — that shade read as roughly 3.5:1
-    // against white, under the ~4.5:1 target for body text; #55665C keeps the
-    // same muted green-gray hue but reads around 6:1.
-    private let scheduleSubtextGray = Color(red: Double(0x55) / 255.0, green: Double(0x66) / 255.0, blue: Double(0x5C) / 255.0)
-    private let headerCardBackground = Color.white.opacity(0.94)
+    private let pageBackground       = HomeTheme.pageBackground
+    private let headerTitleGreen     = HomeTheme.deepGreen
+    private let headerSubtitleGreen  = HomeTheme.subtitleGreen
+    private let todayCardStart       = HomeTheme.todayCardStart
+    private let todayCardEnd         = HomeTheme.todayCardEnd
+    private let viewAllGreen         = HomeTheme.deepGreen
+    private let pillGreen            = HomeTheme.pillGreen
+    /// Solid, dark accent green for small high-contrast elements that sit on
+    /// white (the header bell icon, the quick-add "+" circle, the empty-state
+    /// button) — distinct from the lighter `todayCardStart`/`todayCardEnd`
+    /// gradient stops so those stay legible against white/light fills.
+    private let solidAccentGreen     = HomeTheme.deepGreen
+    private let gridLabelColor       = HomeTheme.darkLabelText
+    private let scheduleSubtextGray  = HomeTheme.subtitleGreen
+    private let headerCardBackground = HomeTheme.headerCard
 
     init(environment: AppEnvironment, selectedTab: Binding<AppTab>, addingActivity: Binding<Bool>) {
         self.environment = environment
@@ -173,7 +176,7 @@ struct DashboardView: View {
                         .shadow(color: Color.black.opacity(0.15), radius: 4, x: 0, y: 2)
                     Image(systemName: "bell.fill")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(todayCardEnd)
+                        .foregroundColor(solidAccentGreen)
                         .frame(width: 40, height: 40)
 
                     if viewModel.overdueCount > 0 {
@@ -212,7 +215,7 @@ struct DashboardView: View {
             ZStack(alignment: .trailing) {
                 Image(systemName: "leaf.fill")
                     .font(.system(size: 120))
-                    .foregroundColor(.white.opacity(0.2))
+                    .foregroundColor(.white.opacity(0.15))
                     .rotationEffect(.degrees(-15))
                     .offset(x: 26, y: 14)
 
@@ -224,11 +227,12 @@ struct DashboardView: View {
                             Text(L("home.todayCard.title"))
                                 .font(.system(size: 15, weight: .semibold, design: .rounded))
                         }
-                        .foregroundColor(.white.opacity(0.92))
+                        .foregroundColor(.white)
 
                         Text(LocalizedDate.headlineString(Date()))
                             .font(.system(size: 26, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
+                            .shadow(color: Color.black.opacity(0.25), radius: 2, x: 0, y: 1)
                             .lineSpacing(4)
                             .fixedSize(horizontal: false, vertical: true)
                             .multilineTextAlignment(.leading)
@@ -238,7 +242,7 @@ struct DashboardView: View {
 
                     Image(systemName: "chevron.right")
                         .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(.white.opacity(0.85))
+                        .foregroundColor(.white)
                 }
                 .padding(Theme.Spacing.m)
             }
@@ -246,7 +250,7 @@ struct DashboardView: View {
                 TwoStopGradient(start: todayCardStart, end: todayCardEnd, axis: .vertical)
             )
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .shadow(color: todayCardEnd.opacity(0.35), radius: 14, x: 0, y: 8)
+            .shadow(color: Color.black.opacity(0.15), radius: 8, x: 0, y: 4)
         }
         .buttonStyle(ScaleButtonStyle())
     }
@@ -261,7 +265,7 @@ struct DashboardView: View {
         Button(action: { startQuickAdd(category: .watering) }) {
             HStack(spacing: 14) {
                 ZStack {
-                    Circle().fill(todayCardEnd).frame(width: 40, height: 40)
+                    Circle().fill(solidAccentGreen).frame(width: 40, height: 40)
                     Image(systemName: "plus")
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.white)
@@ -329,7 +333,7 @@ struct DashboardView: View {
             HStack(spacing: 6) {
                 Image(systemName: chip.icon)
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(chip.id.color)
+                    .foregroundColor(HomeTheme.categoryAccent(chip.id))
                 Text(chip.label)
                     .font(.system(size: 14, weight: .semibold, design: .rounded))
                     .foregroundColor(gridLabelColor)
@@ -372,8 +376,7 @@ struct DashboardView: View {
                 }
                 Text(L(tile.labelKey))
                     .font(.system(size: 16, weight: .bold, design: .rounded))
-                    .foregroundColor(gridLabelColor)
-                    .shadow(color: Color.black.opacity(0.12), radius: 1, x: 0, y: 1)
+                    .foregroundColor(HomeTheme.tileLabelText)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .lineSpacing(3)
@@ -387,9 +390,9 @@ struct DashboardView: View {
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .stroke(Color.black.opacity(0.05), lineWidth: 1)
+                    .stroke(Color.black.opacity(0.06), lineWidth: 1)
             )
-            .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 3)
+            .shadow(color: tile.background.opacity(0.28), radius: 8, x: 0, y: 3)
         }
         .buttonStyle(ScaleButtonStyle())
     }
@@ -457,7 +460,7 @@ struct DashboardView: View {
                     .foregroundColor(.white)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
-                    .background(todayCardEnd)
+                    .background(solidAccentGreen)
                     .clipShape(Capsule())
             }
             .buttonStyle(ScaleButtonStyle())
@@ -466,6 +469,10 @@ struct DashboardView: View {
         .padding(.vertical, 28)
         .background(Color.white)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(HomeTheme.scheduleCardBorder, lineWidth: 1)
+        )
     }
 
     private func scheduleRow(_ entry: ScheduleEntry) -> some View {
@@ -498,11 +505,16 @@ struct DashboardView: View {
                 Spacer()
 
                 pillBadge(for: entry.date)
+                    .layoutPriority(1)
             }
             .padding(12)
             .background(Color.white)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .shadow(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 3)
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(HomeTheme.scheduleCardBorder, lineWidth: 1)
+            )
+            .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 3)
         }
         .buttonStyle(ScaleButtonStyle())
     }
@@ -523,7 +535,10 @@ struct DashboardView: View {
         return Text(text)
             .font(.system(size: 12, weight: .bold, design: .rounded))
             .foregroundColor(.white)
-            .padding(.horizontal, 10)
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .minimumScaleFactor(0.85)
+            .padding(.horizontal, 13)
             .padding(.vertical, 5)
             .background(pillGreen)
             .clipShape(Capsule())
@@ -561,28 +576,23 @@ private struct GridTile: Identifiable {
     let background: Color
     let action: Action
 
-    // One shade deeper than before (Material's "200" tier instead of "100")
-    // so each card reads as a distinct, more vivid pastel shape against the
-    // near-white `pageBackground` (#F3F8F1) and the white icon circle on top
-    // of it stands out more.
-    private static let lightGreen   = Color(red: Double(0xA5) / 255.0, green: Double(0xD6) / 255.0, blue: Double(0xA7) / 255.0)
-    private static let sageGreen    = Color(red: Double(0x80) / 255.0, green: Double(0xCB) / 255.0, blue: Double(0xC4) / 255.0)
-    private static let lightOrange  = Color(red: Double(0xFF) / 255.0, green: Double(0xCC) / 255.0, blue: Double(0x80) / 255.0)
-    private static let lightGrayBlue = Color(red: Double(0xB0) / 255.0, green: Double(0xBE) / 255.0, blue: Double(0xC5) / 255.0)
-
+    // Medium-light, fully opaque fills (from `HomeTheme`) — green / warm
+    // amber-orange / teal / slate blue-gray — each with a white icon circle
+    // holding a deeper shade of the same color, and dark label text for
+    // strong contrast against the lighter tile body.
     static let all: [GridTile] = [
         GridTile(id: "addCrop", labelKey: "home.grid.addCrop", icon: "leaf.fill",
-                 iconColor: Color(red: Double(0x2E) / 255.0, green: Double(0x7D) / 255.0, blue: Double(0x32) / 255.0),
-                 background: lightGreen, action: .addActivity),
+                 iconColor: HomeTheme.tileAddCropIcon,
+                 background: HomeTheme.tileAddCropBackground, action: .addActivity),
         GridTile(id: "notifications", labelKey: "notifications.title", icon: "bell.fill",
-                 iconColor: Color(red: Double(0xF5) / 255.0, green: Double(0x7C) / 255.0, blue: Double(0x00) / 255.0),
-                 background: lightOrange, action: .notifications),
+                 iconColor: HomeTheme.tileNotificationsIcon,
+                 background: HomeTheme.tileNotificationsBackground, action: .notifications),
         GridTile(id: "reports", labelKey: "home.grid.stats", icon: "chart.bar.fill",
-                 iconColor: Color(red: Double(0x38) / 255.0, green: Double(0x8E) / 255.0, blue: Double(0x3C) / 255.0),
-                 background: sageGreen, action: .reports),
+                 iconColor: HomeTheme.tileReportsIcon,
+                 background: HomeTheme.tileReportsBackground, action: .reports),
         GridTile(id: "settings", labelKey: "tab.settings", icon: "gearshape.fill",
-                 iconColor: Color(red: Double(0x60) / 255.0, green: Double(0x7D) / 255.0, blue: Double(0x8B) / 255.0),
-                 background: lightGrayBlue, action: .settings)
+                 iconColor: HomeTheme.tileSettingsIcon,
+                 background: HomeTheme.tileSettingsBackground, action: .settings)
     ]
 }
 
@@ -622,8 +632,8 @@ private enum ScheduleEntry: Identifiable {
 
     var accentColor: Color {
         switch self {
-        case .activity(let a): return a.category.color
-        case .reminder: return Theme.brand
+        case .activity(let a): return HomeTheme.categoryAccent(a.category)
+        case .reminder: return HomeTheme.reminderAccent
         }
     }
 

@@ -8,29 +8,56 @@ struct DetailedReportView: View {
 
     @State private var selectedPeriod: TimePeriod = .thirtyDays
     @State private var selectedChartType: ChartType = .income
+    /// Month the analysis window ends in (local to this screen; defaults to the current month).
+    @State private var selectedMonth = Date()
+    @State private var showingMonthPicker = false
+
+    private var isCurrentMonthSelected: Bool {
+        Calendar.current.isDate(selectedMonth, equalTo: Date(), toGranularity: .month)
+    }
+
+    /// `anchor` moved back by the length of `period`.
+    private func shiftedBack(_ anchor: Date, by period: TimePeriod) -> Date {
+        let calendar = Calendar.current
+        switch period {
+        case .sevenDays: return calendar.date(byAdding: .day, value: -7, to: anchor) ?? anchor
+        case .thirtyDays: return calendar.date(byAdding: .day, value: -30, to: anchor) ?? anchor
+        case .threeMonths: return calendar.date(byAdding: .month, value: -3, to: anchor) ?? anchor
+        case .oneYear: return calendar.date(byAdding: .year, value: -1, to: anchor) ?? anchor
+        }
+    }
+
+    /// Analysis window: the selected period ending at the last moment of `selectedMonth`,
+    /// or at `now` for the current month (and for any future month, as a safeguard).
+    private func analysisWindow(now: Date) -> (start: Date, end: Date) {
+        let calendar = Calendar.current
+
+        guard let interval = calendar.dateInterval(of: .month, for: selectedMonth),
+              interval.end <= now else {
+            // Current month: unchanged behaviour (period length back from now)
+            return (shiftedBack(now, by: selectedPeriod), now)
+        }
+
+        // Past month: end on its last day; start on the first full day of the period
+        let end = interval.end.addingTimeInterval(-1)
+        let back = shiftedBack(calendar.startOfDay(for: end), by: selectedPeriod)
+        let start = calendar.date(byAdding: .day, value: 1, to: back) ?? back
+        return (start, end)
+    }
 
     // Computed data for selected period
     private var periodData: PeriodData {
-        let calendar = Calendar.current
         let now = Date()
         let transactions = settings.converter.converted(repository.fetchAll())
 
-        // Calculate date range for selected period
-        let periodStart: Date
-        switch selectedPeriod {
-        case .sevenDays:
-            periodStart = calendar.date(byAdding: .day, value: -7, to: now) ?? now
-        case .thirtyDays:
-            periodStart = calendar.date(byAdding: .day, value: -30, to: now) ?? now
-        case .threeMonths:
-            periodStart = calendar.date(byAdding: .month, value: -3, to: now) ?? now
-        case .oneYear:
-            periodStart = calendar.date(byAdding: .year, value: -1, to: now) ?? now
-        }
+        // Calculate date range for selected period and month
+        let window = analysisWindow(now: now)
+        let periodStart = window.start
+        let periodEnd = window.end
 
-        // Filter transactions for current period
+        // Filter transactions for the window
         let periodTx = transactions.filter {
-            $0.date >= periodStart && $0.date <= now
+            $0.date >= periodStart && $0.date <= periodEnd
         }
 
         // Calculate totals for current period
@@ -78,17 +105,17 @@ struct DetailedReportView: View {
         }
 
         // Chart buckets - grouped by period
-        let chartBuckets = computeChartBuckets(transactions: periodTx, start: periodStart, end: now, period: selectedPeriod)
+        let chartBuckets = computeChartBuckets(transactions: periodTx, start: periodStart, end: periodEnd, period: selectedPeriod)
 
         // Daily breakdown
-        let dailyBreakdown = computeDailyBreakdown(transactions: periodTx, start: periodStart, end: now)
+        let dailyBreakdown = computeDailyBreakdown(transactions: periodTx, start: periodStart, end: periodEnd)
 
         // Category profit breakdown (shares of income / expense of the period)
         let categoryProfitBreakdown = CategoryProfit.breakdown(of: periodTx)
 
         return PeriodData(
             periodStart: periodStart,
-            periodEnd: now,
+            periodEnd: periodEnd,
             income: income,
             expense: expense,
             profit: profit,
@@ -134,6 +161,17 @@ struct DetailedReportView: View {
                 }
                 .padding(Theme.Spacing.m)
                 .padding(.bottom, 60)
+            }
+
+            // Month picker overlay
+            if showingMonthPicker {
+                MonthPickerSheet(
+                    selectedMonth: $selectedMonth,
+                    isPresented: $showingMonthPicker,
+                    transactions: repository.fetchAll(),
+                    hint: L("reports.monthPickerHint")
+                )
+                .zIndex(1)
             }
         }
         .navigationBarHidden(true)
@@ -188,21 +226,59 @@ struct DetailedReportView: View {
     // MARK: - Date Range Card
 
     private var dateRangeCard: some View {
-        HStack(spacing: Theme.Spacing.s) {
-            Image(systemName: "calendar")
-                .font(.system(size: 18))
-                .foregroundColor(Theme.brand)
+        VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+            Button(action: {
+                withAnimation(.easeInOut(duration: 0.28)) {
+                    showingMonthPicker = true
+                }
+            }) {
+                HStack(spacing: Theme.Spacing.s) {
+                    Image(systemName: "calendar")
+                        .font(.system(size: 18))
+                        .foregroundColor(Theme.brand)
 
-            Text(formatDateRange())
-                .font(.system(size: 14, weight: .medium))
-                .foregroundColor(Theme.primaryText)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(formatDateRange())
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundColor(Theme.primaryText)
 
-            Spacer()
+                        // Month the window ends in
+                        Text(LocalizedDate.monthNameYearString(selectedMonth))
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundColor(Theme.brand)
+                    }
 
-            Image(systemName: "chevron.down")
-                .font(.system(size: 12))
-                .foregroundColor(Theme.secondaryText)
+                    Spacer()
+
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 12))
+                        .foregroundColor(Theme.secondaryText)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PlainButtonStyle())
+
+            // Way back to the current month
+            if !isCurrentMonthSelected {
+                Button(action: { selectedMonth = Date() }) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "arrow.uturn.backward")
+                            .font(.system(size: 11, weight: .semibold))
+                        Text(L("common.thisMonth"))
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                    .foregroundColor(Theme.brand)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Theme.brand, lineWidth: 1)
+                    )
+                }
+                .buttonStyle(PlainButtonStyle())
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.m)
         .background(Color.white)
         .cornerRadius(18)

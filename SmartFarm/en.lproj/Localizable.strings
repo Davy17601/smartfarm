@@ -219,6 +219,7 @@
 "reports.period.30d" = "30 days";
 "reports.period.3m" = "3 months";
 "reports.period.1y" = "1 year";
+"reports.monthPickerHint" = "● Green dot = month with transactions. The report covers the selected period ending in this month";
 "onboarding.titlePrefix" = "Welcome to Your ";
 "onboarding.titleSuffix" = "";
 "onboarding.tagline" = "Track | Manage | Analyze profit";

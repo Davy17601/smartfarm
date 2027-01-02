@@ -219,6 +219,7 @@
 "reports.period.30d" = "30 ថ្ងៃ";
 "reports.period.3m" = "3 ខែ";
 "reports.period.1y" = "1 ឆ្នាំ";
+"reports.monthPickerHint" = "● ចំណុចបៃតង = ខែដែលមានប្រតិបត្តិការ របាយការណ៍បង្ហាញរយៈពេលដែលបញ្ចប់ក្នុងខែនេះ";
 "onboarding.titlePrefix" = "ស្វាគមន៍ ";
 "onboarding.titleSuffix" = " របស់អ្នក";
 "onboarding.tagline" = "តាមដាន | គ្រប់គ្រង | វិភាគប្រាក់ចំណេញ";

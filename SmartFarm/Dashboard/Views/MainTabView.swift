@@ -13,6 +13,7 @@ struct MainTabView: View {
     // so that Finance's back button can navigate to Dashboard.
     @StateObject private var financeCoordinator = FinanceCoordinator()
     @Namespace private var pillNamespace
+    private let selectedTabGreen = Color(red: 0.11, green: 0.37, blue: 0.13) // #1B5E20 (same as income total)
 
     var body: some View {
         ZStack {
@@ -86,7 +87,7 @@ struct MainTabView: View {
                 ZStack {
                     if isSelected {
                         Capsule()
-                            .fill(Theme.brand)
+                            .fill(selectedTabGreen)
                             .matchedGeometryEffect(id: "selectedTabPill", in: pillNamespace)
                     }
                 }
